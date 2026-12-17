@@ -1,0 +1,20 @@
+packages:
+  - .
+nodeLinker: hoisted
+minimumReleaseAge: 0
+pmOnFail: download
+allowBuilds:
+  esbuild: true
+overrides:
+  "@gdmn/db-er": file:vendor/gdmn-db-er-0.0.0.tgz
+  "@gdmn/model-system": file:vendor/gdmn-model-system-0.1.0.tgz
+  "@gdmn/model-reference": file:vendor/gdmn-model-reference-0.1.0.tgz
+  "@gdmn/data-model-tools": file:vendor/gdmn-data-model-tools-0.1.0.tgz
+  "@gdmn/permissions": file:vendor/gdmn-permissions-0.0.0.tgz
+  "@gdmn/db-mongo": file:vendor/gdmn-db-mongo-0.0.0.tgz
+  "@gdmn/ui": file:vendor/gdmn-ui-0.0.0.tgz
+  "@gdmn/data-runtime": file:vendor/gdmn-data-runtime-0.1.0.tgz
+  "@gdmn/data-ui": file:vendor/gdmn-data-ui-0.1.0.tgz
+  "@gdmn/data-chat": file:vendor/gdmn-data-chat-0.1.0.tgz
+  "@gdmn/user-rights": file:vendor/gdmn-user-rights-0.1.0.tgz
+  "@gdmn/user-profile": file:vendor/gdmn-user-profile-0.1.0.tgz

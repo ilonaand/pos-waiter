@@ -1,0 +1,61 @@
+{
+  "name": "app-6a1c39e5665816600cea1273c5d21f7c",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "env:init": "node scripts/env-init.mjs",
+    "db:bootstrap": "tsx scripts/db-bootstrap.ts",
+    "db:structure": "tsx scripts/db-structure.ts",
+    "owner:create": "tsx scripts/owner-create.ts",
+    "accounts:provision": "tsx scripts/accounts-provision.ts",
+    "methods:prepare": "data-model-tools prepare-methods",
+    "forms:prepare": "tsx scripts/prepare-form-sources-manual.mjs",
+    "dev": "pnpm methods:prepare && next dev --hostname 127.0.0.1",
+    "check": "pnpm methods:prepare && next typegen && tsc --noEmit",
+    "build": "pnpm methods:prepare && next build",
+    "start": "next start --hostname 127.0.0.1",
+    "test": "tsx --test tests/*.test.ts",
+    "test:ui": "tsx tests/ui-smoke.ts",
+    "test:acceptance": "tsx tests/acceptance.ts",
+    "test:restart": "tsx tests/restart.ts"
+  },
+  "dependencies": {
+    "@next/env": "16.5.2",
+    "next": "16.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "next-auth": "4.24.15",
+    "mongoose": "9.13.6",
+    "bcryptjs": "3.0.3",
+    "zod": "4.6.7",
+    "server-only": "0.0.1",
+    "yaml": "2.9.1",
+    "@tailwindcss/node": "4.3.5",
+    "@gdmn/db-er": "file:vendor/gdmn-db-er-0.0.0.tgz",
+    "@gdmn/model-system": "file:vendor/gdmn-model-system-0.1.0.tgz",
+    "@gdmn/model-reference": "file:vendor/gdmn-model-reference-0.1.0.tgz",
+    "@gdmn/data-model-tools": "file:vendor/gdmn-data-model-tools-0.1.0.tgz",
+    "@gdmn/permissions": "file:vendor/gdmn-permissions-0.0.0.tgz",
+    "@gdmn/db-mongo": "file:vendor/gdmn-db-mongo-0.0.0.tgz",
+    "@gdmn/ui": "file:vendor/gdmn-ui-0.0.0.tgz",
+    "@gdmn/data-runtime": "file:vendor/gdmn-data-runtime-0.1.0.tgz",
+    "@gdmn/data-ui": "file:vendor/gdmn-data-ui-0.1.0.tgz",
+    "@gdmn/data-chat": "file:vendor/gdmn-data-chat-0.1.0.tgz",
+    "@gdmn/user-rights": "file:vendor/gdmn-user-rights-0.1.0.tgz",
+    "@gdmn/user-profile": "file:vendor/gdmn-user-profile-0.1.0.tgz"
+  },
+  "devDependencies": {
+    "@typescript/native": "npm:typescript@7.0.2",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "tsx": "4.23.16",
+    "playwright-core": "1.66.0"
+  }
+}

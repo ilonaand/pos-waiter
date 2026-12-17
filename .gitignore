@@ -1,0 +1,10 @@
+node_modules/
+.next/
+/dist/
+.env*
+!.env.example
+next-env.d.ts
+*.tsbuildinfo
+test-evidence/
+/src/generated/entity-methods.*
+/src/generated/entity-documents.ts

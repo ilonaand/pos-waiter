@@ -1,0 +1,177 @@
+.shell {
+  color-scheme: inherit;
+  --background: var(--app-bgcolor);
+  --surface: var(--editor-surface);
+  --text: var(--app-color);
+  --muted: var(--app-muted-color);
+  --border: var(--app-border-color);
+  --error: #ad1936;
+  color: var(--text);
+  background: var(--background);
+}
+.shell,
+.shell * {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--app-bgcolor);
+  color: var(--app-color);
+  font-family: system-ui, sans-serif;
+}
+.shell {
+  width: min(100%, 62rem);
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+.shell :where(.card):not(.nd-page *) {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  padding: clamp(1rem, 4vw, 2rem);
+}
+.shell :where(h1):not(.nd-page *),
+.shell :where(h2):not(.nd-page *),
+.shell :where(p):not(.nd-page *) {
+  overflow-wrap: anywhere;
+}
+.shell :where(h1):not(.nd-page *) {
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  margin-top: 0;
+}
+.shell :where(.auth-card):not(.nd-page *) {
+  max-width: 38rem;
+  margin-inline: auto;
+}
+.shell :where(.heading-row):not(.nd-page *) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+.shell :where(.heading-row h1):not(.nd-page *) {
+  margin: 0;
+}
+.shell :where(.language):not(.nd-page *) {
+  max-width: 12rem;
+}
+.shell :where(.settings-grid):not(.nd-page *) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.shell :where(form):not(.nd-page *),
+.shell :where(label):not(.nd-page *) {
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+}
+.shell :where(form):not(.nd-page *) {
+  gap: 1rem;
+}
+.shell :where(input):not(.nd-page *),
+.shell :where(textarea):not(.nd-page *),
+.shell :where(select):not(.nd-page *),
+.shell :where(button:not(.nd-page *)) {
+  font: inherit;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 0.55rem;
+  min-height: 44px;
+}
+.shell :where(input):not(.nd-page *),
+.shell :where(textarea):not(.nd-page *),
+.shell :where(select):not(.nd-page *) {
+  width: 100%;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.7rem;
+}
+.shell :where(textarea):not(.nd-page *) {
+  resize: vertical;
+}
+.shell :where(button:not(.nd-page *)) {
+  border: 1px solid var(--accent);
+  padding: 0.7rem 1rem;
+  color: var(--surface);
+  background: var(--accent);
+  cursor: pointer;
+  overflow-wrap: break-word;
+}
+.shell :where(button.secondary):not(.nd-page *) {
+  color: var(--accent);
+  background: var(--surface);
+}
+.shell :where(button:disabled):not(.nd-page *) {
+  opacity: 0.65;
+  cursor: wait;
+}
+.shell :where(input[readonly]):not(.nd-page *) {
+  background: var(--background);
+}
+.shell :where(:focus-visible):not(.nd-page *) {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.shell :where(a):not(.nd-page *) {
+  color: var(--accent);
+  display: inline-block;
+  padding-block: 0.45rem;
+  overflow-wrap: anywhere;
+}
+.shell :where(.muted):not(.nd-page *) {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.shell :where(.error):not(.nd-page *) {
+  color: var(--error);
+  overflow-wrap: anywhere;
+}
+.shell :where(h2):not(.nd-page *) {
+  font-size: 1.2rem;
+  margin: 0;
+}
+@media (max-width: 700px) {
+  .shell :where(.settings-grid):not(.nd-page *) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.application-home-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.application-home-links li {
+  min-width: 0;
+}
+.application-home-links a {
+  display: block;
+  padding: 0.75rem;
+  overflow-wrap: anywhere;
+}
+.application-home-links h2 {
+  font-size: 1.15rem;
+}
+.standalone-custom-screen {
+  background: var(--app-bgcolor);
+  color: var(--app-color);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.standalone-custom-account {
+  align-self: flex-end;
+  width: min(100%, 22rem);
+  padding: 0.5rem;
+  box-sizing: border-box;
+}
+.standalone-custom-content {
+  flex: 1;
+  min-width: 0;
+}

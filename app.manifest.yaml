@@ -1,0 +1,64 @@
+applicationId: 6a1c39e5665816600cea1273c5d21f7c
+name: Рабочее место официанта 2.0
+defaultLocale: ru
+starterVersion: 0.1.0
+sourceRevision: b565e1445e8cfedf92c54a5bffd1a48e1299b55b
+sourceDirty: false
+runtime:
+  database: mongodb
+  authentication: local-accounts
+libraries:
+  - name: "@gdmn/db-er"
+    version: 0.0.0
+    archive: vendor/gdmn-db-er-0.0.0.tgz
+    sha256: ceed53e5f9475e3ef977a328d46b4f5f160d5e9e2bad11e7451bc9fff0bdfa47
+  - name: "@gdmn/model-system"
+    version: 0.1.0
+    archive: vendor/gdmn-model-system-0.1.0.tgz
+    sha256: 4c03d3921a4a810e05e5d48793dd484b8ad9331d1a8c828a1c632b2070854726
+  - name: "@gdmn/model-reference"
+    version: 0.1.0
+    archive: vendor/gdmn-model-reference-0.1.0.tgz
+    sha256: 85c7bd269b14e41bf7d715d75fc1c53675b87285cace336c91bf17ea26bb32e9
+  - name: "@gdmn/data-model-tools"
+    version: 0.1.0
+    archive: vendor/gdmn-data-model-tools-0.1.0.tgz
+    sha256: f79af55a2fe1024d062bc2e094aa309082415ceb18775d0bdeaf65085de9c793
+  - name: "@gdmn/permissions"
+    version: 0.0.0
+    archive: vendor/gdmn-permissions-0.0.0.tgz
+    sha256: 0126f2e1f4ec418f679a59012d44d1b4b8946554da438aac3e6b0b2c848fe292
+  - name: "@gdmn/db-mongo"
+    version: 0.0.0
+    archive: vendor/gdmn-db-mongo-0.0.0.tgz
+    sha256: f8d206bbc35739e9b19c9e0e3d085fdf6454efb331dcd9e5399e61f4096b3465
+  - name: "@gdmn/ui"
+    version: 0.0.0
+    archive: vendor/gdmn-ui-0.0.0.tgz
+    sha256: 8b82d83e433c445750ede475e860318020d55ae39b6121667f45ceae0490bd4e
+  - name: "@gdmn/data-runtime"
+    version: 0.1.0
+    archive: vendor/gdmn-data-runtime-0.1.0.tgz
+    sha256: d0388df3710b33f5e103a7426b193a531181da7bb1fdf12e959b1473b209f6b0
+  - name: "@gdmn/data-ui"
+    version: 0.1.0
+    archive: vendor/gdmn-data-ui-0.1.0.tgz
+    sha256: 670f8d0b7ace6d5e357cf8041240068a3f0a64ee0d17fe5338571e4e19dd19de
+  - name: "@gdmn/data-chat"
+    version: 0.1.0
+    archive: vendor/gdmn-data-chat-0.1.0.tgz
+    sha256: 9b2bf4db264785329d9b2614803a474ae8a65bd89fa159c2cadbb68334948ed8
+  - name: "@gdmn/user-rights"
+    version: 0.1.0
+    archive: vendor/gdmn-user-rights-0.1.0.tgz
+    sha256: 989de05e85fc81b7872a77541c9536a430788b97951c57391643fa52bc216a26
+  - name: "@gdmn/user-profile"
+    version: 0.1.0
+    archive: vendor/gdmn-user-profile-0.1.0.tgz
+    sha256: aa4594f2374aa3b8d24af3d1069d39b90d288e79f12cd8b643db308dabfc22cf
+tools:
+  node: v26.13.1
+  pnpm: pnpm@12.29.0
+  next: 16.5.2
+  typescript: npm:@typescript/typescript6@6.0.2
+  typescriptNative: npm:typescript@7.0.2
