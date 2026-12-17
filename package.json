@@ -1,6 +1,6 @@
 {
   "name": "app-6a1c39e5665816600cea1273c5d21f7c",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.29.0",
@@ -36,10 +36,10 @@
     "server-only": "0.0.1",
     "yaml": "2.9.1",
     "@tailwindcss/node": "4.3.5",
-    "@gdmn/db-er": "file:vendor/gdmn-db-er-0.0.0.tgz",
-    "@gdmn/model-system": "file:vendor/gdmn-model-system-0.1.0.tgz",
-    "@gdmn/model-reference": "file:vendor/gdmn-model-reference-0.1.0.tgz",
-    "@gdmn/data-model-tools": "file:vendor/gdmn-data-model-tools-0.1.0.tgz",
+    "@gdmn/db-er": "file:vendor/gdmn-db-er-de5ca426adb106e7a4578c7a17330a62ac2112134c5c1147fb58031722c08e84.tgz",
+    "@gdmn/model-system": "file:vendor/gdmn-model-system-db61ec5219dd50126aec7342d03936befd504cfef0394eb5fca469c6ae165c15.tgz",
+    "@gdmn/model-reference": "file:vendor/gdmn-model-reference-d803823dbfeb4c2dc8fad3c38755fad589096b9087e142b258a939331049ac66.tgz",
+    "@gdmn/data-model-tools": "file:vendor/gdmn-data-model-tools-85acfa7f322695f4ea6fccd5c19a626fffc0b10fbf2a7ed56757dabef94325df.tgz",
     "@gdmn/permissions": "file:vendor/gdmn-permissions-0.0.0.tgz",
     "@gdmn/db-mongo": "file:vendor/gdmn-db-mongo-0.0.0.tgz",
     "@gdmn/ui": "file:vendor/gdmn-ui-0.0.0.tgz",
@@ -47,7 +47,8 @@
     "@gdmn/data-ui": "file:vendor/gdmn-data-ui-0.1.0.tgz",
     "@gdmn/data-chat": "file:vendor/gdmn-data-chat-0.1.0.tgz",
     "@gdmn/user-rights": "file:vendor/gdmn-user-rights-0.1.0.tgz",
-    "@gdmn/user-profile": "file:vendor/gdmn-user-profile-0.1.0.tgz"
+    "@gdmn/user-profile": "file:vendor/gdmn-user-profile-0.1.0.tgz",
+    "@local/model-cd0ceeec0307c2c64e2d5cdc913a3e5d": "file:vendor/model-dcaabf1b7202dc604dcac28dd918370030922c93e4d8b9cf7c241788a16e80eb-97dead6ea7f642d74b4c7ebcc24f9052a5b135e74471eb21e9969e76b431c0f4.tgz"
   },
   "devDependencies": {
     "@typescript/native": "npm:typescript@7.0.2",

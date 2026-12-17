@@ -1,0 +1,15 @@
+namespace: waiter
+name: PointConnection
+label: Подключение точки официанта
+attributes:
+  _id: {type: objectid, required: true}
+  pointId: {type: objectid, required: true, referencesEntity: 'pos:servicePoint'}
+  baseUrl: {type: string, required: true}
+  secret: {type: string, required: true, visibility: private}
+  timeoutSeconds: {type: number, required: true, integer: true, min: 60}
+  logicDate: {type: string}
+  syncedAt: {type: timestamp}
+  catalogMissing: {type: boolean}
+indexes:
+  - fields: {pointId: 1}
+    options: {unique: true}

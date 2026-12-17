@@ -1,0 +1,13 @@
+namespace: waiter
+name: AccountLink
+label: Идентификация сотрудника и настройки официанта
+attributes:
+  _id: {type: objectid, required: true}
+  accountId: {type: objectid, required: true}
+  employeeId: {type: objectid, referencesEntity: 'sys:User'}
+  selfRegisteredAt: {type: timestamp}
+  lastHalls: {type: map, of: string}
+indexes:
+  - fields: {accountId: 1}
+    options: {unique: true}
+  - fields: {selfRegisteredAt: 1}

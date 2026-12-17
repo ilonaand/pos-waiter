@@ -1,0 +1,26 @@
+stateDiagram-v2
+  [*] --> Editing
+  state "Несохранённые правки" as Editing
+  state "Черновик" as Draft
+  state "Проверки и сохранение перед запросом" as Transfer
+  state "Передан, строки только для чтения" as Sent
+  state "Дозаказ" as Addition
+  state "Ошибка отправки" as Failed
+  state "Нужна сверка спорных строк" as Uncertain
+  state "Выдан или закрыт" as Done
+  state "Отменён" as Cancelled
+  Editing --> Draft : сохранить, даже без блюд
+  Editing --> Transfer : подтвердить первую передачу
+  Draft --> Transfer : В работу
+  Draft --> [*] : подтверждённое удаление
+  Transfer --> Sent : подтверждены строки
+  Transfer --> Failed : явный отказ POS
+  Transfer --> Uncertain : потерян или неполон ответ
+  Failed --> Transfer : повтор допустим
+  Uncertain --> Sent : сверка подтвердила строки
+  Uncertain --> Addition : спорные строки удалены
+  Uncertain --> Draft : подтверждено отсутствие первого заказа
+  Sent --> Addition : новые позиции или смена карты
+  Addition --> Transfer : отправить изменения
+  Sent --> Done : POS сообщил оплату, выдачу или закрытие
+  Sent --> Cancelled : заказ отменён или не найден в POS

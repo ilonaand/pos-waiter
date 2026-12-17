@@ -32,7 +32,7 @@ export default async function Home({
   }
   if (startupError) {
     const failure = publicError(startupError);
-    if (failure.status === 401) redirect(`/login?locale=${fallback}`);
+    if (failure.status === 401) redirect('/waiter/sign-in');
     const text = dictionaries[fallback];
     return (
       <section

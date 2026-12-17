@@ -1,7 +1,147 @@
 {
   "name": "@local/application",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "dependencies": [],
-  "entities": [],
+  "entities": [
+    {
+      "namespace": "waiter",
+      "name": "AccountLink",
+      "label": "Идентификация сотрудника и настройки официанта",
+      "attributes": {
+        "_id": {
+          "type": "objectid",
+          "required": true
+        },
+        "accountId": {
+          "type": "objectid",
+          "required": true
+        },
+        "employeeId": {
+          "type": "objectid",
+          "referencesEntity": "sys:User"
+        },
+        "selfRegisteredAt": {
+          "type": "timestamp"
+        },
+        "lastHalls": {
+          "type": "map",
+          "of": "string"
+        }
+      },
+      "indexes": [
+        {
+          "fields": {
+            "accountId": 1
+          },
+          "options": {
+            "unique": true
+          }
+        },
+        {
+          "fields": {
+            "selfRegisteredAt": 1
+          }
+        }
+      ]
+    },
+    {
+      "namespace": "waiter",
+      "name": "OrderExchange",
+      "label": "Сверка передачи заказа",
+      "attributes": {
+        "_id": {
+          "type": "objectid",
+          "required": true
+        },
+        "orderId": {
+          "type": "objectid",
+          "required": true,
+          "referencesEntity": "pos:order"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "cardSent": {
+          "type": "string"
+        },
+        "remoteEmpty": {
+          "type": "boolean"
+        },
+        "firstUncertain": {
+          "type": "boolean"
+        },
+        "pendingIds": {
+          "type": "array",
+          "of": "objectid"
+        },
+        "awaitingCard": {
+          "type": "string"
+        },
+        "inFlightUntil": {
+          "type": "timestamp"
+        }
+      },
+      "indexes": [
+        {
+          "fields": {
+            "orderId": 1
+          },
+          "options": {
+            "unique": true
+          }
+        }
+      ]
+    },
+    {
+      "namespace": "waiter",
+      "name": "PointConnection",
+      "label": "Подключение точки официанта",
+      "attributes": {
+        "_id": {
+          "type": "objectid",
+          "required": true
+        },
+        "pointId": {
+          "type": "objectid",
+          "required": true,
+          "referencesEntity": "pos:servicePoint"
+        },
+        "baseUrl": {
+          "type": "string",
+          "required": true
+        },
+        "secret": {
+          "type": "string",
+          "visibility": "private",
+          "required": true
+        },
+        "timeoutSeconds": {
+          "type": "number",
+          "required": true,
+          "min": 60,
+          "integer": true
+        },
+        "logicDate": {
+          "type": "string"
+        },
+        "syncedAt": {
+          "type": "timestamp"
+        },
+        "catalogMissing": {
+          "type": "boolean"
+        }
+      },
+      "indexes": [
+        {
+          "fields": {
+            "pointId": 1
+          },
+          "options": {
+            "unique": true
+          }
+        }
+      ]
+    }
+  ],
   "extensions": []
 }

@@ -1,0 +1,3501 @@
+automatic: build
+workingTarget: doc/spec/specification.md
+linkedWorkingPaths: []
+baseline: 4b825dc642cb6eb9a060e54bf8d69288fbee4904
+firstRelease: true
+branch: refs/heads/master
+tip: 6283a9903f05ca48ad924a747391684fdc70af40
+workingTree: d9cf61ff25a2b87eb29d105912528dd385f30049
+sourceTree: d9cf61ff25a2b87eb29d105912528dd385f30049
+proposedTree: d9cf61ff25a2b87eb29d105912528dd385f30049
+comparison: b3e398769f4d2aac3b09b78b666b95ca0e854aef7ec7c4915a3d3a4a2685ad84
+eligibleChanges: 134
+codeInputs:
+  .env.example: d257a6dac657678d25334ebd64c6886e15207e6d19881359d6a38a97b94715ad
+  .gitignore: c61c7cee09f6061baaaed5e139345992dc361a7dac6d51efd01ad2780c64ad2f
+  README.md: f8d649b786ff146ecc70c0dffc280b7cd9b03216e734155612a2268cfd2bd75e
+  app.manifest.yaml: 6d94040a1e01c0679117b83ab1ba0747e23cd880c26e1c66c4fedb2ad502f1fe
+  model.imports.yaml: 41906fa8dda450cd67466e54b508952ed99bf406957d7dc68a396c673232cb82
+  model.manifest.yaml: f51b70be359a540ee672b1e955ba3d918b1f9d61e3edf7c034bad2b77ffce6f4
+  next.config.ts: 6c37009d5bbca055bc09a3aa17c087199acdeccc1e3b95e89a6593f20fd39e8e
+  package.json: f7e256c2e7cd239bf09d565b8d5383e51cdda6fe68a6192df366ef45765e4d45
+  pnpm-lock.yaml: 74429b3e40a57b1fd796e1b6709bacbd9f7ca5a940d0c910486a0509aa400cd7
+  pnpm-workspace.yaml: be783ede34edfb9f8950cdd3f8872d05975f11a61ec16deccbb33b2c58e03cbf
+  scripts/accounts-provision.ts: d3a4378a63716ee81c08de613863f8a8a617f9c3abfce62f3112ed694a0f7173
+  scripts/command.ts: 878ea1b8b43acf23cd1b003e768811375f711b9a8390e6a5a3a8c912f92f86e9
+  scripts/db-bootstrap.ts: 878ba08e35659cf5b70ac9580334f2f5ab2490053b432109ccf9f78baaeb1718
+  scripts/db-structure.ts: 28ed42b50c783f50f74afe107fa8e8b154d9a9f71fdc806b3840ed98bb0374ce
+  scripts/env-init.mjs: 9413eb139176e7b4908877ef773f2e1b1ee6331f12aa8b188dfb07284a5640ee
+  scripts/environment.mjs: a189af81d05e837da6563fadb11a82a55cb4dba79915fc5e9035ed210112f455
+  scripts/owner-create.ts: 817ce7de448972790cd02d9d87d3a9e08b2df868d8e3c5e12209b6520e0a7edf
+  scripts/prepare-form-sources-manual.mjs: 0ced29848cff9b78bfbe10ecf7fcf1e7c6629531b2e0e0952c88bc578da4c617
+  scripts/prepare-form-sources.mjs: e81d68f9357b112c9605df4635ae235d2bdc1a7662a036c80fe5b6a99c942f2d
+  scripts/runtime.mjs: da404d89c54feacd46d6220d56776e372ea8d8cb8ac6bc5a3e365440eb00895e
+  src/app/_components/ApplicationDataPage.tsx: b624e30ea322a5e01d3ba78c1ce68bcccdc8dc689e65b9bd70ea9c74ac8a6362
+  src/app/_components/ApplicationHome.tsx: 02340d9eb1d62ef102477700c0fd45689f3279cee3d4f28b5f357605523104af
+  src/app/_components/AuthForm.tsx: 3f7e9f8711cec414791f8d4a2980fa167e8dac6950e64d1414b26b41db7ef825
+  src/app/_components/SessionFooter.tsx: 2e600bfaf21800a8ec5bbe18e43c1d3d52de61e577a9f24932be729622c48ea1
+  src/app/_components/StandaloneApplicationShell.tsx: 75925dd5386e3e443b12c4be9f5405e5a54dca17e22a004d65e914fe533b7351
+  src/app/_components/StandaloneDataAssistant.tsx: 5b6bb215bdae1ffa9ac8412b593a6e84996b0b58df1930868c66ae192bd61013
+  src/app/_components/StandardDataPage.tsx: 79cc0e6f1ac5115f2f489b159299f03acb34441c4d93da281a2e2e4a24f9ed1f
+  src/app/_components/UserProfileProvider.tsx: d00e277d13e109ff77dcd41695d016a33643eec9ce79fc355d83833d10dcfb37
+  src/app/_components/useHydrated.ts: 9ed65a3ba8ae64e931b29f3eebd59464aeb2b40a6731b0e0098563de94746a76
+  src/app/api/app-settings/route.ts: 02d9cbfa98979d786c324e8c89c6d4f2a3ab483b953ed8cf69e7acfc9b8ae3a8
+  src/app/api/auth/[...nextauth]/route.ts: 6c05d1efc7d525a27748445025487699b1cd73808781560da040ca46b9f58342
+  src/app/api/data/[pageId]/attachments/route.ts: 9248ac78489699708746d0b723751288356b11bb5ce8a9c5a56bcf58da3df651
+  src/app/api/data/[pageId]/chat/route.ts: 15dac8a41525161b4cba664595e880d8ca0912f06bab84efd9166f77b227bee8
+  src/app/api/data/[pageId]/route.ts: 479597158e611545a9969afd8e4f838cbf229e33916c34dc470d8e02f479dd2c
+  src/app/api/forms/compile-utility-css/route.ts: 5d0b43162f336cba03a5824b640e623cc50cfd40736041387c9305377949364a
+  src/app/api/health/ready/route.ts: d9b710e924fae78c4d8e30ab71cfa008457a9d31543f02b903e0e9f95151b7a2
+  src/app/api/me/profile/route.ts: 1784c65d2df4a89cdaffbb080881b9f437c798575eebfa45288367f7274c5321
+  src/app/api/me/settings/route.ts: 3affc9f157840ab4c3d436755d4e310a70e60e09dc818d9d7dd717ec3ac1feff
+  src/app/api/navigation/route.ts: 5f27d35a1b0b41e702f9a8ccdb12ea645d6202c44e1bbbba952960344918559a
+  src/app/api/signup/route.ts: fd318e28cfa1a57684e11e3fb2f5de3b331ffba522b983401208fb8fbd744bd2
+  src/app/api/user-rights/chat/route.ts: 4d59e4fdb5c34df6d38a3c7f91733481ea7b08581d4144a33c08f9f555704075
+  src/app/api/user-rights/route.ts: ebb8c8db6185103eef35d589586abf72e3bbc75848868b39e1669f170a04a411
+  src/app/data/[pageId]/page.tsx: e7b2ce245a1da1cf6f0976d5a67c4844ca89cf8a6201939df13662dc66e71e28
+  src/app/globals.css: 98e5c1af7144b8bc7cd3cf6e158120398702eb7477dcec4500505a653274de26
+  src/app/layout.tsx: 9a5b8e008e4747b4e1dfc0f7a68ea036e2fa717d78e7b09d47a35e9888791aae
+  src/app/login/page.tsx: 7942366a84795ddd443041d6da89c1994a6ac04533eb9f48b6120b75d3db5e78
+  src/app/page.tsx: 30f0160f005bf942404233381802362e8a4c81a3859dde53dbf68fb9f55eb4a4
+  src/app/profile/page.tsx: 5209c4a6b65f308b9d8b199a92a4720e484a755f9cd2c34ebbaaf797a41718e9
+  src/app/profile/profile-client.tsx: 8cfa1470b15db64584535b5fef32cc5e6e2d8bbd1009936fe7eb417f57a41ca8
+  src/app/signup/page.tsx: 5a2b3ddedfdde6c44d999775a56bd46417e07edd2b24a2b14ba528a667cf90db
+  src/app/user-rights/page.tsx: ae3d8f66b88aabfca99ba0e2010ee7fac225d87cbeb038d152e1ddc3c6167f9e
+  src/app/user-rights/rights-assistant.tsx: 1aed58fa22b11c3f86a36394b31a4ac71e42958334151e21a08d0f6b04e2bc5f
+  src/app/user-rights/rights-client.tsx: bf9a1ce9ff3a6ef722bda4be01efedcb3be5420df47ca07cd113fcf8724cdb2f
+  src/application-navigation.ts: 126756807825a717efe815137c80fa400635b75ca448ed54ea26dea50daf0af9
+  src/components/data-pages/registry.tsx: 035763f194e722130d4557bf89b95ea4fcc224056260a17bae1b1fd2b0982042
+  src/data-pages.ts: f9b0f7335e9f1868168392e0f42855593d3e9fb888cffa8d79bb297f27bd3b7a
+  src/entity-method-runtime/client.ts: 48b876c4f743ade7860e1cbe4bc5ec7f3a201700e77d0da498db68b922c79388
+  src/home-navigation.ts: 2105562df34c810a27b02a3b5e97ddab32533e406a95f8e61f474a43623c2f56
+  src/i18n/dictionaries.ts: 435bbe04a366d1c350036f57c2fb26e956a02e1cdd1f1cead840805ca23e8ec6
+  src/i18n/links.ts: 66268d06abace8954e00df10f3f5481b2292f7eeb1ecc4b5a9ae685b36e5b451
+  src/i18n/server.ts: dd8b85e426cdfb52add1bd52fbff70f4fca027c0ce8ea1bd20e0fcc63a4b128c
+  src/json-endpoint.ts: 547f421affbed3d183cc94db0a319a2d794803a892c4f0acd836ede513ce8ea2
+  src/navigation-active.ts: 44d257c9e2660ced824136968742a78255e07a9fdee62f31de818047e35ad444
+  src/server/access-guard.ts: b50bc2e46c5605d77a1c53d388733c4c8a030cdd5427907be6a7d12cee7a0cff
+  src/server/accounts.ts: 98a9399a201a26e41f8af542a031412c6d12e2a388ba5b0e230c82240ba6d02a
+  src/server/application-access.ts: 6aa7e2c0d58d2a23f02c2fb4ab84ba7d1aab2dc75a80bfa8a255802c4a776b2c
+  src/server/auth-options.ts: 140ad12a6b8aab769a460937166e423dc7b62aaff87765050a5064aeabf014ea
+  src/server/config.ts: 12dd07a4480a44311d3f7ad71dfde41bc64fa8d5352348f134482e91ee68fccf
+  src/server/data-access.ts: f6916a7fcc161740e1c5f39c48ecab65e157f05d571ce97594d38b4dd26313bc
+  src/server/data-chat-history.ts: 25224a593812da4964267e58cbd948578ab832ac9e4f34ac3e682c9e720f8d38
+  src/server/data-chat-provider.ts: 54d7ee418a6e51b8b9dd0ece867704f6cce9b2ef47e79c4ad594e81faa378c3c
+  src/server/data-chat.ts: 6dd774839b2980a55bb83fb4baa0f93f804455f0292b1fd3dcf6f90cd3cd5c0b
+  src/server/data-model.snapshot.json: 57eceda143dd8d0001ba7e44f95325ec592906865afa47137a09c899f7ba8d16
+  src/server/data-model.ts: 10dede04a3b5d0b1f6985cacbe36200753b01c7a085b9e720836f23622296b9e
+  src/server/data-page-audit.ts: bd0eadfaa9c0db83a9ad7592e351cf023f87dbcd32a7918f42401eee56822f80
+  src/server/data-page-extensions.ts: 72b0f71b2970db03c6c75321e686cb016fb4fa927c1d80094c9c0f0b5405c726
+  src/server/data-page-query.ts: 83173172172f0b47eca7ccae0afc66bf66ada09273796697f0a0c2cfbb66f4fa
+  src/server/data-pages.ts: 1435dc6f7aa3d9033ed466d7f89d58bb3d643a34b5f7f5dfec4c7713cc1aedd7
+  src/server/data-relations.ts: 21688c04218303e3645b4df72acda9f53f32bad047252bfc22c6217dafa3cee9
+  src/server/database.ts: d937cffb5e10de289f230bdc22764e9ae78370233825120fcf1b4915baea7668
+  src/server/default-screen.ts: c33bc832aad2fec36b8aec90d693ed488e0d3f26c5190ecb7deaf7d0483ddcd6
+  src/server/diagnostics.ts: 8700b668276692b728b9a5ad86f6104c2f5bb14b3152f63fa2fc7c0ce3e1cac8
+  src/server/entities.ts: 83391857c45ba1194e37229326ac4d591ce42e32d741c234610150bc62d2262b
+  src/server/entity-method-runtime.ts: 398488620e6315807390079013f0f99971bc586688fcb9c497cd5c673a21b608
+  src/server/error-causes.ts: 526095bdcf32dd7200b662e04775ec30e6e99c16c5ebbb69ec7b87e1d1826fca
+  src/server/errors.ts: bf8dbcfb21935a9a42ba0983fa4f788c6cf7b8ab7001442529874ac62c4a5302
+  src/server/form-source.ts: 61537347e9f3cabbb878c9e7320ea0cf091a301b8c2e26391dec9ccf3f683344
+  src/server/http.ts: d9bbee492a7d7f15d3f899fce0169debf660c98783f6c23ee2da8dcfa83357b8
+  src/server/identity.ts: 31244fa56d7c39a12f32b901b9a8052e2e97ddb7d62cd236ebd5af7a321a5832
+  src/server/initialAccounts.ts: 8c111cb3e7265b9b724dc223ddbb61da060d48abb61479c6aa2a45ff2f3bf253
+  src/server/json-endpoint.ts: ee9df9017bbb3efd59dd1f37dea32aafb4b997f8d132cec80d4bf8ab1d997c08
+  src/server/manifest.ts: c9217e5bfc27733f179609fc80437b23846b8c28b0c83f3718cee1fc2020dd31
+  src/server/navigation.ts: e36600cb99bbecd8c310b4c5cf35ccf7a571eeceb9dd0b0e4bd11184f990f70c
+  src/server/owned-data-model.json: 2bd5b61befec0d221cd1ce0a06f69353f5b9797f634a9b785a25d578404a822b
+  src/server/permissions.ts: 63be19346944660b182fe80b08f123442c5a3cf7c918c218571d08825152c569
+  src/server/profile-store.ts: 6cb63bd2ed1d410b64c5877304b630cb6fe3cedfd56112c1d3337d4ebce6b058
+  src/server/readiness.ts: 9e7c3d0f2799fad2206e35a1ed96d1243f5843657404fffe17769715f04ac29c
+  src/server/record-attachments.ts: c7cb01a49b71df39c0f2db3b7c0b38f1fe0e7dbe5ec70bef396b9b8a566de1ff
+  src/server/rights-chat.ts: c6e2afeffd12831a888839660ef027626298406baad3d72b4964ff1ec8d7860d
+  src/server/settings.ts: 09f9a479511071a685ee35a6920a629a5e9e4e5f0ae23ec3d0a43da93f70578c
+  src/server/setup.ts: e5f9935a9aa075b37079622974bc4ad730284eaabfe4f4a75a7739b7afdb5eec
+  src/server/user-profile.ts: 2cdafdbb84a48d5eb1be4969e10957f532075c5fbdcc391346315b6aa6e609cb
+  src/server/user-rights.ts: 04afe4e6d587d012365783dd94113e85b32766b576e1c0379dcac1bf092e9bcf
+  src/server/validation.ts: d608a82d1c53ac64d86ad72a12a5233bc47fad7ce80e79559861c256a807c160
+  src/types/next-auth.d.ts: c325a65e4bd6d6f1e5be5f1eeeda6ccdf30b7462eafd6146f2f449187bb001b3
+  tests/acceptance.ts: 427821c448df6b1d3694bf0b56e8e94ba3749212212cb7d77a1f43052deb7bdc
+  tests/browser.ts: 4ef4b00003af410fa9efdf36187876980aa6d43d3bf229e59642b489eee82794
+  tests/contracts.test.ts: 3a550e83c29de4ed079cb8444a99dc2c680b68634b74a26cdfb82190497afbd0
+  tests/data-page-audit.test.ts: ef555bba9f63354d9615881983238aae5d1ca093a1ebf77bc9420d9d2ad327de
+  tests/home-navigation.test.ts: 5f0badd38f139e16d7a5a88afb6dbe073f8ffd8756be9ebe940006b85ff59158
+  tests/restart.ts: 2e88aad341947fa88db628269e26d9388385e7103ff0a9b2ec7b648e40c064d2
+  tests/runtime-diagnostics.test.ts: 8f75968e49c9bce343771c406d132d60d9dd881b4253529f7bdaa6fa8aefa9ac
+  tests/ui-smoke.ts: bf7ed0f7ac985921879a022297a4a6482af8720bbc6f8ec825db5a2dec5f6502
+  tsconfig.json: e305d5301ee4ae459c3ad9062ef75fcd3b9f20a3582adc66a637f4e34dec7158
+  vendor/gdmn-data-chat-0.1.0.tgz: 9b2bf4db264785329d9b2614803a474ae8a65bd89fa159c2cadbb68334948ed8
+  vendor/gdmn-data-model-tools-0.1.0.tgz: f79af55a2fe1024d062bc2e094aa309082415ceb18775d0bdeaf65085de9c793
+  vendor/gdmn-data-model-tools-85acfa7f322695f4ea6fccd5c19a626fffc0b10fbf2a7ed56757dabef94325df.tgz: 85acfa7f322695f4ea6fccd5c19a626fffc0b10fbf2a7ed56757dabef94325df
+  vendor/gdmn-data-runtime-0.1.0.tgz: d0388df3710b33f5e103a7426b193a531181da7bb1fdf12e959b1473b209f6b0
+  vendor/gdmn-data-ui-0.1.0.tgz: 670f8d0b7ace6d5e357cf8041240068a3f0a64ee0d17fe5338571e4e19dd19de
+  vendor/gdmn-db-er-0.0.0.tgz: ceed53e5f9475e3ef977a328d46b4f5f160d5e9e2bad11e7451bc9fff0bdfa47
+  vendor/gdmn-db-er-de5ca426adb106e7a4578c7a17330a62ac2112134c5c1147fb58031722c08e84.tgz: de5ca426adb106e7a4578c7a17330a62ac2112134c5c1147fb58031722c08e84
+  vendor/gdmn-db-mongo-0.0.0.tgz: f8d206bbc35739e9b19c9e0e3d085fdf6454efb331dcd9e5399e61f4096b3465
+  vendor/gdmn-model-reference-0.1.0.tgz: 85c7bd269b14e41bf7d715d75fc1c53675b87285cace336c91bf17ea26bb32e9
+  vendor/gdmn-model-reference-d803823dbfeb4c2dc8fad3c38755fad589096b9087e142b258a939331049ac66.tgz: d803823dbfeb4c2dc8fad3c38755fad589096b9087e142b258a939331049ac66
+  vendor/gdmn-model-system-0.1.0.tgz: 4c03d3921a4a810e05e5d48793dd484b8ad9331d1a8c828a1c632b2070854726
+  vendor/gdmn-model-system-db61ec5219dd50126aec7342d03936befd504cfef0394eb5fca469c6ae165c15.tgz: db61ec5219dd50126aec7342d03936befd504cfef0394eb5fca469c6ae165c15
+  vendor/gdmn-permissions-0.0.0.tgz: 0126f2e1f4ec418f679a59012d44d1b4b8946554da438aac3e6b0b2c848fe292
+  vendor/gdmn-ui-0.0.0.tgz: 8b82d83e433c445750ede475e860318020d55ae39b6121667f45ceae0490bd4e
+  vendor/gdmn-user-profile-0.1.0.tgz: aa4594f2374aa3b8d24af3d1069d39b90d288e79f12cd8b643db308dabfc22cf
+  vendor/gdmn-user-rights-0.1.0.tgz: 989de05e85fc81b7872a77541c9536a430788b97951c57391643fa52bc216a26
+  vendor/model-dcaabf1b7202dc604dcac28dd918370030922c93e4d8b9cf7c241788a16e80eb-97dead6ea7f642d74b4c7ebcc24f9052a5b135e74471eb21e9969e76b431c0f4.tgz: 97dead6ea7f642d74b4c7ebcc24f9052a5b135e74471eb21e9969e76b431c0f4
+codePaths:
+  - .env.example
+  - .gitignore
+  - README.md
+  - app.manifest.yaml
+  - model.imports.yaml
+  - model.manifest.yaml
+  - next.config.ts
+  - package.json
+  - pnpm-lock.yaml
+  - pnpm-workspace.yaml
+  - scripts/accounts-provision.ts
+  - scripts/command.ts
+  - scripts/db-bootstrap.ts
+  - scripts/db-structure.ts
+  - scripts/env-init.mjs
+  - scripts/environment.mjs
+  - scripts/owner-create.ts
+  - scripts/prepare-form-sources-manual.mjs
+  - scripts/prepare-form-sources.mjs
+  - scripts/runtime.mjs
+  - src/app/_components/ApplicationDataPage.tsx
+  - src/app/_components/ApplicationHome.tsx
+  - src/app/_components/AuthForm.tsx
+  - src/app/_components/SessionFooter.tsx
+  - src/app/_components/StandaloneApplicationShell.tsx
+  - src/app/_components/StandaloneDataAssistant.tsx
+  - src/app/_components/StandardDataPage.tsx
+  - src/app/_components/UserProfileProvider.tsx
+  - src/app/_components/useHydrated.ts
+  - src/app/api/app-settings/route.ts
+  - src/app/api/auth/[...nextauth]/route.ts
+  - src/app/api/data/[pageId]/attachments/route.ts
+  - src/app/api/data/[pageId]/chat/route.ts
+  - src/app/api/data/[pageId]/route.ts
+  - src/app/api/forms/compile-utility-css/route.ts
+  - src/app/api/health/ready/route.ts
+  - src/app/api/me/profile/route.ts
+  - src/app/api/me/settings/route.ts
+  - src/app/api/navigation/route.ts
+  - src/app/api/signup/route.ts
+  - src/app/api/user-rights/chat/route.ts
+  - src/app/api/user-rights/route.ts
+  - src/app/data/[pageId]/page.tsx
+  - src/app/globals.css
+  - src/app/layout.tsx
+  - src/app/login/page.tsx
+  - src/app/page.tsx
+  - src/app/profile/page.tsx
+  - src/app/profile/profile-client.tsx
+  - src/app/signup/page.tsx
+  - src/app/user-rights/page.tsx
+  - src/app/user-rights/rights-assistant.tsx
+  - src/app/user-rights/rights-client.tsx
+  - src/application-navigation.ts
+  - src/components/data-pages/registry.tsx
+  - src/data-pages.ts
+  - src/entity-method-runtime/client.ts
+  - src/home-navigation.ts
+  - src/i18n/dictionaries.ts
+  - src/i18n/links.ts
+  - src/i18n/server.ts
+  - src/json-endpoint.ts
+  - src/navigation-active.ts
+  - src/server/access-guard.ts
+  - src/server/accounts.ts
+  - src/server/application-access.ts
+  - src/server/auth-options.ts
+  - src/server/config.ts
+  - src/server/data-access.ts
+  - src/server/data-chat-history.ts
+  - src/server/data-chat-provider.ts
+  - src/server/data-chat.ts
+  - src/server/data-model.snapshot.json
+  - src/server/data-model.ts
+  - src/server/data-page-audit.ts
+  - src/server/data-page-extensions.ts
+  - src/server/data-page-query.ts
+  - src/server/data-pages.ts
+  - src/server/data-relations.ts
+  - src/server/database.ts
+  - src/server/default-screen.ts
+  - src/server/diagnostics.ts
+  - src/server/entities.ts
+  - src/server/entity-method-runtime.ts
+  - src/server/error-causes.ts
+  - src/server/errors.ts
+  - src/server/form-source.ts
+  - src/server/http.ts
+  - src/server/identity.ts
+  - src/server/initialAccounts.ts
+  - src/server/json-endpoint.ts
+  - src/server/manifest.ts
+  - src/server/navigation.ts
+  - src/server/owned-data-model.json
+  - src/server/permissions.ts
+  - src/server/profile-store.ts
+  - src/server/readiness.ts
+  - src/server/record-attachments.ts
+  - src/server/rights-chat.ts
+  - src/server/settings.ts
+  - src/server/setup.ts
+  - src/server/user-profile.ts
+  - src/server/user-rights.ts
+  - src/server/validation.ts
+  - src/types/next-auth.d.ts
+  - tests/acceptance.ts
+  - tests/browser.ts
+  - tests/contracts.test.ts
+  - tests/data-page-audit.test.ts
+  - tests/home-navigation.test.ts
+  - tests/restart.ts
+  - tests/runtime-diagnostics.test.ts
+  - tests/ui-smoke.ts
+  - tsconfig.json
+  - vendor/gdmn-data-chat-0.1.0.tgz
+  - vendor/gdmn-data-model-tools-0.1.0.tgz
+  - vendor/gdmn-data-model-tools-85acfa7f322695f4ea6fccd5c19a626fffc0b10fbf2a7ed56757dabef94325df.tgz
+  - vendor/gdmn-data-runtime-0.1.0.tgz
+  - vendor/gdmn-data-ui-0.1.0.tgz
+  - vendor/gdmn-db-er-0.0.0.tgz
+  - vendor/gdmn-db-er-de5ca426adb106e7a4578c7a17330a62ac2112134c5c1147fb58031722c08e84.tgz
+  - vendor/gdmn-db-mongo-0.0.0.tgz
+  - vendor/gdmn-model-reference-0.1.0.tgz
+  - vendor/gdmn-model-reference-d803823dbfeb4c2dc8fad3c38755fad589096b9087e142b258a939331049ac66.tgz
+  - vendor/gdmn-model-system-0.1.0.tgz
+  - vendor/gdmn-model-system-db61ec5219dd50126aec7342d03936befd504cfef0394eb5fca469c6ae165c15.tgz
+  - vendor/gdmn-permissions-0.0.0.tgz
+  - vendor/gdmn-ui-0.0.0.tgz
+  - vendor/gdmn-user-profile-0.1.0.tgz
+  - vendor/gdmn-user-rights-0.1.0.tgz
+  - vendor/model-dcaabf1b7202dc604dcac28dd918370030922c93e4d8b9cf7c241788a16e80eb-97dead6ea7f642d74b4c7ebcc24f9052a5b135e74471eb21e9969e76b431c0f4.tgz
+currentVersion: ""
+versionSources: {}
+bump: patch
+version: 1.0.0
+language: ru
+reason: "Сборка · файлы приложения и проекта: 131 · спецификации и диаграммы: 3"
+summary: "Сборка · файлы приложения и проекта: 131 · спецификации и диаграммы: 3"
+changelog: |-
+  Сборка · файлы приложения и проекта: 131 · спецификации и диаграммы: 3
+  .env.example
+  .gitignore
+  README.md
+  app.manifest.yaml
+  doc/spec/0044.pos-system-max-db.md
+  doc/spec/pos-waiter-spec.md
+  doc/spec/rest-api-spec.md
+  model.imports.yaml
+  model.manifest.yaml
+  next.config.ts
+  package.json
+  pnpm-lock.yaml
+files:
+  - path: doc/spec/0044.pos-system-max-db.md
+    baseline: null
+    working: null
+    proposed: null
+    baselineRevision: null
+    workingRevision: 7e65b683c20698531ace1d37cbb44122198d94f51bf291044e7f0fd9bd23f957
+    revision: 7e65b683c20698531ace1d37cbb44122198d94f51bf291044e7f0fd9bd23f957
+    manual: true
+    drafted: false
+    binary: true
+  - path: doc/spec/pos-waiter-spec.md
+    baseline: null
+    working: "# Рабочее место официанта\r
+
+      \r
+
+      Мне нужно приложение для официантов ресторана и кафе, которое работает на
+      телефоне и планшете.\r
+
+      Официант ведет заказы гостей зала: смотрит карту зала со столами, берет
+      заказ, набирает блюда\r
+
+      из меню, сохраняет заказ у себя и передает его «в работу» — на кухню и в
+      систему заведения.\r
+
+      Часть заказов приходит сама: посетитель оформил их на кассе. Я вижу все
+      кассовые заказы\r
+
+      выбранной точки, относящиеся к столам её залов, могу открывать их только
+      для просмотра и\r
+
+      обслуживаю, но изменять их не могу.\r
+
+      \r
+
+      Язык приложения — русский. Работаю с телефона шириной от 360 px и с
+      планшета. Нужны темная и\r
+
+      светлая темы, переключение — в меню учетной записи.\r
+
+      \r
+
+      ## С чем я работаю\r
+
+      \r
+
+      Приложение построено на общей модели данных POS и подключает ее как
+      зависимость. Описание\r
+
+      этой общей модели — отдельный файл, я приложу его к этому запросу.\r
+
+      Это общая основа для разных кассовых решений: рабочие места кассиров,
+      киоски самообслуживания,\r
+
+      рестораны, бары, магазины. Товары, заказы, залы и столы, меню с ценами,
+      сотрудники — это\r
+
+      общие данные решения, они хранятся в общей модели. Приложение не создает
+      собственных копий\r
+
+      общих данных и не меняет их смысл.\r
+
+      \r
+
+      Своих отдельных справочников у меня нет: залы, столы, меню и цены приходят
+      из внешней\r
+
+      системы, а карты скидок заводит администратор точки. Войти можно по
+      учетной записи или по\r
+
+      пину, который назначил администратор, — работаю я одинаково в обоих
+      случаях. Мои настройки\r
+
+      и статистика привязаны ко мне независимо от способа входа. Другой официант
+      мои заказы на\r
+
+      столе видит, но изменять чужое не может.\r
+
+      \r
+
+      При входе выбираю точку обслуживания, на которой работаю. Смена точки
+      посреди работы не\r
+
+      предусмотрена, пока заказы не сохранены.\r
+
+      \r
+
+      ## Какие экраны я хочу видеть\r
+
+      \r
+
+      Три экрана, переключение между ними без перезагрузки:\r
+
+      \r
+
+      - **Карта залов** — обзор зала: вкладки залов, столы карточками, рядом —
+      заказы выбранного\r
+
+      \  стола;\r
+
+      - **Все заказы** — список моих заказов с фильтрами по залу и статусу;\r
+
+      - **Экран заказа** — меню и корзина (на телефоне — вкладки «Меню» и
+      «Заказ», на планшете —\r
+
+      \  две колонки).\r
+
+      \r
+
+      Навигация: горизонтальный переключатель «Карта залов» / «Все заказы» над
+      рабочей областью —\r
+
+      на всех экранах. Отдельных навигационных панелей нет ни на телефоне, ни на
+      планшете — место\r
+
+      остается для содержимого. После сохранения или передачи заказа я
+      возвращаюсь туда,\r
+
+      откуда его открыл.\r
+
+      \r
+
+      Во время обмена данными (обновление, сохранение, передача, открытие
+      переданного заказа)\r
+
+      контент затемняется, ввод блокируется, под шапкой бежит тонкая полоска
+      прогресса. Вместо\r
+
+      крутящегося кружка загрузки на пустых местах — плавно мигающие серые
+      заглушки. Шапка одна на\r
+
+      всех экранах: слева — название точки, справа — кнопка «Обновить данные»,
+      рядом с ней\r
+
+      индикатор смены с датой — «Смена · 17 декабря» (не просто слово «Смена»),
+      и меню учетной записи\r
+
+      (там же переключение темы и выход). У администратора в шапке, правее всех,
+      — кнопка\r
+
+      «Администрирование» (см. раздел «Администратор точки»).\r
+
+      \r
+
+      ## Статусы заказа\r
+
+      \r
+
+      - **Черновик** — сохранен в приложении, еще не передавался;\r
+
+      - **Передан** — передан во внешнюю систему, ожидает выполнения;\r
+
+      - **Дозаказ** — заказ уже передавался, и я добавил новые позиции, которые
+      еще не переданы;\r
+
+      - **Ошибка отправки** — последняя передача не удалась;\r
+
+      - **Выдан** — выдан гостю, закрыт или оплачен во внешней системе;\r
+
+      - **Отменен** — отменен.\r
+
+      \r
+
+      «Дозаказ» — не отдельный заказ: это переданный заказ, у которого появились
+      новые\r
+
+      неотправленные позиции. На плитке стола и в фильтрах он считается открытым
+      заказом.\r
+
+      \r
+
+      ## Карта залов\r
+
+      \r
+
+      Вкладки залов под шапкой, идут по алфавиту; у каждой вкладки — количество
+      моих заказов\r
+
+      в этом зале. Последний открытый зал запоминается.\r
+
+      \r
+
+      Стол — карточка: номер, вместимость, сколько времени открыт заказ, сумма и
+      цветная подсветка\r
+
+      состояния. Состав заказа на карточке не показывается: все карточки одной
+      высоты, ряд не\r
+
+      растягивается. Состав смотрю сбоку — в панели выбранного стола, там же
+      сводка его заказов.\r
+
+      Свободный стол подписан «Стол N» и открыт для нажатия. Занятый другим
+      официантом\r
+
+      помечен «Занят», нажатие без действия. Мой — по нажатию показывает сводку
+      заказов стола и\r
+
+      кнопку «+ Новый заказ». На одном столе может быть несколько независимых
+      заказов.\r
+
+      \r
+
+      Столы идут по возрастанию номера.\r
+
+      \r
+
+      Выбранный стол подсвечен. Если на столе нет моего заказа или черновика,
+      подсветка снимается,\r
+
+      когда я ухожу с него — нажимаю мимо стола или перехожу в другой раздел.
+      Стол с моим заказом\r
+
+      или черновиком остается подсвеченным.\r
+
+      \r
+
+      Если на столе мой черновик, на карточке видна дата черновика. Черновик
+      прошлой смены\r
+
+      помечается заметно — например, словом «вчерашний», — чтобы старые хвосты
+      бросались в глаза.\r
+
+      Приложение само ничего не удаляет и не архивирует: передать или удалить
+      старый черновик\r
+
+      решаю я сам.\r
+
+      \r
+
+      Карта зала читается из базы и сама по себе не обращается к внешней
+      системе. Обновление из\r
+
+      внешней системы — только по кнопке «Обновить данные», при старте смены и в
+      моменты,\r
+
+      описанные ниже.\r
+
+      \r
+
+      Нажатие на свободный стол — вопрос количества гостей, затем «Создать
+      заказ». Нажатие на свой\r
+
+      стол — сводка стола. Создание отменяется с объяснением, если у стола
+      появился чужой активный\r
+
+      заказ или на сегодня нет меню.\r
+
+      \r
+
+      ## Номер и дата заказа\r
+
+      \r
+
+      Номер нового заказа — это номер стола и порядковый номер через точку: у
+      стола 12 это 12.1,\r
+
+      12.2 и дальше. Порядковый номер — наименьший свободный среди открытых
+      заказов на этом столе;\r
+
+      если у стола нет номера — 0.1. После первой передачи внешняя система может
+      заменить номер\r
+
+      своим.\r
+
+      \r
+
+      Заказ хранит бизнес-дату смены. Она приходит из внешней системы вместе с
+      меню и списком\r
+
+      заказов; если той даты нет — берется календарный день. Последняя известная
+      дата запоминается\r
+
+      и используется, пока внешняя система недоступна. По этой дате отбираются
+      заказы смены.\r
+
+      \r
+
+      ## Все заказы\r
+
+      \r
+
+      Список всех моих заказов по точке, от новых к старым, — компактный грид:
+      одна строка на\r
+
+      заказ. В строке: номер и время, зал и стол, гости, статус, сумма. Состав в
+      строках не\r
+
+      показывается — смотрю его, открыв заказ. Чужие заказы в список не
+      попадают. Поиска по\r
+
+      списку нет — заказ нахожу через зал или фильтр.\r
+
+      \r
+
+      Статусы, которые я вижу: черновик, передан, дозаказ, ошибка отправки,
+      выдан, отменен\r
+
+      (см. «Статусы заказа»). Фильтры над сеткой: источник («Мои заказы» / «С
+      кассы»), «Все залы»,\r
+
+      «Все статусы» (мультивыбор) и сброс. Пока фильтр статусов не «все», строки
+      заказов\r
+
+      подгружаются — иначе «Дозаказ» не определить верно.\r
+
+      Если список пуст — понятное сообщение, что заказов еще нет.\r
+
+      \r
+
+      Черновик можно удалить и прямо из списка: в строке черновика — «Ещё»,
+      затем подтверждение\r
+
+      «Удалить черновик заказа?» — то же действие, что и с экрана заказа.
+      Удалять из списка можно\r
+
+      только черновики: переданные и закрытые заказы не удаляются.\r
+
+      \r
+
+      ## Точка и меню\r
+
+      \r
+
+      Перед началом работы выбираю точку обслуживания. Дальше приложение
+      показывает залы, столы\r
+
+      и заказы этой точки из базы и при обновлении подтягивает из внешней
+      системы меню на сегодня:\r
+
+      товары, группы, позиции с ценами.\r
+
+      \r
+
+      Одно и то же блюдо внешняя система может указать в меню дважды — например,
+      когда блюдо\r
+
+      входит в два раздела. Для меню это одна позиция: первая строка блюда
+      сохраняется с ее ценой\r
+
+      и остатком, повторные строки пропускаются, и в сообщении после обновления
+      видно, сколько\r
+
+      повторных строк пропущено. Обновление не ломается из-за таких строк.\r
+
+      \r
+
+      Прайс-листы активны «на сегодня»: не отключены, даты действуют. Несколько
+      активных —\r
+
+      переключатель в шапке заказа. Нет ни одного — создать заказ нельзя,
+      приложение объясняет\r
+
+      это понятным сообщением.\r
+
+      \r
+
+      ## Экран заказа\r
+
+      \r
+
+      ### Открытие\r
+
+      \r
+
+      Заказ открывается из сохраненных данных приложения. Если заказ уже
+      передавался во внешнюю\r
+
+      систему, при открытии приложение сверит его с внешней системой и подтянет
+      актуальный состав,\r
+
+      статусы и суммы. Несохраненные правки при этом не пропадут. Строки,
+      ушедшие во внешнюю\r
+
+      систему, показываются как переданные — «только чтение».\r
+
+      \r
+
+      Если внешняя система отвечает, что заказ не найден, заказ помечается
+      отмененным, список\r
+
+      обновляется, а мне объясняют, что произошло.\r
+
+      \r
+
+      Закрытый или оплаченный заказ открывается для просмотра: редактировать
+      нельзя, кнопки\r
+
+      неактивны.\r
+
+      \r
+
+      ### Меню\r
+
+      \r
+
+      Меню открывается списком категорий: ровная сетка плиток, на каждой —
+      название категории\r
+
+      и число позиций («73 поз.»). Категории идут по алфавиту. Нажатие на
+      категорию открывает\r
+
+      ее блюда. В меню попадают только категории блюд для гостя — основные
+      вроде\r
+
+      «Первые блюда», «Горячее», «Напитки». Служебные группы — заготовки,
+      полуфабрикаты, сырьё —\r
+
+      в меню не показываются.\r
+
+      \r
+
+      Группа, в которой нет собственных блюд, а только другие группы, — не
+      отдельный экран:\r
+
+      ее содержимое раскрывается сразу, без лишнего нажатия. Так из внешней
+      системы не\r
+
+      приезжают лишние уровни вроде служебных корней («Все ТМЦ», «Готовые
+      изделия»). Ссылка\r
+
+      «Назад к категориям» появляется только внутри группы, где лежат сами
+      блюда.\r
+
+      \r
+
+      Внутри категории вверху — ссылка «Назад к категориям» и название самой
+      категории, под ней\r
+
+      поиск по названию блюда, ниже — плитки блюд с ценой. Блюда внутри
+      категории идут по\r
+
+      алфавиту по названию.\r
+
+      \r
+
+      Если у группы есть подгруппы, второй уровень показывается такими же
+      плитками, и переход\r
+
+      повторяется. Если групп нет вовсе — плитки блюд открываются сразу и тоже
+      идут по алфавиту.\r
+
+      \r
+
+      Плитки категорий и блюд — ровная сетка: ширина у всех одна, в строке их
+      столько, сколько\r
+
+      влезает по ширине экрана; название переносится внутри плитки до двух
+      строк, а высота строки\r
+
+      выравнивается по самой высокой плитке — ряды остаются ровными.\r
+
+      \r
+
+      Количество в позиции меню не ограничивает выбор: остатки контролирует
+      внешняя система,\r
+
+      она откажет при передаче, если чего-то нет. Отметки «Закончилось» по
+      остатку не делается.\r
+
+      Недоступным блюдо делает только административное отключение строки меню
+      (флаг disabled) —\r
+
+      такое блюдо в заказ добавить нельзя и оно показывается помеченным.\r
+
+      \r
+
+      Карточка блюда: первое нажатие добавляет позицию, повторное — увеличивает
+      количество (рядом\r
+
+      с блюдом кнопки «плюс» и «минус»). Позиции уже в корзине подсвечиваются.\r
+
+      \r
+
+      ### Корзина\r
+
+      \r
+
+      - Новые позиции редактируются: количество (кнопки «плюс» и «минус» или
+      ввод с клавиатуры,\r
+
+      \  дробные тоже), комментарий до 500 знаков, удаление.\r
+
+      - Переданные позиции — «только чтение». Повтор того же блюда увеличивает
+      количество\r
+
+      \  существующей строки, а не создает новую. Если все строки блюда уже
+      переданы, повтор\r
+
+      \  добавляет новую редактируемую строку дозаказа или увеличивает
+      существующую непереданную\r
+
+      \  строку того же блюда; переданные строки не меняются.\r
+
+      - Вид строки — чек: название, количество × цена, сумма. До ответа внешней
+      системы построчной\r
+
+      \  скидки нет; после нее скидка показывается отдельно со знаком минус.\r
+
+      \r
+
+      ### Скидочная карта\r
+
+      \r
+
+      Строка выбора над корзиной: «Добавить скидочную карту» или «Скидочная
+      карта: {код}»\r
+
+      с процентом программы, справа — снять. Выбор — список карт точки с поиском
+      по номеру,\r
+
+      первый пункт «Без карты». Выбранная карта сразу сохраняется в заказе; во
+      внешнюю систему\r
+
+      она уходит при передаче.\r
+
+      \r
+
+      Подсказки под кнопками: с картой — «Скидка будет применена после отправки
+      в работу»; если\r
+
+      карту сняли после передачи — «Скидка будет отменена после отправки в
+      работу». Во время\r
+
+      открытия переданного заказа подсказки не дублируются.\r
+
+      \r
+
+      ### Итоги и передача\r
+
+      \r
+
+      Блок у корзины: «Подытог», «Скидка», «К оплате». Скидку приложение само не
+      считает: до\r
+
+      успешной передачи показывается только подытог (он же «К оплате»), после —
+      подытог, скидка\r
+
+      отдельно и «К оплате» по суммам внешней системы.\r
+
+      \r
+
+      Кнопка «Черновик» сохраняет заказ без передачи — вместе с выбранной
+      картой. Созданный\r
+
+      заказ можно сохранить и пустым, без единого блюда: официант занял стол за
+      гостями, а\r
+
+      блюда закажут позже — заказ остаётся черновиком с этим столом и числом
+      гостей, блюда\r
+
+      добавляются при следующем открытии. Пустой черновик при выходе не
+      удаляется — он\r
+
+      удаляется только явным действием. Черновик можно удалить целиком: «Ещё» →
+      «Удалить\r
+
+      черновик заказа?» → «Удалить» / «Отмена». Кнопка «Ещё» — заметная, с
+      подписью «Ещё», а не\r
+
+      только иконка из трёх точек: действия заказа должны находиться сразу.\r
+
+      \r
+
+      Кнопка «В работу» — сохранить и передать во внешнюю систему. Порядок
+      строгий: проверки →\r
+
+      при необходимости обновление данных → сохранение в базе → передача →
+      применение ответа.\r
+
+      \r
+
+      Проверки перед передачей: в заказе есть что передавать, стол и меню
+      заведены во внешней\r
+
+      системе, у каждой передаваемой позиции — товар и позиция меню, которые
+      есть во внешней\r
+
+      системе, все позиции из одного меню.\r
+
+      \r
+
+      Передается только новое: при первой передаче — весь состав, при дозаказе —
+      строки, которых\r
+
+      во внешней системе еще нет. Смена скидочной карты без новых позиций — тоже
+      полноценная\r
+
+      передача.\r
+
+      \r
+
+      Если заказ еще ни разу не передавался, спрашивается подтверждение:
+      «Передать заказ в работу?\r
+
+      Новые позиции будут переданы на производство». Повтор после ошибки идет
+      без подтверждения.\r
+
+      \r
+
+      После успешной передачи: строки, ушедшие во внешнюю систему, становятся
+      «только чтение»;\r
+
+      суммы, статусы и скидка — из ответа внешней системы; для заказа
+      сохраняется факт передачи.\r
+
+      Открытым остается дозаказ.\r
+
+      \r
+
+      При сбое передачи: заказ остается в базе с пометкой об ошибке отправки,
+      состав не теряется,\r
+
+      повтор «В работу» доступен. Сбой объясняется по-человечески.\r
+
+      \r
+
+      ### Числовой пример передачи\r
+
+      \r
+
+      Заказ на 100: подытог 100, скидки нет, к оплате 100. Внешняя система после
+      сохранения\r
+
+      вернула состав со скидкой 5 — в приложении подытог 100, скидка 5, к оплате
+      95. Дозаказ на 40:\r
+
+      подытог 140, скидка 7, к оплате 133.\r
+
+      \r
+
+      Суммы показываются как числа без знака валюты — например «95,00». Валюту
+      нигде задавать\r
+
+      не нужно: цены приходят из внешней системы, приложение их только
+      отображает.\r
+
+      \r
+
+      ## Обмен с внешней системой\r
+
+      \r
+
+      Внешняя система — главный источник данных о меню, столах и состоянии
+      заказа после передачи.\r
+
+      Обмен — по REST API; описание операций — в прилагаемом файле с описанием
+      API.\r
+
+      \r
+
+      Приложение запрашивает у внешней системы:\r
+
+      \r
+
+      - меню на сегодня: товары, группы, позиции с ценами, залы и столы;\r
+
+      - список заказов за смену: шапки заказов без состава — для сверки;\r
+
+      - один заказ с составом — при открытии переданного заказа;\r
+
+      - передачу заказа — создание при первой передаче и добавление новых
+      позиций при дозаказе.\r
+
+      \r
+
+      Приложение передает во внешнюю систему: состав (только новые позиции),
+      номер, стол, гостей,\r
+
+      карту. И получает обратно: код заказа во внешней системе, актуальный
+      состав, статусы и\r
+
+      суммы. Ключ доступа хранится в настройках точки — клиент приложения ключом
+      не владеет.\r
+
+      \r
+
+      Обновление данных выполняется: по кнопке «Обновить данные», при старте
+      смены, перед\r
+
+      передачей (если данные устарели больше чем на ~5 минут) и при открытии
+      переданного заказа.\r
+
+      \r
+
+      На ответ внешней системы по каждому запросу отводится не менее 60 секунд,
+      в том числе\r
+
+      для ранее созданных точек. Если в настройках точки указано большее время,
+      оно сохраняется.\r
+
+      Приложение дожидается ответа по меню и по списку заказов. Если один из них
+      пришёл с ошибкой,\r
+
+      при открытии точки и по кнопке «Обновить данные» я сразу вижу полученные
+      данные и сообщение,\r
+
+      что обновилось, что не удалось обновить и почему. Например, если меню
+      получено, а список\r
+
+      заказов недоступен, я вижу новое меню и предупреждение о заказах. Если
+      получить не удалось\r
+
+      ничего, приложение сообщает о сбое. Ответ «На сегодня нет меню» считается
+      полученным ответом.\r
+
+      \r
+
+      Частичное обновление не считается успешной сверкой перед передачей заказа.
+      Перед передачей\r
+
+      нужно снова выполнить сверку, даже если с предыдущей попытки прошло меньше
+      пяти минут.\r
+
+      \r
+
+      Если внешняя система отвечает, что заказ не найден, он помечается
+      отмененным, а список\r
+
+      заказов обновляется. Из-за сбоя связи заказы не удаляются и не отменяются:
+      заказ остается\r
+
+      у официанта с пометкой об ошибке отправки, повтор «В работу» доступен.\r
+
+      \r
+
+      Если внешний заказ нашелся, но его состав пришел пустым — как будто строк
+      нет, — приложение\r
+
+      не дает передавать в такой заказ и менять в нем карту. Сообщение честное:
+      состав заказа во\r
+
+      внешней системе пуст, заказ надо разобрать во внешней системе.\r
+
+      \r
+
+      Когда подтверждение строки дозаказа приходит позже самой передачи, строка
+      связывается с\r
+
+      исходной позицией заказа без повторной отправки.\r
+
+      \r
+
+      Если внешняя система подтверждает передачу, но в возвращенном составе нет
+      новых переданных\r
+
+      позиций (неполный ответ), прежний состав сохраняется, повторная отправка
+      этих позиций не\r
+
+      выполняется, и повтор дозаказа не разрешается до выяснения во внешней
+      системе.\r
+
+      \r
+
+      Если ответ на передачу дозаказа потерян и сверка не подтвердила добавление
+      строк, повтор\r
+
+      в приложении тоже не разрешается — спорный дозаказ разбирают во внешней
+      системе. Спорные\r
+
+      строки остаются в заказе непереданными, заказ целиком не блокируется: я
+      могу удалить эти\r
+
+      строки и продолжить работу с заказом.\r
+
+      \r
+
+      Если первая передача всего заказа закончилась неясно — связь оборвалась и
+      неизвестно,\r
+
+      дошла ли она, — заказ не застревает в тупике. Я сам убеждаюсь во внешней
+      системе, что\r
+
+      заказа там нет, и использую действие «Проверил в системе — заказа нет,
+      отправить\r
+
+      заново»: приложение снимает сомнительную отметку о передаче, и заказ
+      отправляется заново\r
+
+      как новый, без риска двойного заказа. Если заказ во внешней системе все же
+      нашелся,\r
+
+      приложение подтягивает его при обновлении данных, и заказ продолжает жизнь
+      как переданный.\r
+
+      \r
+
+      ## Администратор точки\r
+
+      \r
+
+      В приложении две роли: официант — всё, что описано выше, и администратор
+      точки.\r
+
+      \r
+
+      Администратором является тот, кто раньше других зарегистрировался сам,
+      через форму\r
+
+      регистрации в приложении. Это правило действует постоянно и проверяется
+      при каждом входе,\r
+
+      а не срабатывает один раз. Если аккаунт администратора удален,
+      администратором становится\r
+
+      тот, кто зарегистрировался следующим. Аккаунты, созданные не через
+      регистрацию в\r
+
+      приложении (служебные, технические), место первого администратора не
+      занимают.\r
+
+      \r
+
+      ### Вход в администрирование\r
+
+      \r
+
+      У администратора в шапке, справа вверху, есть кнопка «Администрирование».
+      У официанта\r
+
+      этой кнопки нет — он о ней вообще не знает.\r
+
+      \r
+
+      Ничего не открывается само при загрузке приложения: администрирование
+      всегда начинается\r
+
+      с нажатия этой кнопки. По нажатию открывается экран администрирования с
+      кнопками-разделами:\r
+
+      «Настройки точки», «Сотрудники», «Карты скидок». Открыл нужный раздел —
+      правишь параметры,\r
+
+      вернулся кнопкой «Назад» к экрану администрирования, еще раз — к рабочему
+      экрану, откуда\r
+
+      пришел.\r
+
+      \r
+
+      Если в заказе есть несохраненные правки, кнопка «Администрирование»
+      недоступна — сначала\r
+
+      сохраните или отмените правки.\r
+
+      \r
+
+      Если точка еще не настроена, экран администрирования сразу открывает форму
+      настройки\r
+
+      точки: название и тип точки, адрес внешней системы, ключ доступа,\r
+
+      кнопка «Проверить связь». Проверка прошла — приложение готово к работе; не
+      прошла —\r
+
+      форма показывает причину по-человечески и дает исправить.\r
+
+      \r
+
+      Для администратора, вошедшего в приложение без настроенной точки, пустой
+      экран выбора\r
+
+      точки подсказывает: «Точка не настроена — нажмите \"Администрирование\"
+      справа вверху».\r
+
+      Официант видит прежний текст: для начала работы администратор должен
+      подключить точку.\r
+
+      \r
+
+      На приемке: войти администратором в приложение без настроенной точки,
+      нажать\r
+
+      «Администрирование», настроить точку с нуля и продолжить работу с
+      заказами.\r
+
+      \r
+
+      ### Настройки точки\r
+
+      \r
+
+      Постоянный раздел: адрес внешней системы, ключ доступа, ожидание ответа —
+      60 секунд.\r
+
+      Кнопка «Проверить связь» делает проверочный запрос во внешнюю\r
+
+      систему и показывает результат. Если точка уже настроена, раздел сразу
+      открывается\r
+
+      с ее данными в полях — «новая точка» выбирается в списке явно. Залы,
+      столы, меню и цены\r
+
+      администратор в приложении не заводит — они приходят только из внешней
+      системы.\r
+
+      \r
+
+      «Ключ доступа» — это ключ внешней системы (секретный токен точки), а не
+      учетная запись\r
+
+      администратора: приложение не должно принимать в эти поля почту и пароль и
+      должно\r
+
+      запрещать браузеру подставлять туда сохраненные учетные данные.\r
+
+      \r
+
+      Сохранить настройки можно и когда внешняя система не отвечает: приложение
+      предупреждает,\r
+
+      что связь не удалась, но сохраняет название, адрес и ключ. Проверить их\r
+
+      можно позже кнопкой «Проверить связь».\r
+
+      \r
+
+      Строка меню в общей модели данных POS обязательно несет подразделение
+      продажи — таково\r
+
+      устройство этой модели. Внешняя система подразделение не передает, поэтому
+      приложение\r
+
+      само создает служебное значение и назначает его всем строкам меню из
+      внешней системы.\r
+
+      Никому оно не показывается: ни мастер настройки, ни настройки точки этого
+      поля\r
+
+      не содержат.\r
+
+      \r
+
+      ### Сотрудники\r
+
+      \r
+
+      Администратор заводит сотрудников: имя и код сотрудника во внешней системе
+      — заказы\r
+
+      передаются от имени этого кода. Каждому сотруднику можно назначить пин.
+      Войти можно и по\r
+
+      учетной записи, и по пину — как кому удобнее; официант, вошедший по пину,
+      работает как\r
+
+      обычно.\r
+
+      \r
+
+      Почту учетной записи указывают, только если сотрудник уже
+      зарегистрировался в приложении\r
+
+      сам — тогда оба способа входа ведут к нему. Сотруднику без регистрации
+      достаточно пина,\r
+
+      почту оставляют пустой. Если почта указана, но такой учетной записи в
+      приложении нет,\r
+
+      показать понятное объяснение: пусть сотрудник сначала зарегистрируется —
+      или оставьте\r
+
+      почту пустой и задайте пин.\r
+
+      \r
+
+      ### Карты скидок\r
+
+      \r
+
+      Пока внешняя система не отдает список карт, администратор заводит карты в
+      приложении:\r
+
+      программа скидок (название и процент) и карта (номер), каждая карта
+      привязана к точке.\r
+
+      Официант на экране заказа выбирает карту из этого списка — список карт
+      точки обновляется\r
+
+      сразу после того, как администратор сохранил новую программу или карту.\r
+
+      \r
+
+      Программы и карты хранятся в общих сущностях модели POS — скидочная
+      программа и карта\r
+
+      посетителя из приложения общей модели; собственных сущностей приложения
+      для этого не\r
+
+      создавать. Сами по себе это данные приложения: во внешней системе они не
+      хранятся и туда\r
+
+      не передаются.\r
+
+      \r
+
+      Номера — это номера карт, которые уже выпущены и активны во внешней
+      системе. Приложение\r
+
+      новые карты во внешней системе не создает. Название и процент программы —
+      подсказка\r
+
+      официанту: скидку считает внешняя система, в итогах заказа ее суммы.\r
+
+      \r
+
+      ## Требование к документации созданного приложения\r
+
+      \r
+
+      После создания приложения в его README должен появиться раздел «Обмен с
+      внешней системой»:\r
+
+      описание всех функций внешней системы, необходимых приложению для обмена,
+      — адрес, проверка\r
+
+      доступа, перечень операций с назначением и составом запросов и ответов,
+      правила применения\r
+
+      ответов. Описание — в прилагаемом файле с описанием API.\r
+
+      \r
+
+      ## Как это должно выглядеть\r
+
+      \r
+
+      Общий вид — матовый темный POS-инструмент: плоские поверхности, статус
+      передается цветом\r
+
+      рамки и подписи, без теней на каждой плитке. Светлая тема — тот же вид, но
+      в светлых тонах:\r
+
+      светло-серый холст и белые карточки. Переключение — в меню учетной
+      записи.\r
+
+      \r
+
+      **Оболочка.** Шапка на всех экранах: слева — название точки обслуживания,
+      справа — кнопка\r
+
+      «Обновить данные» (иконка с вращением во время обмена) и меню учетной
+      записи (иконка\r
+
+      пользователя; там же переключение темы и выход). У администратора в шапке,
+      правее всех, —\r
+
+      заметная кнопка «Администрирование». Под шапкой — горизонтальный
+      переключатель\r
+
+      «Карта залов» / «Все заказы»; отдельных навигационных панелей нет. Во
+      время обмена контент затемняется, ввод\r
+
+      блокируется, под шапкой бежит тонкая полоска прогресса; вместо крутящегося
+      кружка загрузки\r
+
+      на пустых местах — плавно мигающие серые заглушки.\r
+
+      \r
+
+      **Цвета.** Темная тема: фон — темный сине-серый, близкий к черному;
+      карточки — темные\r
+
+      серо-синие; текст — светлый; вторичные подписи — приглушенные. Статусы:
+      черновик —\r
+
+      оранжевый, передан — синий, готов к выдаче — зеленый, дозаказ — зеленая
+      рамка, ошибка\r
+
+      отправки — красный. Светлая тема: холст светло-серый, карточки белые,
+      статусы тем же\r
+
+      значением, но темнее.\r
+
+      \r
+
+      **Иконки.** Луна/солнце — переключение темы; круг со стрелками —
+      обновление данных; лупа —\r
+
+      поиск по меню; три точки — меню заказа; галочки — выбранные пункты и
+      статусы; крестик —\r
+
+      закрытие шторок и снятие фильтров; силуэт гостя — количество гостей;
+      шестеренка —\r
+
+      администрирование (только у администратора).\r
+
+      \r
+
+      **Размеры.** Шапка 56 px; панель вкладок телефона ~52 px; кнопки не меньше
+      44 px, главные —\r
+
+      48 px; плитка стола не меньше 140×120 px и не крупнее 220×170 px — на
+      широком экране в ряд\r
+
+      их не меньше четырех; плитка блюда ~172 px и на компьютере не крупнее;
+      скругления карточек\r
+
+      10–12 px; основной текст от 14 px; поля ввода 16 px. Заголовки экранов —
+      умеренного размера:\r
+
+      крупная надпись не должна съедать четверть экрана.\r
+
+      \r
+
+      **Адаптивность.** Телефон от 360 px — вертикальные списки; планшет от 640
+      px —\r
+
+      две колонки (карта ~62% + панель ~38%, меню ~62% + корзина не уже 290 px).
+      На большом\r
+
+      экране компьютера рабочая зона компактная: шрифты и плитки средней
+      величины, отступы\r
+
+      плотные — на обычном мониторе помещается заметно больше блюд и столов.
+      Страница целиком\r
+
+      не прокручивается — листаются только внутренние зоны, и каждая зона
+      обязательно\r
+
+      прокручивается, если ее содержимое не влезло: карта залов, панель стола и
+      заказа,\r
+
+      список заказов, меню. Панель стола и заказа видна целиком, без обрезки
+      краем экрана.\r
+
+      Горизонтальной прокрутки нет нигде.\r
+
+      \r
+
+      **Не использовать.** Тени на каждой плитке, градиенты, неон, текст мельче
+      14 px, статус\r
+
+      «только цветом без подписи», системную прокрутку на мобильных.\r
+
+      \r
+
+      ## Чего не будет в приложении\r
+
+      \r
+
+      - оплата и расчет с гостем;\r
+
+      - печать документов;\r
+
+      - заводить залы, столы, меню и цены — они приходят только из внешней
+      системы;\r
+
+      - редактирование чужих заказов и их просмотр;\r
+
+      - остатки и рецептура.\r\n"
+    proposed: "# Рабочее место официанта\r
+
+      \r
+
+      Мне нужно приложение для официантов ресторана и кафе, которое работает на
+      телефоне и планшете.\r
+
+      Официант ведет заказы гостей зала: смотрит карту зала со столами, берет
+      заказ, набирает блюда\r
+
+      из меню, сохраняет заказ у себя и передает его «в работу» — на кухню и в
+      систему заведения.\r
+
+      Часть заказов приходит сама: посетитель оформил их на кассе. Я вижу все
+      кассовые заказы\r
+
+      выбранной точки, относящиеся к столам её залов, могу открывать их только
+      для просмотра и\r
+
+      обслуживаю, но изменять их не могу.\r
+
+      \r
+
+      Язык приложения — русский. Работаю с телефона шириной от 360 px и с
+      планшета. Нужны темная и\r
+
+      светлая темы, переключение — в меню учетной записи.\r
+
+      \r
+
+      ## С чем я работаю\r
+
+      \r
+
+      Приложение построено на общей модели данных POS и подключает ее как
+      зависимость. Описание\r
+
+      этой общей модели — отдельный файл, я приложу его к этому запросу.\r
+
+      Это общая основа для разных кассовых решений: рабочие места кассиров,
+      киоски самообслуживания,\r
+
+      рестораны, бары, магазины. Товары, заказы, залы и столы, меню с ценами,
+      сотрудники — это\r
+
+      общие данные решения, они хранятся в общей модели. Приложение не создает
+      собственных копий\r
+
+      общих данных и не меняет их смысл.\r
+
+      \r
+
+      Своих отдельных справочников у меня нет: залы, столы, меню и цены приходят
+      из внешней\r
+
+      системы, а карты скидок заводит администратор точки. Войти можно по
+      учетной записи или по\r
+
+      пину, который назначил администратор, — работаю я одинаково в обоих
+      случаях. Мои настройки\r
+
+      и статистика привязаны ко мне независимо от способа входа. Другой официант
+      мои заказы на\r
+
+      столе видит, но изменять чужое не может.\r
+
+      \r
+
+      При входе выбираю точку обслуживания, на которой работаю. Смена точки
+      посреди работы не\r
+
+      предусмотрена, пока заказы не сохранены.\r
+
+      \r
+
+      ## Какие экраны я хочу видеть\r
+
+      \r
+
+      Три экрана, переключение между ними без перезагрузки:\r
+
+      \r
+
+      - **Карта залов** — обзор зала: вкладки залов, столы карточками, рядом —
+      заказы выбранного\r
+
+      \  стола;\r
+
+      - **Все заказы** — список моих заказов с фильтрами по залу и статусу;\r
+
+      - **Экран заказа** — меню и корзина (на телефоне — вкладки «Меню» и
+      «Заказ», на планшете —\r
+
+      \  две колонки).\r
+
+      \r
+
+      Навигация: горизонтальный переключатель «Карта залов» / «Все заказы» над
+      рабочей областью —\r
+
+      на всех экранах. Отдельных навигационных панелей нет ни на телефоне, ни на
+      планшете — место\r
+
+      остается для содержимого. После сохранения или передачи заказа я
+      возвращаюсь туда,\r
+
+      откуда его открыл.\r
+
+      \r
+
+      Во время обмена данными (обновление, сохранение, передача, открытие
+      переданного заказа)\r
+
+      контент затемняется, ввод блокируется, под шапкой бежит тонкая полоска
+      прогресса. Вместо\r
+
+      крутящегося кружка загрузки на пустых местах — плавно мигающие серые
+      заглушки. Шапка одна на\r
+
+      всех экранах: слева — название точки, справа — кнопка «Обновить данные»,
+      рядом с ней\r
+
+      индикатор смены с датой — «Смена · 17 декабря» (не просто слово «Смена»),
+      и меню учетной записи\r
+
+      (там же переключение темы и выход). У администратора в шапке, правее всех,
+      — кнопка\r
+
+      «Администрирование» (см. раздел «Администратор точки»).\r
+
+      \r
+
+      ## Статусы заказа\r
+
+      \r
+
+      - **Черновик** — сохранен в приложении, еще не передавался;\r
+
+      - **Передан** — передан во внешнюю систему, ожидает выполнения;\r
+
+      - **Дозаказ** — заказ уже передавался, и я добавил новые позиции, которые
+      еще не переданы;\r
+
+      - **Ошибка отправки** — последняя передача не удалась;\r
+
+      - **Выдан** — выдан гостю, закрыт или оплачен во внешней системе;\r
+
+      - **Отменен** — отменен.\r
+
+      \r
+
+      «Дозаказ» — не отдельный заказ: это переданный заказ, у которого появились
+      новые\r
+
+      неотправленные позиции. На плитке стола и в фильтрах он считается открытым
+      заказом.\r
+
+      \r
+
+      ## Карта залов\r
+
+      \r
+
+      Вкладки залов под шапкой, идут по алфавиту; у каждой вкладки — количество
+      моих заказов\r
+
+      в этом зале. Последний открытый зал запоминается.\r
+
+      \r
+
+      Стол — карточка: номер, вместимость, сколько времени открыт заказ, сумма и
+      цветная подсветка\r
+
+      состояния. Состав заказа на карточке не показывается: все карточки одной
+      высоты, ряд не\r
+
+      растягивается. Состав смотрю сбоку — в панели выбранного стола, там же
+      сводка его заказов.\r
+
+      Свободный стол подписан «Стол N» и открыт для нажатия. Занятый другим
+      официантом\r
+
+      помечен «Занят», нажатие без действия. Мой — по нажатию показывает сводку
+      заказов стола и\r
+
+      кнопку «+ Новый заказ». На одном столе может быть несколько независимых
+      заказов.\r
+
+      \r
+
+      Столы идут по возрастанию номера.\r
+
+      \r
+
+      Выбранный стол подсвечен. Если на столе нет моего заказа или черновика,
+      подсветка снимается,\r
+
+      когда я ухожу с него — нажимаю мимо стола или перехожу в другой раздел.
+      Стол с моим заказом\r
+
+      или черновиком остается подсвеченным.\r
+
+      \r
+
+      Если на столе мой черновик, на карточке видна дата черновика. Черновик
+      прошлой смены\r
+
+      помечается заметно — например, словом «вчерашний», — чтобы старые хвосты
+      бросались в глаза.\r
+
+      Приложение само ничего не удаляет и не архивирует: передать или удалить
+      старый черновик\r
+
+      решаю я сам.\r
+
+      \r
+
+      Карта зала читается из базы и сама по себе не обращается к внешней
+      системе. Обновление из\r
+
+      внешней системы — только по кнопке «Обновить данные», при старте смены и в
+      моменты,\r
+
+      описанные ниже.\r
+
+      \r
+
+      Нажатие на свободный стол — вопрос количества гостей, затем «Создать
+      заказ». Нажатие на свой\r
+
+      стол — сводка стола. Создание отменяется с объяснением, если у стола
+      появился чужой активный\r
+
+      заказ или на сегодня нет меню.\r
+
+      \r
+
+      ## Номер и дата заказа\r
+
+      \r
+
+      Номер нового заказа — это номер стола и порядковый номер через точку: у
+      стола 12 это 12.1,\r
+
+      12.2 и дальше. Порядковый номер — наименьший свободный среди открытых
+      заказов на этом столе;\r
+
+      если у стола нет номера — 0.1. После первой передачи внешняя система может
+      заменить номер\r
+
+      своим.\r
+
+      \r
+
+      Заказ хранит бизнес-дату смены. Она приходит из внешней системы вместе с
+      меню и списком\r
+
+      заказов; если той даты нет — берется календарный день. Последняя известная
+      дата запоминается\r
+
+      и используется, пока внешняя система недоступна. По этой дате отбираются
+      заказы смены.\r
+
+      \r
+
+      ## Все заказы\r
+
+      \r
+
+      Список всех моих заказов по точке, от новых к старым, — компактный грид:
+      одна строка на\r
+
+      заказ. В строке: номер и время, зал и стол, гости, статус, сумма. Состав в
+      строках не\r
+
+      показывается — смотрю его, открыв заказ. Чужие заказы в список не
+      попадают. Поиска по\r
+
+      списку нет — заказ нахожу через зал или фильтр.\r
+
+      \r
+
+      Статусы, которые я вижу: черновик, передан, дозаказ, ошибка отправки,
+      выдан, отменен\r
+
+      (см. «Статусы заказа»). Фильтры над сеткой: источник («Мои заказы» / «С
+      кассы»), «Все залы»,\r
+
+      «Все статусы» (мультивыбор) и сброс. Пока фильтр статусов не «все», строки
+      заказов\r
+
+      подгружаются — иначе «Дозаказ» не определить верно.\r
+
+      Если список пуст — понятное сообщение, что заказов еще нет.\r
+
+      \r
+
+      Черновик можно удалить и прямо из списка: в строке черновика — «Ещё»,
+      затем подтверждение\r
+
+      «Удалить черновик заказа?» — то же действие, что и с экрана заказа.
+      Удалять из списка можно\r
+
+      только черновики: переданные и закрытые заказы не удаляются.\r
+
+      \r
+
+      ## Точка и меню\r
+
+      \r
+
+      Перед началом работы выбираю точку обслуживания. Дальше приложение
+      показывает залы, столы\r
+
+      и заказы этой точки из базы и при обновлении подтягивает из внешней
+      системы меню на сегодня:\r
+
+      товары, группы, позиции с ценами.\r
+
+      \r
+
+      Одно и то же блюдо внешняя система может указать в меню дважды — например,
+      когда блюдо\r
+
+      входит в два раздела. Для меню это одна позиция: первая строка блюда
+      сохраняется с ее ценой\r
+
+      и остатком, повторные строки пропускаются, и в сообщении после обновления
+      видно, сколько\r
+
+      повторных строк пропущено. Обновление не ломается из-за таких строк.\r
+
+      \r
+
+      Прайс-листы активны «на сегодня»: не отключены, даты действуют. Несколько
+      активных —\r
+
+      переключатель в шапке заказа. Нет ни одного — создать заказ нельзя,
+      приложение объясняет\r
+
+      это понятным сообщением.\r
+
+      \r
+
+      ## Экран заказа\r
+
+      \r
+
+      ### Открытие\r
+
+      \r
+
+      Заказ открывается из сохраненных данных приложения. Если заказ уже
+      передавался во внешнюю\r
+
+      систему, при открытии приложение сверит его с внешней системой и подтянет
+      актуальный состав,\r
+
+      статусы и суммы. Несохраненные правки при этом не пропадут. Строки,
+      ушедшие во внешнюю\r
+
+      систему, показываются как переданные — «только чтение».\r
+
+      \r
+
+      Если внешняя система отвечает, что заказ не найден, заказ помечается
+      отмененным, список\r
+
+      обновляется, а мне объясняют, что произошло.\r
+
+      \r
+
+      Закрытый или оплаченный заказ открывается для просмотра: редактировать
+      нельзя, кнопки\r
+
+      неактивны.\r
+
+      \r
+
+      ### Меню\r
+
+      \r
+
+      Меню открывается списком категорий: ровная сетка плиток, на каждой —
+      название категории\r
+
+      и число позиций («73 поз.»). Категории идут по алфавиту. Нажатие на
+      категорию открывает\r
+
+      ее блюда. В меню попадают только категории блюд для гостя — основные
+      вроде\r
+
+      «Первые блюда», «Горячее», «Напитки». Служебные группы — заготовки,
+      полуфабрикаты, сырьё —\r
+
+      в меню не показываются.\r
+
+      \r
+
+      Группа, в которой нет собственных блюд, а только другие группы, — не
+      отдельный экран:\r
+
+      ее содержимое раскрывается сразу, без лишнего нажатия. Так из внешней
+      системы не\r
+
+      приезжают лишние уровни вроде служебных корней («Все ТМЦ», «Готовые
+      изделия»). Ссылка\r
+
+      «Назад к категориям» появляется только внутри группы, где лежат сами
+      блюда.\r
+
+      \r
+
+      Внутри категории вверху — ссылка «Назад к категориям» и название самой
+      категории, под ней\r
+
+      поиск по названию блюда, ниже — плитки блюд с ценой. Блюда внутри
+      категории идут по\r
+
+      алфавиту по названию.\r
+
+      \r
+
+      Если у группы есть подгруппы, второй уровень показывается такими же
+      плитками, и переход\r
+
+      повторяется. Если групп нет вовсе — плитки блюд открываются сразу и тоже
+      идут по алфавиту.\r
+
+      \r
+
+      Плитки категорий и блюд — ровная сетка: ширина у всех одна, в строке их
+      столько, сколько\r
+
+      влезает по ширине экрана; название переносится внутри плитки до двух
+      строк, а высота строки\r
+
+      выравнивается по самой высокой плитке — ряды остаются ровными.\r
+
+      \r
+
+      Количество в позиции меню не ограничивает выбор: остатки контролирует
+      внешняя система,\r
+
+      она откажет при передаче, если чего-то нет. Отметки «Закончилось» по
+      остатку не делается.\r
+
+      Недоступным блюдо делает только административное отключение строки меню
+      (флаг disabled) —\r
+
+      такое блюдо в заказ добавить нельзя и оно показывается помеченным.\r
+
+      \r
+
+      Карточка блюда: первое нажатие добавляет позицию, повторное — увеличивает
+      количество (рядом\r
+
+      с блюдом кнопки «плюс» и «минус»). Позиции уже в корзине подсвечиваются.\r
+
+      \r
+
+      ### Корзина\r
+
+      \r
+
+      - Новые позиции редактируются: количество (кнопки «плюс» и «минус» или
+      ввод с клавиатуры,\r
+
+      \  дробные тоже), комментарий до 500 знаков, удаление.\r
+
+      - Переданные позиции — «только чтение». Повтор того же блюда увеличивает
+      количество\r
+
+      \  существующей строки, а не создает новую. Если все строки блюда уже
+      переданы, повтор\r
+
+      \  добавляет новую редактируемую строку дозаказа или увеличивает
+      существующую непереданную\r
+
+      \  строку того же блюда; переданные строки не меняются.\r
+
+      - Вид строки — чек: название, количество × цена, сумма. До ответа внешней
+      системы построчной\r
+
+      \  скидки нет; после нее скидка показывается отдельно со знаком минус.\r
+
+      \r
+
+      ### Скидочная карта\r
+
+      \r
+
+      Строка выбора над корзиной: «Добавить скидочную карту» или «Скидочная
+      карта: {код}»\r
+
+      с процентом программы, справа — снять. Выбор — список карт точки с поиском
+      по номеру,\r
+
+      первый пункт «Без карты». Выбранная карта сразу сохраняется в заказе; во
+      внешнюю систему\r
+
+      она уходит при передаче.\r
+
+      \r
+
+      Подсказки под кнопками: с картой — «Скидка будет применена после отправки
+      в работу»; если\r
+
+      карту сняли после передачи — «Скидка будет отменена после отправки в
+      работу». Во время\r
+
+      открытия переданного заказа подсказки не дублируются.\r
+
+      \r
+
+      ### Итоги и передача\r
+
+      \r
+
+      Блок у корзины: «Подытог», «Скидка», «К оплате». Скидку приложение само не
+      считает: до\r
+
+      успешной передачи показывается только подытог (он же «К оплате»), после —
+      подытог, скидка\r
+
+      отдельно и «К оплате» по суммам внешней системы.\r
+
+      \r
+
+      Кнопка «Черновик» сохраняет заказ без передачи — вместе с выбранной
+      картой. Созданный\r
+
+      заказ можно сохранить и пустым, без единого блюда: официант занял стол за
+      гостями, а\r
+
+      блюда закажут позже — заказ остаётся черновиком с этим столом и числом
+      гостей, блюда\r
+
+      добавляются при следующем открытии. Пустой черновик при выходе не
+      удаляется — он\r
+
+      удаляется только явным действием. Черновик можно удалить целиком: «Ещё» →
+      «Удалить\r
+
+      черновик заказа?» → «Удалить» / «Отмена». Кнопка «Ещё» — заметная, с
+      подписью «Ещё», а не\r
+
+      только иконка из трёх точек: действия заказа должны находиться сразу.\r
+
+      \r
+
+      Кнопка «В работу» — сохранить и передать во внешнюю систему. Порядок
+      строгий: проверки →\r
+
+      при необходимости обновление данных → сохранение в базе → передача →
+      применение ответа.\r
+
+      \r
+
+      Проверки перед передачей: в заказе есть что передавать, стол и меню
+      заведены во внешней\r
+
+      системе, у каждой передаваемой позиции — товар и позиция меню, которые
+      есть во внешней\r
+
+      системе, все позиции из одного меню.\r
+
+      \r
+
+      Передается только новое: при первой передаче — весь состав, при дозаказе —
+      строки, которых\r
+
+      во внешней системе еще нет. Смена скидочной карты без новых позиций — тоже
+      полноценная\r
+
+      передача.\r
+
+      \r
+
+      Если заказ еще ни разу не передавался, спрашивается подтверждение:
+      «Передать заказ в работу?\r
+
+      Новые позиции будут переданы на производство». Повтор после ошибки идет
+      без подтверждения.\r
+
+      \r
+
+      После успешной передачи: строки, ушедшие во внешнюю систему, становятся
+      «только чтение»;\r
+
+      суммы, статусы и скидка — из ответа внешней системы; для заказа
+      сохраняется факт передачи.\r
+
+      Открытым остается дозаказ.\r
+
+      \r
+
+      При сбое передачи: заказ остается в базе с пометкой об ошибке отправки,
+      состав не теряется,\r
+
+      повтор «В работу» доступен. Сбой объясняется по-человечески.\r
+
+      \r
+
+      ### Числовой пример передачи\r
+
+      \r
+
+      Заказ на 100: подытог 100, скидки нет, к оплате 100. Внешняя система после
+      сохранения\r
+
+      вернула состав со скидкой 5 — в приложении подытог 100, скидка 5, к оплате
+      95. Дозаказ на 40:\r
+
+      подытог 140, скидка 7, к оплате 133.\r
+
+      \r
+
+      Суммы показываются как числа без знака валюты — например «95,00». Валюту
+      нигде задавать\r
+
+      не нужно: цены приходят из внешней системы, приложение их только
+      отображает.\r
+
+      \r
+
+      ## Обмен с внешней системой\r
+
+      \r
+
+      Внешняя система — главный источник данных о меню, столах и состоянии
+      заказа после передачи.\r
+
+      Обмен — по REST API; описание операций — в прилагаемом файле с описанием
+      API.\r
+
+      \r
+
+      Приложение запрашивает у внешней системы:\r
+
+      \r
+
+      - меню на сегодня: товары, группы, позиции с ценами, залы и столы;\r
+
+      - список заказов за смену: шапки заказов без состава — для сверки;\r
+
+      - один заказ с составом — при открытии переданного заказа;\r
+
+      - передачу заказа — создание при первой передаче и добавление новых
+      позиций при дозаказе.\r
+
+      \r
+
+      Приложение передает во внешнюю систему: состав (только новые позиции),
+      номер, стол, гостей,\r
+
+      карту. И получает обратно: код заказа во внешней системе, актуальный
+      состав, статусы и\r
+
+      суммы. Ключ доступа хранится в настройках точки — клиент приложения ключом
+      не владеет.\r
+
+      \r
+
+      Обновление данных выполняется: по кнопке «Обновить данные», при старте
+      смены, перед\r
+
+      передачей (если данные устарели больше чем на ~5 минут) и при открытии
+      переданного заказа.\r
+
+      \r
+
+      На ответ внешней системы по каждому запросу отводится не менее 60 секунд,
+      в том числе\r
+
+      для ранее созданных точек. Если в настройках точки указано большее время,
+      оно сохраняется.\r
+
+      Приложение дожидается ответа по меню и по списку заказов. Если один из них
+      пришёл с ошибкой,\r
+
+      при открытии точки и по кнопке «Обновить данные» я сразу вижу полученные
+      данные и сообщение,\r
+
+      что обновилось, что не удалось обновить и почему. Например, если меню
+      получено, а список\r
+
+      заказов недоступен, я вижу новое меню и предупреждение о заказах. Если
+      получить не удалось\r
+
+      ничего, приложение сообщает о сбое. Ответ «На сегодня нет меню» считается
+      полученным ответом.\r
+
+      \r
+
+      Частичное обновление не считается успешной сверкой перед передачей заказа.
+      Перед передачей\r
+
+      нужно снова выполнить сверку, даже если с предыдущей попытки прошло меньше
+      пяти минут.\r
+
+      \r
+
+      Если внешняя система отвечает, что заказ не найден, он помечается
+      отмененным, а список\r
+
+      заказов обновляется. Из-за сбоя связи заказы не удаляются и не отменяются:
+      заказ остается\r
+
+      у официанта с пометкой об ошибке отправки, повтор «В работу» доступен.\r
+
+      \r
+
+      Если внешний заказ нашелся, но его состав пришел пустым — как будто строк
+      нет, — приложение\r
+
+      не дает передавать в такой заказ и менять в нем карту. Сообщение честное:
+      состав заказа во\r
+
+      внешней системе пуст, заказ надо разобрать во внешней системе.\r
+
+      \r
+
+      Когда подтверждение строки дозаказа приходит позже самой передачи, строка
+      связывается с\r
+
+      исходной позицией заказа без повторной отправки.\r
+
+      \r
+
+      Если внешняя система подтверждает передачу, но в возвращенном составе нет
+      новых переданных\r
+
+      позиций (неполный ответ), прежний состав сохраняется, повторная отправка
+      этих позиций не\r
+
+      выполняется, и повтор дозаказа не разрешается до выяснения во внешней
+      системе.\r
+
+      \r
+
+      Если ответ на передачу дозаказа потерян и сверка не подтвердила добавление
+      строк, повтор\r
+
+      в приложении тоже не разрешается — спорный дозаказ разбирают во внешней
+      системе. Спорные\r
+
+      строки остаются в заказе непереданными, заказ целиком не блокируется: я
+      могу удалить эти\r
+
+      строки и продолжить работу с заказом.\r
+
+      \r
+
+      Если первая передача всего заказа закончилась неясно — связь оборвалась и
+      неизвестно,\r
+
+      дошла ли она, — заказ не застревает в тупике. Я сам убеждаюсь во внешней
+      системе, что\r
+
+      заказа там нет, и использую действие «Проверил в системе — заказа нет,
+      отправить\r
+
+      заново»: приложение снимает сомнительную отметку о передаче, и заказ
+      отправляется заново\r
+
+      как новый, без риска двойного заказа. Если заказ во внешней системе все же
+      нашелся,\r
+
+      приложение подтягивает его при обновлении данных, и заказ продолжает жизнь
+      как переданный.\r
+
+      \r
+
+      ## Администратор точки\r
+
+      \r
+
+      В приложении две роли: официант — всё, что описано выше, и администратор
+      точки.\r
+
+      \r
+
+      Администратором является тот, кто раньше других зарегистрировался сам,
+      через форму\r
+
+      регистрации в приложении. Это правило действует постоянно и проверяется
+      при каждом входе,\r
+
+      а не срабатывает один раз. Если аккаунт администратора удален,
+      администратором становится\r
+
+      тот, кто зарегистрировался следующим. Аккаунты, созданные не через
+      регистрацию в\r
+
+      приложении (служебные, технические), место первого администратора не
+      занимают.\r
+
+      \r
+
+      ### Вход в администрирование\r
+
+      \r
+
+      У администратора в шапке, справа вверху, есть кнопка «Администрирование».
+      У официанта\r
+
+      этой кнопки нет — он о ней вообще не знает.\r
+
+      \r
+
+      Ничего не открывается само при загрузке приложения: администрирование
+      всегда начинается\r
+
+      с нажатия этой кнопки. По нажатию открывается экран администрирования с
+      кнопками-разделами:\r
+
+      «Настройки точки», «Сотрудники», «Карты скидок». Открыл нужный раздел —
+      правишь параметры,\r
+
+      вернулся кнопкой «Назад» к экрану администрирования, еще раз — к рабочему
+      экрану, откуда\r
+
+      пришел.\r
+
+      \r
+
+      Если в заказе есть несохраненные правки, кнопка «Администрирование»
+      недоступна — сначала\r
+
+      сохраните или отмените правки.\r
+
+      \r
+
+      Если точка еще не настроена, экран администрирования сразу открывает форму
+      настройки\r
+
+      точки: название и тип точки, адрес внешней системы, ключ доступа,\r
+
+      кнопка «Проверить связь». Проверка прошла — приложение готово к работе; не
+      прошла —\r
+
+      форма показывает причину по-человечески и дает исправить.\r
+
+      \r
+
+      Для администратора, вошедшего в приложение без настроенной точки, пустой
+      экран выбора\r
+
+      точки подсказывает: «Точка не настроена — нажмите \"Администрирование\"
+      справа вверху».\r
+
+      Официант видит прежний текст: для начала работы администратор должен
+      подключить точку.\r
+
+      \r
+
+      На приемке: войти администратором в приложение без настроенной точки,
+      нажать\r
+
+      «Администрирование», настроить точку с нуля и продолжить работу с
+      заказами.\r
+
+      \r
+
+      ### Настройки точки\r
+
+      \r
+
+      Постоянный раздел: адрес внешней системы, ключ доступа, ожидание ответа —
+      60 секунд.\r
+
+      Кнопка «Проверить связь» делает проверочный запрос во внешнюю\r
+
+      систему и показывает результат. Если точка уже настроена, раздел сразу
+      открывается\r
+
+      с ее данными в полях — «новая точка» выбирается в списке явно. Залы,
+      столы, меню и цены\r
+
+      администратор в приложении не заводит — они приходят только из внешней
+      системы.\r
+
+      \r
+
+      «Ключ доступа» — это ключ внешней системы (секретный токен точки), а не
+      учетная запись\r
+
+      администратора: приложение не должно принимать в эти поля почту и пароль и
+      должно\r
+
+      запрещать браузеру подставлять туда сохраненные учетные данные.\r
+
+      \r
+
+      Сохранить настройки можно и когда внешняя система не отвечает: приложение
+      предупреждает,\r
+
+      что связь не удалась, но сохраняет название, адрес и ключ. Проверить их\r
+
+      можно позже кнопкой «Проверить связь».\r
+
+      \r
+
+      Строка меню в общей модели данных POS обязательно несет подразделение
+      продажи — таково\r
+
+      устройство этой модели. Внешняя система подразделение не передает, поэтому
+      приложение\r
+
+      само создает служебное значение и назначает его всем строкам меню из
+      внешней системы.\r
+
+      Никому оно не показывается: ни мастер настройки, ни настройки точки этого
+      поля\r
+
+      не содержат.\r
+
+      \r
+
+      ### Сотрудники\r
+
+      \r
+
+      Администратор заводит сотрудников: имя и код сотрудника во внешней системе
+      — заказы\r
+
+      передаются от имени этого кода. Каждому сотруднику можно назначить пин.
+      Войти можно и по\r
+
+      учетной записи, и по пину — как кому удобнее; официант, вошедший по пину,
+      работает как\r
+
+      обычно.\r
+
+      \r
+
+      Почту учетной записи указывают, только если сотрудник уже
+      зарегистрировался в приложении\r
+
+      сам — тогда оба способа входа ведут к нему. Сотруднику без регистрации
+      достаточно пина,\r
+
+      почту оставляют пустой. Если почта указана, но такой учетной записи в
+      приложении нет,\r
+
+      показать понятное объяснение: пусть сотрудник сначала зарегистрируется —
+      или оставьте\r
+
+      почту пустой и задайте пин.\r
+
+      \r
+
+      ### Карты скидок\r
+
+      \r
+
+      Пока внешняя система не отдает список карт, администратор заводит карты в
+      приложении:\r
+
+      программа скидок (название и процент) и карта (номер), каждая карта
+      привязана к точке.\r
+
+      Официант на экране заказа выбирает карту из этого списка — список карт
+      точки обновляется\r
+
+      сразу после того, как администратор сохранил новую программу или карту.\r
+
+      \r
+
+      Программы и карты хранятся в общих сущностях модели POS — скидочная
+      программа и карта\r
+
+      посетителя из приложения общей модели; собственных сущностей приложения
+      для этого не\r
+
+      создавать. Сами по себе это данные приложения: во внешней системе они не
+      хранятся и туда\r
+
+      не передаются.\r
+
+      \r
+
+      Номера — это номера карт, которые уже выпущены и активны во внешней
+      системе. Приложение\r
+
+      новые карты во внешней системе не создает. Название и процент программы —
+      подсказка\r
+
+      официанту: скидку считает внешняя система, в итогах заказа ее суммы.\r
+
+      \r
+
+      ## Требование к документации созданного приложения\r
+
+      \r
+
+      После создания приложения в его README должен появиться раздел «Обмен с
+      внешней системой»:\r
+
+      описание всех функций внешней системы, необходимых приложению для обмена,
+      — адрес, проверка\r
+
+      доступа, перечень операций с назначением и составом запросов и ответов,
+      правила применения\r
+
+      ответов. Описание — в прилагаемом файле с описанием API.\r
+
+      \r
+
+      ## Как это должно выглядеть\r
+
+      \r
+
+      Общий вид — матовый темный POS-инструмент: плоские поверхности, статус
+      передается цветом\r
+
+      рамки и подписи, без теней на каждой плитке. Светлая тема — тот же вид, но
+      в светлых тонах:\r
+
+      светло-серый холст и белые карточки. Переключение — в меню учетной
+      записи.\r
+
+      \r
+
+      **Оболочка.** Шапка на всех экранах: слева — название точки обслуживания,
+      справа — кнопка\r
+
+      «Обновить данные» (иконка с вращением во время обмена) и меню учетной
+      записи (иконка\r
+
+      пользователя; там же переключение темы и выход). У администратора в шапке,
+      правее всех, —\r
+
+      заметная кнопка «Администрирование». Под шапкой — горизонтальный
+      переключатель\r
+
+      «Карта залов» / «Все заказы»; отдельных навигационных панелей нет. Во
+      время обмена контент затемняется, ввод\r
+
+      блокируется, под шапкой бежит тонкая полоска прогресса; вместо крутящегося
+      кружка загрузки\r
+
+      на пустых местах — плавно мигающие серые заглушки.\r
+
+      \r
+
+      **Цвета.** Темная тема: фон — темный сине-серый, близкий к черному;
+      карточки — темные\r
+
+      серо-синие; текст — светлый; вторичные подписи — приглушенные. Статусы:
+      черновик —\r
+
+      оранжевый, передан — синий, готов к выдаче — зеленый, дозаказ — зеленая
+      рамка, ошибка\r
+
+      отправки — красный. Светлая тема: холст светло-серый, карточки белые,
+      статусы тем же\r
+
+      значением, но темнее.\r
+
+      \r
+
+      **Иконки.** Луна/солнце — переключение темы; круг со стрелками —
+      обновление данных; лупа —\r
+
+      поиск по меню; три точки — меню заказа; галочки — выбранные пункты и
+      статусы; крестик —\r
+
+      закрытие шторок и снятие фильтров; силуэт гостя — количество гостей;
+      шестеренка —\r
+
+      администрирование (только у администратора).\r
+
+      \r
+
+      **Размеры.** Шапка 56 px; панель вкладок телефона ~52 px; кнопки не меньше
+      44 px, главные —\r
+
+      48 px; плитка стола не меньше 140×120 px и не крупнее 220×170 px — на
+      широком экране в ряд\r
+
+      их не меньше четырех; плитка блюда ~172 px и на компьютере не крупнее;
+      скругления карточек\r
+
+      10–12 px; основной текст от 14 px; поля ввода 16 px. Заголовки экранов —
+      умеренного размера:\r
+
+      крупная надпись не должна съедать четверть экрана.\r
+
+      \r
+
+      **Адаптивность.** Телефон от 360 px — вертикальные списки; планшет от 640
+      px —\r
+
+      две колонки (карта ~62% + панель ~38%, меню ~62% + корзина не уже 290 px).
+      На большом\r
+
+      экране компьютера рабочая зона компактная: шрифты и плитки средней
+      величины, отступы\r
+
+      плотные — на обычном мониторе помещается заметно больше блюд и столов.
+      Страница целиком\r
+
+      не прокручивается — листаются только внутренние зоны, и каждая зона
+      обязательно\r
+
+      прокручивается, если ее содержимое не влезло: карта залов, панель стола и
+      заказа,\r
+
+      список заказов, меню. Панель стола и заказа видна целиком, без обрезки
+      краем экрана.\r
+
+      Горизонтальной прокрутки нет нигде.\r
+
+      \r
+
+      **Не использовать.** Тени на каждой плитке, градиенты, неон, текст мельче
+      14 px, статус\r
+
+      «только цветом без подписи», системную прокрутку на мобильных.\r
+
+      \r
+
+      ## Чего не будет в приложении\r
+
+      \r
+
+      - оплата и расчет с гостем;\r
+
+      - печать документов;\r
+
+      - заводить залы, столы, меню и цены — они приходят только из внешней
+      системы;\r
+
+      - редактирование чужих заказов и их просмотр;\r
+
+      - остатки и рецептура.\r\n"
+    baselineRevision: null
+    workingRevision: 7e3062177c1eb6a189403718f9a66da4691eac91aa3baf3f1d8dd7d99f4e6231
+    revision: 7e3062177c1eb6a189403718f9a66da4691eac91aa3baf3f1d8dd7d99f4e6231
+    manual: true
+    drafted: false
+    binary: false
+  - path: doc/spec/rest-api-spec.md
+    baseline: null
+    working: "# REST API внешней системы для «Рабочего места официанта»\r
+
+      \r
+
+      Спецификация-приложение к постановке. Описывает операции, которые должна
+      предоставлять\r
+
+      внешняя система заведения (POS/ERP) для обмена с приложением официанта.\r
+
+      \r
+
+      ## Общие правила\r
+
+      \r
+
+      - Базовый адрес настраивается для точки обслуживания; все пути начинаются
+      с `/api`.\r
+
+      - Доступ по статическому ключу: для GET — параметр `token` в адресе, для
+      POST — поле\r
+
+      \  `apiToken` в корне тела. Ключ хранится в настройках точки обслуживания
+      (см. постановку).\r
+
+      - Любой ответ — обертка:\r
+
+      \  ```json\r
+
+      \  { \"ok\": true,  \"data\": { ... } }\r
+
+      \  { \"ok\": false, \"error\": { \"code\", \"message\", \"details?\" },
+      \"data?\": { ... } }\r
+
+      \  ```\r
+
+      \  Тексты `error.message` — на русском. Статус HTTP — 200 для всех
+      ответов, кроме неверного\r
+
+      \  ключа: 401 с `UNAUTHORIZED` («Доступ запрещён»).\r
+
+      - Ошибки: `VALIDATION` (некорректный запрос), `NOT_FOUND` (не найдено),
+      `SYNC_FAILED`\r
+
+      \  (внутренний сбой), `ORDER_CLOSED` (недостижим в текущей версии —
+      оставлен для\r
+
+      \  совместимости). Для ошибок строки заказа в `details.lines[]`
+      передается\r
+
+      \  `{ index, lineId, code, message }`.\r
+
+      \r
+
+      ## Два вида идентификаторов\r
+
+      \r
+
+      - **Коды внешней системы** — `orderid`, `lineid`, `goodId`, `priceListId`,
+      `tableId` и т.п.:\r
+
+      \  это идентификаторы сущностей во внешней системе. В приложении они
+      хранятся в полях\r
+
+      \  `internalCode`.\r
+
+      - **Коды приложения** — `mongoOrderId`, `mongoLineId`: идентификаторы
+      записей приложения.\r
+
+      \  Передаются только во входных данных операций create/update, чтобы
+      связать черновик\r
+
+      \  приложения с заказом внешней системы. В ответе `mongoLineId`
+      возвращается строкам, чтобы\r
+
+      \  приложение сопоставило строки.\r
+
+      \r
+
+      ## Операции\r
+
+      \r
+
+      ### 1. Меню на сегодня\r
+
+      \r
+
+      `GET /api/pos/menus/today?token=…`\r
+
+      \r
+
+      Возвращает все справочники одним пакетом для построения карты зала и
+      меню:\r
+
+      \r
+
+      ```json\r
+
+      { \"ok\": true, \"data\": {\r
+
+      \    \"meta\": { \"generatedAt\": \"…\", \"menuDocumentKey\": 5,
+      \"logicDate\": \"2026-06-24\" },\r
+
+      \    \"units\":              [ { \"internalCode\": \"3000001\", \"name\":
+      \"шт\" } ],\r
+
+      \    \"goods\":              [ { \"internalCode\": \"101\", \"name\":
+      \"Суп\", \"unitInternalCode\": \"3000001\",\r
+
+      \                              \"isAssembly\": false, \"isFractional\":
+      false, \"disabled\": false,\r
+
+      \                              \"alias\": \"…\", \"barcode\": \"…\",
+      \"GTIN\": \"…\", \"groupInternalCode\": \"20\" } ],\r
+
+      \    \"goodGroups\":         [ { \"internalCode\": \"20\",
+      \"parentInternalCode\": null, \"name\": \"Напитки\",\r
+
+      \                              \"alias\": \"\", \"disabled\": false } ],\r
+
+      \    \"goodGroupMemberships\": [ { \"goodInternalCode\": \"101\",
+      \"groupInternalCode\": \"20\", \"isPrimary\": true } ],\r
+
+      \    \"priceLists\":         [ { \"internalCode\": \"5\", \"name\": \"Меню
+      5\", \"priceListTypeName\": \"menu\",\r
+
+      \                              \"navigationHierarchyCode\": \"menu\",
+      \"fromDate\": \"2026-06-24\",\r
+
+      \                              \"toDate\": \"2026-06-24\", \"noGroups\":
+      false,\r
+
+      \                              \"alternativeGroups\": false, \"disabled\":
+      false } ],\r
+
+      \    \"priceListLines\":     [ { \"internalCode\": \"501\",
+      \"priceListInternalCode\": \"5\",\r
+
+      \                              \"goodInternalCode\": \"101\", \"price\":
+      150, \"quantity\": 1,\r
+
+      \                              \"sort\": 10, \"disabled\": false } ],\r
+
+      \    \"restaurantHalls\":    [ { \"internalCode\": \"5\", \"name\":
+      \"Зал\", \"canvasWidth\": 800, \"canvasHeight\": 600 } ],\r
+
+      \    \"restaurantTables\":   [ { \"internalCode\": \"12\",
+      \"hallInternalCode\": \"5\", \"number\": \"12\",\r
+
+      \                              \"shapeCode\": \"rect\", \"top\": 10,
+      \"left\": 20, \"width\": 120,\r
+
+      \                              \"height\": 80, \"maxPersonCount\": 4,
+      \"colorCode\": \"#fff\" } ]\r
+
+      } }\r
+
+      ```\r
+
+      \r
+
+      - `meta.logicDate` — бизнес-дата текущей смены (`YYYY-MM-DD`); если даты
+      нет — `null`.\r
+
+      - Меню на сегодня отсутствует: `NOT_FOUND` («Menu not found for today»).\r
+
+      - Товар без группы — членство не создается; группы отдаются вместе со
+      всеми предками\r
+
+      \  (от корня к потомкам). Группы без имени замещаются кодом.\r
+
+      - Имя прайса всегда «Меню {ключ}»; `isFractional` всегда `false`; алиас
+      товара обрезается\r
+
+      \  до 16 символов.\r
+
+      - Залы отдаются только с непустым именем и положительными размерами
+      холста; столы — только\r
+
+      \  с номером, положительными размерами и вместимостью; дубликат стола (тот
+      же зал и номер) —\r
+
+      \  один, с наименьшим ключом.\r
+
+      - Единица измерения по умолчанию (ключ 3000001) всегда присутствует в
+      списке единиц.\r
+
+      \r
+
+      ### 2. Список заказов за смену\r
+
+      \r
+
+      `GET /api/pos/orders/list?token=…`\r
+
+      \r
+
+      Отдает **шапки** заказов (без состава) текущей бизнес-даты смены. Состав
+      передается отдельно\r
+
+      операцией get.\r
+
+      \r
+
+      ```json\r
+
+      { \"ok\": true, \"data\": {\r
+
+      \    \"orders\": [ {\r
+
+      \        \"orderid\": \"1847293\", \"internalCode\": \"1847293\",
+      \"number\": \"42\",\r
+
+      \        \"orderMode\": \"waiter\", \"orderStatus\": \"active\",
+      \"paymentStatus\": \"unpaid\",\r
+
+      \        \"fulfillmentStatus\": \"new\", \"syncStatus\": \"sent\",\r
+
+      \        \"priceListId\": \"5\", \"employeeId\": \"4021\", \"cardToken\":
+      \"\",\r
+
+      \        \"openedAt\": \"2026-06-28T12:40:15\",\r
+
+      \        \"waiterContext\": { \"restaurantHallId\": \"5\", \"tableId\":
+      \"12\", \"guestsCount\": 3 },\r
+
+      \        \"sumWithoutDiscount\": 100, \"sumDiscount\": 5,
+      \"sumWithDiscount\": 95\r
+
+      \    } ],\r
+
+      \    \"meta\": { \"logicDate\": \"2026-06-28\" }\r
+
+      } }\r
+
+      ```\r
+
+      \r
+
+      - Отбор — строго по бизнес-дате смены (`USR$LOGICDATE`). Не фильтровать по
+      залу, точке\r
+
+      \  или статусу: отбор делает приложение.\r
+
+      - `cardToken` присутствует всегда (пустая строка = карты нет);
+      `syncStatus` всегда `sent`;\r
+
+      \  `employeeId` присутствует при заполненном ответственном; `openedAt` —
+      дата и время заказа\r
+
+      \  (локальное время, без зоны).\r
+
+      \r
+
+      ### 3. Один заказ с составом\r
+
+      \r
+
+      `GET /api/pos/orders/get?orderid=…&token=…`\r
+
+      \r
+
+      `orderid` — идентификатор заказа во внешней системе. Ответ: `data.order`
+      (шапка, как выше)\r
+
+      и `data.lines[]`:\r
+
+      \r
+
+      ```json\r
+
+      { \"mongoLineId\": \"…\", \"lineid\": \"9001\", \"internalCode\":
+      \"9001\", \"number\": \"1\",\r
+
+      \  \"status\": \"in_progress\", \"goodId\": \"101\", \"priceListLineId\":
+      \"501\", \"goodName\": \"Суп\",\r
+
+      \  \"price\": 150, \"priceSale\": 150, \"quantity\": 2, \"vatRate\": 0,
+      \"taxAmount\": 0,\r
+
+      \  \"sumWithoutDiscount\": 300, \"sumDiscount\": 0, \"sumWithDiscount\":
+      300 }\r
+
+      ```\r
+
+      \r
+
+      - Строки с признаком удаления и нулевым количеством не отдаются; `number`
+      — порядковый\r
+
+      \  номер выборки, не бизнес-номер.\r
+
+      - `mongoLineId` присутствует в строке, когда внешняя система сопоставила
+      ее со строкой,\r
+
+      \  принятой от приложения ранее; если сопоставить не удалось, поля в
+      строке нет. Приложение\r
+
+      \  умеет сопоставлять строки и без этого поля.\r
+
+      - `Заказ не найден`: `NOT_FOUND`.\r
+
+      \r
+
+      ### 4. Создание заказа (первая передача «в работу»)\r
+
+      \r
+
+      `POST /api/pos/orders/create`\r
+
+      \r
+
+      ```json\r
+
+      { \"apiToken\": \"…\",\r
+
+      \  \"mongoOrderId\": \"507f1f77bcf86cd799439011\",\r
+
+      \  \"number\": \"12.1\", \"orderMode\": \"waiter\", \"priceListId\":
+      \"5\",\r
+
+      \  \"cardToken\": \"7829100456\",\r
+
+      \  \"waiterContext\": { \"restaurantHallId\": \"5\", \"tableId\": \"12\",
+      \"guestsCount\": 2 },\r
+
+      \  \"employeeId\": \"4021\",\r
+
+      \  \"lines\": [ { \"mongoLineId\": \"…\", \"lineid\": \"\", \"goodId\":
+      \"101\", \"priceListLineId\": \"501\",\r
+
+      \               \"goodName\": \"Суп\", \"quantity\": 1, \"price\": 150,
+      \"priceSale\": 150,\r
+
+      \               \"sumWithoutDiscount\": 150, \"sumDiscount\": 0,
+      \"sumWithDiscount\": 150 } ] }\r
+
+      ```\r
+
+      \r
+
+      - `mongoOrderId` обязателен: по нему внешняя система связывает заказ с
+      черновиком приложения\r
+
+      \  (значение сохраняется в описании заказа, обрезается до 180 символов).
+      Повторный create\r
+
+      \  с тем же `mongoOrderId` **не создает дубль** — обрабатывается как
+      обновление найденного\r
+
+      \  заказа.\r
+
+      - `number` обязателен, не длиннее 20 символов. `priceListId`,
+      `waiterContext.tableId`\r
+
+      \  обязательны; `restaurantHallId` принимается, но не используется.
+      `guestsCount < 1`\r
+
+      \  трактуется как 1. `employeeId` необязателен (ответственный);
+      несуществующий — ошибка.\r
+
+      - `cardToken`: если поле передано — пустая строка означает «без карты»,
+      непустое значение\r
+
+      \  должно быть кодом существующей активной карты, иначе ошибка «Скидочная
+      карта не найдена».\r
+
+      - `lines[]` обязателен и непуст. Ошибка любой строки отменяет весь запрос
+      целиком.\r
+
+      - Успех: `data.order` + `data.lines` — текущее состояние заказа из внешней
+      системы после\r
+
+      \  сохранения (с кодами `orderid`/`lineid`, статусами и суммами).
+      Отдельного пересчета\r
+
+      \  скидок операция не выполняет: в ответе — суммы из базы внешней системы
+      на момент ответа.\r
+
+      \r
+
+      ### 5. Добавление позиций / смена карты\r
+
+      \r
+
+      `POST /api/pos/orders/update`\r
+
+      \r
+
+      Тело — как у create, но вместо `number`/`priceListId` передаются
+      `orderid`\r
+
+      (код заказа во внешней системе) и только новые `lines[]`; `priceListId` и
+      номер не нужны.\r
+
+      `lines[]` может быть пустым, если передано поле `cardToken` (смена или
+      снятие карты без\r
+
+      дозаказа).\r
+
+      \r
+
+      - Внешняя система **добавляет** каждую строку без проверки «уже есть такой
+      товар» — операция\r
+
+      \  не идемпотентна по строкам; повторная доставка удвоит состав.\r
+
+      - `quantity ≤ 0` в строке — ошибка (`INVALID_QUANTITY`); удаление позиций
+      этой операцией\r
+
+      \  не предусмотрено.\r
+
+      - Если заказ оплачен или удален — ответ `ok: true` без изменений (текущее
+      состояние в `data`);\r
+
+      \  `ORDER_CLOSED` не возвращается.\r
+
+      - Смена ответственного через `employeeId` — разрешена.\r
+
+      - Ответ — как у create: полный актуальный `order` + `lines`.\r
+
+      \r
+
+      ### Вне контракта\r
+
+      \r
+
+      Любые пути и поля, не перечисленные выше (`/sync/init` и прочее), в
+      контракт не входят.\r\n"
+    proposed: "# REST API внешней системы для «Рабочего места официанта»\r
+
+      \r
+
+      Спецификация-приложение к постановке. Описывает операции, которые должна
+      предоставлять\r
+
+      внешняя система заведения (POS/ERP) для обмена с приложением официанта.\r
+
+      \r
+
+      ## Общие правила\r
+
+      \r
+
+      - Базовый адрес настраивается для точки обслуживания; все пути начинаются
+      с `/api`.\r
+
+      - Доступ по статическому ключу: для GET — параметр `token` в адресе, для
+      POST — поле\r
+
+      \  `apiToken` в корне тела. Ключ хранится в настройках точки обслуживания
+      (см. постановку).\r
+
+      - Любой ответ — обертка:\r
+
+      \  ```json\r
+
+      \  { \"ok\": true,  \"data\": { ... } }\r
+
+      \  { \"ok\": false, \"error\": { \"code\", \"message\", \"details?\" },
+      \"data?\": { ... } }\r
+
+      \  ```\r
+
+      \  Тексты `error.message` — на русском. Статус HTTP — 200 для всех
+      ответов, кроме неверного\r
+
+      \  ключа: 401 с `UNAUTHORIZED` («Доступ запрещён»).\r
+
+      - Ошибки: `VALIDATION` (некорректный запрос), `NOT_FOUND` (не найдено),
+      `SYNC_FAILED`\r
+
+      \  (внутренний сбой), `ORDER_CLOSED` (недостижим в текущей версии —
+      оставлен для\r
+
+      \  совместимости). Для ошибок строки заказа в `details.lines[]`
+      передается\r
+
+      \  `{ index, lineId, code, message }`.\r
+
+      \r
+
+      ## Два вида идентификаторов\r
+
+      \r
+
+      - **Коды внешней системы** — `orderid`, `lineid`, `goodId`, `priceListId`,
+      `tableId` и т.п.:\r
+
+      \  это идентификаторы сущностей во внешней системе. В приложении они
+      хранятся в полях\r
+
+      \  `internalCode`.\r
+
+      - **Коды приложения** — `mongoOrderId`, `mongoLineId`: идентификаторы
+      записей приложения.\r
+
+      \  Передаются только во входных данных операций create/update, чтобы
+      связать черновик\r
+
+      \  приложения с заказом внешней системы. В ответе `mongoLineId`
+      возвращается строкам, чтобы\r
+
+      \  приложение сопоставило строки.\r
+
+      \r
+
+      ## Операции\r
+
+      \r
+
+      ### 1. Меню на сегодня\r
+
+      \r
+
+      `GET /api/pos/menus/today?token=…`\r
+
+      \r
+
+      Возвращает все справочники одним пакетом для построения карты зала и
+      меню:\r
+
+      \r
+
+      ```json\r
+
+      { \"ok\": true, \"data\": {\r
+
+      \    \"meta\": { \"generatedAt\": \"…\", \"menuDocumentKey\": 5,
+      \"logicDate\": \"2026-06-24\" },\r
+
+      \    \"units\":              [ { \"internalCode\": \"3000001\", \"name\":
+      \"шт\" } ],\r
+
+      \    \"goods\":              [ { \"internalCode\": \"101\", \"name\":
+      \"Суп\", \"unitInternalCode\": \"3000001\",\r
+
+      \                              \"isAssembly\": false, \"isFractional\":
+      false, \"disabled\": false,\r
+
+      \                              \"alias\": \"…\", \"barcode\": \"…\",
+      \"GTIN\": \"…\", \"groupInternalCode\": \"20\" } ],\r
+
+      \    \"goodGroups\":         [ { \"internalCode\": \"20\",
+      \"parentInternalCode\": null, \"name\": \"Напитки\",\r
+
+      \                              \"alias\": \"\", \"disabled\": false } ],\r
+
+      \    \"goodGroupMemberships\": [ { \"goodInternalCode\": \"101\",
+      \"groupInternalCode\": \"20\", \"isPrimary\": true } ],\r
+
+      \    \"priceLists\":         [ { \"internalCode\": \"5\", \"name\": \"Меню
+      5\", \"priceListTypeName\": \"menu\",\r
+
+      \                              \"navigationHierarchyCode\": \"menu\",
+      \"fromDate\": \"2026-06-24\",\r
+
+      \                              \"toDate\": \"2026-06-24\", \"noGroups\":
+      false,\r
+
+      \                              \"alternativeGroups\": false, \"disabled\":
+      false } ],\r
+
+      \    \"priceListLines\":     [ { \"internalCode\": \"501\",
+      \"priceListInternalCode\": \"5\",\r
+
+      \                              \"goodInternalCode\": \"101\", \"price\":
+      150, \"quantity\": 1,\r
+
+      \                              \"sort\": 10, \"disabled\": false } ],\r
+
+      \    \"restaurantHalls\":    [ { \"internalCode\": \"5\", \"name\":
+      \"Зал\", \"canvasWidth\": 800, \"canvasHeight\": 600 } ],\r
+
+      \    \"restaurantTables\":   [ { \"internalCode\": \"12\",
+      \"hallInternalCode\": \"5\", \"number\": \"12\",\r
+
+      \                              \"shapeCode\": \"rect\", \"top\": 10,
+      \"left\": 20, \"width\": 120,\r
+
+      \                              \"height\": 80, \"maxPersonCount\": 4,
+      \"colorCode\": \"#fff\" } ]\r
+
+      } }\r
+
+      ```\r
+
+      \r
+
+      - `meta.logicDate` — бизнес-дата текущей смены (`YYYY-MM-DD`); если даты
+      нет — `null`.\r
+
+      - Меню на сегодня отсутствует: `NOT_FOUND` («Menu not found for today»).\r
+
+      - Товар без группы — членство не создается; группы отдаются вместе со
+      всеми предками\r
+
+      \  (от корня к потомкам). Группы без имени замещаются кодом.\r
+
+      - Имя прайса всегда «Меню {ключ}»; `isFractional` всегда `false`; алиас
+      товара обрезается\r
+
+      \  до 16 символов.\r
+
+      - Залы отдаются только с непустым именем и положительными размерами
+      холста; столы — только\r
+
+      \  с номером, положительными размерами и вместимостью; дубликат стола (тот
+      же зал и номер) —\r
+
+      \  один, с наименьшим ключом.\r
+
+      - Единица измерения по умолчанию (ключ 3000001) всегда присутствует в
+      списке единиц.\r
+
+      \r
+
+      ### 2. Список заказов за смену\r
+
+      \r
+
+      `GET /api/pos/orders/list?token=…`\r
+
+      \r
+
+      Отдает **шапки** заказов (без состава) текущей бизнес-даты смены. Состав
+      передается отдельно\r
+
+      операцией get.\r
+
+      \r
+
+      ```json\r
+
+      { \"ok\": true, \"data\": {\r
+
+      \    \"orders\": [ {\r
+
+      \        \"orderid\": \"1847293\", \"internalCode\": \"1847293\",
+      \"number\": \"42\",\r
+
+      \        \"orderMode\": \"waiter\", \"orderStatus\": \"active\",
+      \"paymentStatus\": \"unpaid\",\r
+
+      \        \"fulfillmentStatus\": \"new\", \"syncStatus\": \"sent\",\r
+
+      \        \"priceListId\": \"5\", \"employeeId\": \"4021\", \"cardToken\":
+      \"\",\r
+
+      \        \"openedAt\": \"2026-06-28T12:40:15\",\r
+
+      \        \"waiterContext\": { \"restaurantHallId\": \"5\", \"tableId\":
+      \"12\", \"guestsCount\": 3 },\r
+
+      \        \"sumWithoutDiscount\": 100, \"sumDiscount\": 5,
+      \"sumWithDiscount\": 95\r
+
+      \    } ],\r
+
+      \    \"meta\": { \"logicDate\": \"2026-06-28\" }\r
+
+      } }\r
+
+      ```\r
+
+      \r
+
+      - Отбор — строго по бизнес-дате смены (`USR$LOGICDATE`). Не фильтровать по
+      залу, точке\r
+
+      \  или статусу: отбор делает приложение.\r
+
+      - `cardToken` присутствует всегда (пустая строка = карты нет);
+      `syncStatus` всегда `sent`;\r
+
+      \  `employeeId` присутствует при заполненном ответственном; `openedAt` —
+      дата и время заказа\r
+
+      \  (локальное время, без зоны).\r
+
+      \r
+
+      ### 3. Один заказ с составом\r
+
+      \r
+
+      `GET /api/pos/orders/get?orderid=…&token=…`\r
+
+      \r
+
+      `orderid` — идентификатор заказа во внешней системе. Ответ: `data.order`
+      (шапка, как выше)\r
+
+      и `data.lines[]`:\r
+
+      \r
+
+      ```json\r
+
+      { \"mongoLineId\": \"…\", \"lineid\": \"9001\", \"internalCode\":
+      \"9001\", \"number\": \"1\",\r
+
+      \  \"status\": \"in_progress\", \"goodId\": \"101\", \"priceListLineId\":
+      \"501\", \"goodName\": \"Суп\",\r
+
+      \  \"price\": 150, \"priceSale\": 150, \"quantity\": 2, \"vatRate\": 0,
+      \"taxAmount\": 0,\r
+
+      \  \"sumWithoutDiscount\": 300, \"sumDiscount\": 0, \"sumWithDiscount\":
+      300 }\r
+
+      ```\r
+
+      \r
+
+      - Строки с признаком удаления и нулевым количеством не отдаются; `number`
+      — порядковый\r
+
+      \  номер выборки, не бизнес-номер.\r
+
+      - `mongoLineId` присутствует в строке, когда внешняя система сопоставила
+      ее со строкой,\r
+
+      \  принятой от приложения ранее; если сопоставить не удалось, поля в
+      строке нет. Приложение\r
+
+      \  умеет сопоставлять строки и без этого поля.\r
+
+      - `Заказ не найден`: `NOT_FOUND`.\r
+
+      \r
+
+      ### 4. Создание заказа (первая передача «в работу»)\r
+
+      \r
+
+      `POST /api/pos/orders/create`\r
+
+      \r
+
+      ```json\r
+
+      { \"apiToken\": \"…\",\r
+
+      \  \"mongoOrderId\": \"507f1f77bcf86cd799439011\",\r
+
+      \  \"number\": \"12.1\", \"orderMode\": \"waiter\", \"priceListId\":
+      \"5\",\r
+
+      \  \"cardToken\": \"7829100456\",\r
+
+      \  \"waiterContext\": { \"restaurantHallId\": \"5\", \"tableId\": \"12\",
+      \"guestsCount\": 2 },\r
+
+      \  \"employeeId\": \"4021\",\r
+
+      \  \"lines\": [ { \"mongoLineId\": \"…\", \"lineid\": \"\", \"goodId\":
+      \"101\", \"priceListLineId\": \"501\",\r
+
+      \               \"goodName\": \"Суп\", \"quantity\": 1, \"price\": 150,
+      \"priceSale\": 150,\r
+
+      \               \"sumWithoutDiscount\": 150, \"sumDiscount\": 0,
+      \"sumWithDiscount\": 150 } ] }\r
+
+      ```\r
+
+      \r
+
+      - `mongoOrderId` обязателен: по нему внешняя система связывает заказ с
+      черновиком приложения\r
+
+      \  (значение сохраняется в описании заказа, обрезается до 180 символов).
+      Повторный create\r
+
+      \  с тем же `mongoOrderId` **не создает дубль** — обрабатывается как
+      обновление найденного\r
+
+      \  заказа.\r
+
+      - `number` обязателен, не длиннее 20 символов. `priceListId`,
+      `waiterContext.tableId`\r
+
+      \  обязательны; `restaurantHallId` принимается, но не используется.
+      `guestsCount < 1`\r
+
+      \  трактуется как 1. `employeeId` необязателен (ответственный);
+      несуществующий — ошибка.\r
+
+      - `cardToken`: если поле передано — пустая строка означает «без карты»,
+      непустое значение\r
+
+      \  должно быть кодом существующей активной карты, иначе ошибка «Скидочная
+      карта не найдена».\r
+
+      - `lines[]` обязателен и непуст. Ошибка любой строки отменяет весь запрос
+      целиком.\r
+
+      - Успех: `data.order` + `data.lines` — текущее состояние заказа из внешней
+      системы после\r
+
+      \  сохранения (с кодами `orderid`/`lineid`, статусами и суммами).
+      Отдельного пересчета\r
+
+      \  скидок операция не выполняет: в ответе — суммы из базы внешней системы
+      на момент ответа.\r
+
+      \r
+
+      ### 5. Добавление позиций / смена карты\r
+
+      \r
+
+      `POST /api/pos/orders/update`\r
+
+      \r
+
+      Тело — как у create, но вместо `number`/`priceListId` передаются
+      `orderid`\r
+
+      (код заказа во внешней системе) и только новые `lines[]`; `priceListId` и
+      номер не нужны.\r
+
+      `lines[]` может быть пустым, если передано поле `cardToken` (смена или
+      снятие карты без\r
+
+      дозаказа).\r
+
+      \r
+
+      - Внешняя система **добавляет** каждую строку без проверки «уже есть такой
+      товар» — операция\r
+
+      \  не идемпотентна по строкам; повторная доставка удвоит состав.\r
+
+      - `quantity ≤ 0` в строке — ошибка (`INVALID_QUANTITY`); удаление позиций
+      этой операцией\r
+
+      \  не предусмотрено.\r
+
+      - Если заказ оплачен или удален — ответ `ok: true` без изменений (текущее
+      состояние в `data`);\r
+
+      \  `ORDER_CLOSED` не возвращается.\r
+
+      - Смена ответственного через `employeeId` — разрешена.\r
+
+      - Ответ — как у create: полный актуальный `order` + `lines`.\r
+
+      \r
+
+      ### Вне контракта\r
+
+      \r
+
+      Любые пути и поля, не перечисленные выше (`/sync/init` и прочее), в
+      контракт не входят.\r\n"
+    baselineRevision: null
+    workingRevision: 4cb1856616048698b09f99620b1d23571654b776ff4cad93f22c65722ca4f5fc
+    revision: 4cb1856616048698b09f99620b1d23571654b776ff4cad93f22c65722ca4f5fc
+    manual: true
+    drafted: false
+    binary: false
+attachments:
+  - path: doc/spec/0044.pos-system-max-db.md
+    revision: 7e65b683c20698531ace1d37cbb44122198d94f51bf291044e7f0fd9bd23f957
+    snapshotId: a3700183-bc19-4998-a66b-f96cde0be1b6
+    sourceId: f0778e54-52ee-4761-9db8-4d1ae8b1ef6d
+  - path: doc/spec/pos-waiter-spec.md
+    revision: 7e3062177c1eb6a189403718f9a66da4691eac91aa3baf3f1d8dd7d99f4e6231
+    snapshotId: a3700183-bc19-4998-a66b-f96cde0be1b6
+    sourceId: 74d9b502-b1b6-4eb0-b792-6a75c3a7f32c
+  - path: doc/spec/rest-api-spec.md
+    revision: 4cb1856616048698b09f99620b1d23571654b776ff4cad93f22c65722ca4f5fc
+    snapshotId: a3700183-bc19-4998-a66b-f96cde0be1b6
+    sourceId: aaea583b-86a0-400e-9aef-469784f94690
+decisions:
+  - text: Создай приложение Рабочее место официанта 2.0 по спецификациям
+    input:
+      kind: message
+      conversationId: 1b0a2094-dc97-4133-8993-21c39cef42b4
+      messageId: c0bffccb-c068-4145-ad14-430d629719cc
+      contentDigest: daa5973521907fcd8de27de605c2d44f8baac35ccfedfdd3ea93af0e74c130e1
+      range: &a1
+        start: 0
+        end: 62
+      reference:
+        snapshotId: 7ae30884-0e42-4d85-a3c3-50a32a0715b8
+        sourceId: 340b1df9-6c9c-4bb3-adfd-4c315710226e
+        range: *a1
+    disposition: included
+messages:
+  - path: conversation/1b0a2094-dc97-4133-8993-21c39cef42b4/c0bffccb-c068-4145-ad14-430d629719cc
+    sourceId: 340b1df9-6c9c-4bb3-adfd-4c315710226e
+    revision: daa5973521907fcd8de27de605c2d44f8baac35ccfedfdd3ea93af0e74c130e1
+    snapshotId: 7ae30884-0e42-4d85-a3c3-50a32a0715b8
+inputs:
+  doc/spec/0044.pos-system-max-db.md: 7e65b683c20698531ace1d37cbb44122198d94f51bf291044e7f0fd9bd23f957
+  doc/spec/pos-waiter-spec.md: 7e3062177c1eb6a189403718f9a66da4691eac91aa3baf3f1d8dd7d99f4e6231
+  doc/spec/rest-api-spec.md: 4cb1856616048698b09f99620b1d23571654b776ff4cad93f22c65722ca4f5fc
+  package.json: f7e256c2e7cd239bf09d565b8d5383e51cdda6fe68a6192df366ef45765e4d45
+  CHANGELOG.md: null
+  app.manifest.yaml: 6d94040a1e01c0679117b83ab1ba0747e23cd880c26e1c66c4fedb2ad502f1fe
+state: approved
+applied: []
+reference:
+  id: 0ff9b278-1da6-4869-8c7a-594c9228fb0d
+  revision: eb1a40266f07b74b488ce22e27ce13e8c0d630cf1f396e5d13ac6439719a3d9b

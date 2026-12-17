@@ -182,10 +182,10 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@gdmn/db-er': file:vendor/gdmn-db-er-0.0.0.tgz
-  '@gdmn/model-system': file:vendor/gdmn-model-system-0.1.0.tgz
-  '@gdmn/model-reference': file:vendor/gdmn-model-reference-0.1.0.tgz
-  '@gdmn/data-model-tools': file:vendor/gdmn-data-model-tools-0.1.0.tgz
+  '@gdmn/db-er': file:vendor/gdmn-db-er-de5ca426adb106e7a4578c7a17330a62ac2112134c5c1147fb58031722c08e84.tgz
+  '@gdmn/model-system': file:vendor/gdmn-model-system-db61ec5219dd50126aec7342d03936befd504cfef0394eb5fca469c6ae165c15.tgz
+  '@gdmn/model-reference': file:vendor/gdmn-model-reference-d803823dbfeb4c2dc8fad3c38755fad589096b9087e142b258a939331049ac66.tgz
+  '@gdmn/data-model-tools': file:vendor/gdmn-data-model-tools-85acfa7f322695f4ea6fccd5c19a626fffc0b10fbf2a7ed56757dabef94325df.tgz
   '@gdmn/permissions': file:vendor/gdmn-permissions-0.0.0.tgz
   '@gdmn/db-mongo': file:vendor/gdmn-db-mongo-0.0.0.tgz
   '@gdmn/ui': file:vendor/gdmn-ui-0.0.0.tgz
@@ -203,8 +203,8 @@ importers:
         specifier: file:vendor/gdmn-data-chat-0.1.0.tgz
         version: file:vendor/gdmn-data-chat-0.1.0.tgz(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)
       '@gdmn/data-model-tools':
-        specifier: file:vendor/gdmn-data-model-tools-0.1.0.tgz
-        version: file:vendor/gdmn-data-model-tools-0.1.0.tgz
+        specifier: file:vendor/gdmn-data-model-tools-85acfa7f322695f4ea6fccd5c19a626fffc0b10fbf2a7ed56757dabef94325df.tgz
+        version: file:vendor/gdmn-data-model-tools-85acfa7f322695f4ea6fccd5c19a626fffc0b10fbf2a7ed56757dabef94325df.tgz
       '@gdmn/data-runtime':
         specifier: file:vendor/gdmn-data-runtime-0.1.0.tgz
         version: file:vendor/gdmn-data-runtime-0.1.0.tgz(react@19.3.1)
@@ -212,17 +212,17 @@ importers:
         specifier: file:vendor/gdmn-data-ui-0.1.0.tgz
         version: file:vendor/gdmn-data-ui-0.1.0.tgz(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@gdmn/db-er':
-        specifier: file:vendor/gdmn-db-er-0.0.0.tgz
-        version: file:vendor/gdmn-db-er-0.0.0.tgz
+        specifier: file:vendor/gdmn-db-er-de5ca426adb106e7a4578c7a17330a62ac2112134c5c1147fb58031722c08e84.tgz
+        version: file:vendor/gdmn-db-er-de5ca426adb106e7a4578c7a17330a62ac2112134c5c1147fb58031722c08e84.tgz
       '@gdmn/db-mongo':
         specifier: file:vendor/gdmn-db-mongo-0.0.0.tgz
         version: file:vendor/gdmn-db-mongo-0.0.0.tgz(mongoose@9.13.6)
       '@gdmn/model-reference':
-        specifier: file:vendor/gdmn-model-reference-0.1.0.tgz
-        version: file:vendor/gdmn-model-reference-0.1.0.tgz
+        specifier: file:vendor/gdmn-model-reference-d803823dbfeb4c2dc8fad3c38755fad589096b9087e142b258a939331049ac66.tgz
+        version: file:vendor/gdmn-model-reference-d803823dbfeb4c2dc8fad3c38755fad589096b9087e142b258a939331049ac66.tgz
       '@gdmn/model-system':
-        specifier: file:vendor/gdmn-model-system-0.1.0.tgz
-        version: file:vendor/gdmn-model-system-0.1.0.tgz
+        specifier: file:vendor/gdmn-model-system-db61ec5219dd50126aec7342d03936befd504cfef0394eb5fca469c6ae165c15.tgz
+        version: file:vendor/gdmn-model-system-db61ec5219dd50126aec7342d03936befd504cfef0394eb5fca469c6ae165c15.tgz
       '@gdmn/permissions':
         specifier: file:vendor/gdmn-permissions-0.0.0.tgz
         version: file:vendor/gdmn-permissions-0.0.0.tgz
@@ -235,6 +235,9 @@ importers:
       '@gdmn/user-rights':
         specifier: file:vendor/gdmn-user-rights-0.1.0.tgz
         version: file:vendor/gdmn-user-rights-0.1.0.tgz(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)
+      '@local/model-cd0ceeec0307c2c64e2d5cdc913a3e5d':
+        specifier: file:vendor/model-dcaabf1b7202dc604dcac28dd918370030922c93e4d8b9cf7c241788a16e80eb-97dead6ea7f642d74b4c7ebcc24f9052a5b135e74471eb21e9969e76b431c0f4.tgz
+        version: file:vendor/model-dcaabf1b7202dc604dcac28dd918370030922c93e4d8b9cf7c241788a16e80eb-97dead6ea7f642d74b4c7ebcc24f9052a5b135e74471eb21e9969e76b431c0f4.tgz
       '@next/env':
         specifier: 16.5.2
         version: 16.5.2
@@ -487,8 +490,8 @@ packages:
       react: '>=19'
       react-dom: '>=19'
 
-  '@gdmn/data-model-tools@file:vendor/gdmn-data-model-tools-0.1.0.tgz':
-    resolution: {integrity: sha512-6DLWaFbd3/d67FzEIiBaNr2cJQC+xbxC+TJUpB8DSyZnPqk/0KFcY/nqc72faDYy01EkyuRfDEgqsW2sFdCN9Q==, tarball: file:vendor/gdmn-data-model-tools-0.1.0.tgz}
+  '@gdmn/data-model-tools@file:vendor/gdmn-data-model-tools-85acfa7f322695f4ea6fccd5c19a626fffc0b10fbf2a7ed56757dabef94325df.tgz':
+    resolution: {integrity: sha512-poKWa/SpjS9wRGZgfPNyMEowfeRIm3rWvluruNDM+3GVtK0oQ7e5/iYua2HRgXjpUcQB+FSNjvDaTiqxynaHUw==, tarball: file:vendor/gdmn-data-model-tools-85acfa7f322695f4ea6fccd5c19a626fffc0b10fbf2a7ed56757dabef94325df.tgz}
     version: 0.1.0
     hasBin: true
 
@@ -505,8 +508,8 @@ packages:
       react: '>=19'
       react-dom: '>=19'
 
-  '@gdmn/db-er@file:vendor/gdmn-db-er-0.0.0.tgz':
-    resolution: {integrity: sha512-HxZ9CUW+/SokhHj36e/6OsioiEj4DLmRSkIVUM85LBU5+9qBNrYeazXRFMyT7krbu6HnD5k2eAXPLCcWX983Dw==, tarball: file:vendor/gdmn-db-er-0.0.0.tgz}
+  '@gdmn/db-er@file:vendor/gdmn-db-er-de5ca426adb106e7a4578c7a17330a62ac2112134c5c1147fb58031722c08e84.tgz':
+    resolution: {integrity: sha512-DwHHd9XYHQJ9jtJvS2KAwp6hfve5L5eJ2JKnWczjGMK6mB6rJzHFIpGbgcNyqrOA3RLV5hBlya8mMr0fx+t3Pw==, tarball: file:vendor/gdmn-db-er-de5ca426adb106e7a4578c7a17330a62ac2112134c5c1147fb58031722c08e84.tgz}
     version: 0.0.0
 
   '@gdmn/db-mongo@file:vendor/gdmn-db-mongo-0.0.0.tgz':
@@ -515,12 +518,12 @@ packages:
     peerDependencies:
       mongoose: 9.13.6
 
-  '@gdmn/model-reference@file:vendor/gdmn-model-reference-0.1.0.tgz':
-    resolution: {integrity: sha512-Akd4XU1cUn9yPRH6MXGGe//xzWgcZ2171+MYX69CKlOmQrZcyKD4nByk31XV2At9+2CkaHrOyRcWqrcJYr702w==, tarball: file:vendor/gdmn-model-reference-0.1.0.tgz}
+  '@gdmn/model-reference@file:vendor/gdmn-model-reference-d803823dbfeb4c2dc8fad3c38755fad589096b9087e142b258a939331049ac66.tgz':
+    resolution: {integrity: sha512-lVoyGGbMU0/pAVp4FFiScYHSBBBJJ4r5OvzTpxiM667DxCSaDDhyr4M0ATduRCeqUp7qjGbAg/FzG0WcPlz4TQ==, tarball: file:vendor/gdmn-model-reference-d803823dbfeb4c2dc8fad3c38755fad589096b9087e142b258a939331049ac66.tgz}
     version: 0.1.0
 
-  '@gdmn/model-system@file:vendor/gdmn-model-system-0.1.0.tgz':
-    resolution: {integrity: sha512-87BDtiyzehn7dtcBszwtVYm1vwVPLHxpsaQ4vdcPipyqfby8nNdBOxU5Fu2ftJ6dphXS1D+repdGExUfNOk0Mg==, tarball: file:vendor/gdmn-model-system-0.1.0.tgz}
+  '@gdmn/model-system@file:vendor/gdmn-model-system-db61ec5219dd50126aec7342d03936befd504cfef0394eb5fca469c6ae165c15.tgz':
+    resolution: {integrity: sha512-yP8A9hxJuTeKlaIFfKpAezGxGOevNAeN8/6574ybg+6xg+b5a9erCPC/tZ5yqmMEbzgGIMBiicbRM1+vECXWeQ==, tarball: file:vendor/gdmn-model-system-db61ec5219dd50126aec7342d03936befd504cfef0394eb5fca469c6ae165c15.tgz}
     version: 0.1.0
 
   '@gdmn/permissions@file:vendor/gdmn-permissions-0.0.0.tgz':
@@ -731,6 +734,10 @@ packages:
 
   '@lezer/lr@1.4.14':
     resolution: {integrity: sha512-f1RBJ41YrcpBXZZyQ29T47mF0QiMlkyPzmAfjejqBIl4pbtsF2lXMVcxI6KR4JjDvT4Jn3Jl2KlQECP74L8r3Q==}
+
+  '@local/model-cd0ceeec0307c2c64e2d5cdc913a3e5d@file:vendor/model-dcaabf1b7202dc604dcac28dd918370030922c93e4d8b9cf7c241788a16e80eb-97dead6ea7f642d74b4c7ebcc24f9052a5b135e74471eb21e9969e76b431c0f4.tgz':
+    resolution: {integrity: sha512-qCJ5U8wIKidhZTxCZqjfjbYDJ8QJQi7MGw80PFEL6ZciOF62kb+NN3Ma8UHzzIdWgP6UnS9mGY3hZI1EsgZ0PQ==, tarball: file:vendor/model-dcaabf1b7202dc604dcac28dd918370030922c93e4d8b9cf7c241788a16e80eb-97dead6ea7f642d74b4c7ebcc24f9052a5b135e74471eb21e9969e76b431c0f4.tgz}
+    version: 0.1.0
 
   '@marijn/find-cluster-break@1.0.4':
     resolution: {integrity: sha512-Wy0V7+SGUjnF9/TkiM1hKVDPj7jKXduPNboMVtHTA8dySMURWqfg/JZ9E2Sq8JgSJmkl7k7Qe9FLeMSrSraWmQ==}
@@ -1997,18 +2004,18 @@ snapshots:
       - ws
       - zod
 
-  '@gdmn/data-model-tools@file:vendor/gdmn-data-model-tools-0.1.0.tgz':
+  '@gdmn/data-model-tools@file:vendor/gdmn-data-model-tools-85acfa7f322695f4ea6fccd5c19a626fffc0b10fbf2a7ed56757dabef94325df.tgz':
     dependencies:
-      '@gdmn/db-er': file:vendor/gdmn-db-er-0.0.0.tgz
-      '@gdmn/model-reference': file:vendor/gdmn-model-reference-0.1.0.tgz
-      '@gdmn/model-system': file:vendor/gdmn-model-system-0.1.0.tgz
+      '@gdmn/db-er': file:vendor/gdmn-db-er-de5ca426adb106e7a4578c7a17330a62ac2112134c5c1147fb58031722c08e84.tgz
+      '@gdmn/model-reference': file:vendor/gdmn-model-reference-d803823dbfeb4c2dc8fad3c38755fad589096b9087e142b258a939331049ac66.tgz
+      '@gdmn/model-system': file:vendor/gdmn-model-system-db61ec5219dd50126aec7342d03936befd504cfef0394eb5fca469c6ae165c15.tgz
       typescript: '@typescript/typescript6@6.0.2'
       yaml: 2.9.1
       zod: 4.6.7
 
   '@gdmn/data-runtime@file:vendor/gdmn-data-runtime-0.1.0.tgz(react@19.3.1)':
     dependencies:
-      '@gdmn/db-er': file:vendor/gdmn-db-er-0.0.0.tgz
+      '@gdmn/db-er': file:vendor/gdmn-db-er-de5ca426adb106e7a4578c7a17330a62ac2112134c5c1147fb58031722c08e84.tgz
       gdmn-utils: 0.14.211
       react: 19.3.1
       zod: 4.6.7
@@ -2017,7 +2024,7 @@ snapshots:
     dependencies:
       '@codemirror/autocomplete': 6.20.4
       '@gdmn/data-runtime': file:vendor/gdmn-data-runtime-0.1.0.tgz(react@19.3.1)
-      '@gdmn/db-er': file:vendor/gdmn-db-er-0.0.0.tgz
+      '@gdmn/db-er': file:vendor/gdmn-db-er-de5ca426adb106e7a4578c7a17330a62ac2112134c5c1147fb58031722c08e84.tgz
       '@gdmn/ui': file:vendor/gdmn-ui-0.0.0.tgz(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)
       '@tailwindcss/node': 4.3.5
       '@tanstack/react-table': 9.3.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -2034,24 +2041,24 @@ snapshots:
       - '@types/react'
       - '@types/react-dom'
 
-  '@gdmn/db-er@file:vendor/gdmn-db-er-0.0.0.tgz':
+  '@gdmn/db-er@file:vendor/gdmn-db-er-de5ca426adb106e7a4578c7a17330a62ac2112134c5c1147fb58031722c08e84.tgz':
     dependencies:
       zod: 4.6.7
 
   '@gdmn/db-mongo@file:vendor/gdmn-db-mongo-0.0.0.tgz(mongoose@9.13.6)':
     dependencies:
-      '@gdmn/db-er': file:vendor/gdmn-db-er-0.0.0.tgz
+      '@gdmn/db-er': file:vendor/gdmn-db-er-de5ca426adb106e7a4578c7a17330a62ac2112134c5c1147fb58031722c08e84.tgz
       '@gdmn/permissions': file:vendor/gdmn-permissions-0.0.0.tgz
       mongoose: 9.13.6
 
-  '@gdmn/model-reference@file:vendor/gdmn-model-reference-0.1.0.tgz':
+  '@gdmn/model-reference@file:vendor/gdmn-model-reference-d803823dbfeb4c2dc8fad3c38755fad589096b9087e142b258a939331049ac66.tgz':
     dependencies:
-      '@gdmn/db-er': file:vendor/gdmn-db-er-0.0.0.tgz
-      '@gdmn/model-system': file:vendor/gdmn-model-system-0.1.0.tgz
+      '@gdmn/db-er': file:vendor/gdmn-db-er-de5ca426adb106e7a4578c7a17330a62ac2112134c5c1147fb58031722c08e84.tgz
+      '@gdmn/model-system': file:vendor/gdmn-model-system-db61ec5219dd50126aec7342d03936befd504cfef0394eb5fca469c6ae165c15.tgz
 
-  '@gdmn/model-system@file:vendor/gdmn-model-system-0.1.0.tgz':
+  '@gdmn/model-system@file:vendor/gdmn-model-system-db61ec5219dd50126aec7342d03936befd504cfef0394eb5fca469c6ae165c15.tgz':
     dependencies:
-      '@gdmn/db-er': file:vendor/gdmn-db-er-0.0.0.tgz
+      '@gdmn/db-er': file:vendor/gdmn-db-er-de5ca426adb106e7a4578c7a17330a62ac2112134c5c1147fb58031722c08e84.tgz
       gdmn-utils: 0.14.211
 
   '@gdmn/permissions@file:vendor/gdmn-permissions-0.0.0.tgz': {}
@@ -2086,7 +2093,7 @@ snapshots:
     dependencies:
       '@gdmn/data-chat': file:vendor/gdmn-data-chat-0.1.0.tgz(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)
       '@gdmn/data-ui': file:vendor/gdmn-data-ui-0.1.0.tgz(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@gdmn/db-er': file:vendor/gdmn-db-er-0.0.0.tgz
+      '@gdmn/db-er': file:vendor/gdmn-db-er-de5ca426adb106e7a4578c7a17330a62ac2112134c5c1147fb58031722c08e84.tgz
       '@gdmn/permissions': file:vendor/gdmn-permissions-0.0.0.tgz
       '@gdmn/ui': file:vendor/gdmn-ui-0.0.0.tgz(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)
       openai: 7.77.0(zod@4.6.7)
@@ -2239,6 +2246,12 @@ snapshots:
   '@lezer/lr@1.4.14':
     dependencies:
       '@lezer/common': 1.5.7
+
+  '@local/model-cd0ceeec0307c2c64e2d5cdc913a3e5d@file:vendor/model-dcaabf1b7202dc604dcac28dd918370030922c93e4d8b9cf7c241788a16e80eb-97dead6ea7f642d74b4c7ebcc24f9052a5b135e74471eb21e9969e76b431c0f4.tgz':
+    dependencies:
+      '@gdmn/db-er': file:vendor/gdmn-db-er-de5ca426adb106e7a4578c7a17330a62ac2112134c5c1147fb58031722c08e84.tgz
+      server-only: 0.0.1
+      zod: 4.6.7
 
   '@marijn/find-cluster-break@1.0.4': {}
 

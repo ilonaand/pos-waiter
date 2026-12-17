@@ -1,0 +1,29 @@
+path: doc/spec/specification.md
+revision: 9fa64a0ec918f37e481ddf2918fb8880d92011e6feac1ab3bee602545ad851dd
+synthesized: true
+inputSnapshotId: a91e2b2e-7ab1-4ba0-9a06-84b45de885a7
+changeId: 3fa7d22f-f241-486c-9bcb-65c71ac35b6d
+derivedFrom:
+  - kind: message
+    conversationId: 1b0a2094-dc97-4133-8993-21c39cef42b4
+    messageId: c0bffccb-c068-4145-ad14-430d629719cc
+    contentDigest: daa5973521907fcd8de27de605c2d44f8baac35ccfedfdd3ea93af0e74c130e1
+    range: &a1
+      start: 0
+      end: 62
+    reference:
+      snapshotId: 7ae30884-0e42-4d85-a3c3-50a32a0715b8
+      sourceId: 340b1df9-6c9c-4bb3-adfd-4c315710226e
+      range: *a1
+  - kind: message
+    conversationId: 1b0a2094-dc97-4133-8993-21c39cef42b4
+    messageId: c0bffccb-c068-4145-ad14-430d629719cc
+    contentDigest: daa5973521907fcd8de27de605c2d44f8baac35ccfedfdd3ea93af0e74c130e1
+    range: &a2
+      start: 0
+      end: 62
+    reference:
+      snapshotId: 7ae30884-0e42-4d85-a3c3-50a32a0715b8
+      sourceId: 340b1df9-6c9c-4bb3-adfd-4c315710226e
+      range: *a2
+sectionOrigins: []

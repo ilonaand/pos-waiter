@@ -1,0 +1,28 @@
+id: a3700183-bc19-4998-a66b-f96cde0be1b6
+capturedAt: 2026-12-17T14:22:09.413Z
+sources:
+  - id: f0778e54-52ee-4761-9db8-4d1ae8b1ef6d
+    path: doc/spec/0044.pos-system-max-db.md
+    kind: md
+    renditionVersion: 1
+    status: readable
+    length: 145717
+    revision: 7e65b683c20698531ace1d37cbb44122198d94f51bf291044e7f0fd9bd23f957
+    textRevision: 7e65b683c20698531ace1d37cbb44122198d94f51bf291044e7f0fd9bd23f957
+  - id: 74d9b502-b1b6-4eb0-b792-6a75c3a7f32c
+    path: doc/spec/pos-waiter-spec.md
+    kind: md
+    renditionVersion: 1
+    status: readable
+    length: 25298
+    revision: 7e3062177c1eb6a189403718f9a66da4691eac91aa3baf3f1d8dd7d99f4e6231
+    textRevision: 7e3062177c1eb6a189403718f9a66da4691eac91aa3baf3f1d8dd7d99f4e6231
+  - id: aaea583b-86a0-400e-9aef-469784f94690
+    path: doc/spec/rest-api-spec.md
+    kind: md
+    renditionVersion: 1
+    status: readable
+    length: 9030
+    revision: 4cb1856616048698b09f99620b1d23571654b776ff4cad93f22c65722ca4f5fc
+    textRevision: 4cb1856616048698b09f99620b1d23571654b776ff4cad93f22c65722ca4f5fc
+digest: 3b389d156435343453ee464f46061e606c7b5f950405910c54e89e00f955ec1c

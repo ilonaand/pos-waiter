@@ -1,0 +1,6 @@
+kind: data-model
+moduleId: 6a1c39e5665816600cea1273c5d21f7c
+name: Рабочее место официанта 2.0
+defaultLocale: en
+imports:
+  - "@local/model-cd0ceeec0307c2c64e2d5cdc913a3e5d"

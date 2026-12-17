@@ -1,0 +1,16 @@
+namespace: waiter
+name: OrderExchange
+label: Сверка передачи заказа
+attributes:
+  _id: {type: objectid, required: true}
+  orderId: {type: objectid, required: true, referencesEntity: 'pos:order'}
+  revision: {type: string}
+  cardSent: {type: string}
+  remoteEmpty: {type: boolean}
+  firstUncertain: {type: boolean}
+  pendingIds: {type: array, of: objectid}
+  awaitingCard: {type: string}
+  inFlightUntil: {type: timestamp}
+indexes:
+  - fields: {orderId: 1}
+    options: {unique: true}
