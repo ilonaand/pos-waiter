@@ -79,6 +79,9 @@
         },
         "inFlightUntil": {
           "type": "timestamp"
+        },
+        "hasConfirmedAddition": {
+          "type": "boolean"
         }
       },
       "indexes": [

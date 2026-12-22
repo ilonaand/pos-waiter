@@ -1,0 +1,7 @@
+reads:
+  - snapshotId: a77f1dce-e676-435d-9fa1-2190ff97684c
+    sourceId: 2ddc129a-3bdf-47c1-9771-7844e923ab2f
+    range:
+      start: 0
+      end: 499
+visualReads: []

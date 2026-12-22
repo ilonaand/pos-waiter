@@ -13,7 +13,6 @@ const icons = {
   right: 'm9 6 6 6-6 6',
   search: 'M15 15l5 5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z',
   guests: 'M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM6 20v-2a6 4 0 0 1 12 0v2',
-  clock: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
   card: 'M3 5h18v14H3z M3 10h18M7 15h3',
   send: 'm2 4 20 8-20 8 4-8-4-8zM6 12h15',
   close: 'm6 6 12 12M18 6 6 18',
@@ -24,8 +23,10 @@ const icons = {
 export function Icon({ name, size = 18 }: { name: keyof typeof icons; size?: number }) {
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round"><path d={icons[name]} /></svg>;
 }
-export function StatusTag({ order }: { order: Summary }) {
-  return <span className={`w-status w-${order.ready && order.status === 'sent' ? 'ready' : order.status}`}><i />{order.ready && order.status === 'sent' ? 'Готов к выдаче' : statuses[order.status]}</span>;
+export function StatusTag({ order, showIndicator = true }: { order: Summary; showIndicator?: boolean }) {
+  return <span className={`w-status w-${order.ready && order.status === 'sent' ? 'ready' : order.status}`}>
+    {showIndicator && <i />}{order.ready && order.status === 'sent' ? 'Готов к выдаче' : statuses[order.status]}
+  </span>;
 }
 export function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -37,11 +38,6 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
 }
 export function Empty({ title, children }: { title: string; children?: ReactNode }) {
   return <div className="w-empty"><div className="w-empty-icon"><Icon name="map" size={24} /></div><h2>{title}</h2>{children && <p>{children}</p>}</div>;
-}
-export function elapsed(date: string, now: number) {
-  const minutes = Math.max(0, Math.floor((now - new Date(date).valueOf()) / 60_000));
-  if (!Number.isFinite(minutes)) return '—';
-  return minutes < 60 ? `${minutes} мин` : `${Math.floor(minutes / 60)} ч ${minutes % 60} мин`;
 }
 export const clock = (value: string) => value ? new Date(value).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) : '—';
 export const shortDate = (value: string) => value ? new Date(`${value}T12:00:00`).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) : '—';

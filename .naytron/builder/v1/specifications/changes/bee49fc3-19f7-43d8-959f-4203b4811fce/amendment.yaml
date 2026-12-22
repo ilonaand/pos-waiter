@@ -1,0 +1,101 @@
+automatic: build
+workingTarget: doc/spec/specification.md
+linkedWorkingPaths: []
+baseline: db8dd72b9ece86c07a4dbb4881fa81b66902e224
+firstRelease: false
+branch: refs/heads/master
+tip: d6976c8ff4fe4062f3a0f06d0770241e89e1b76e
+workingTree: 5a20bb58295a8839176746e90bb649355eb08f36
+sourceTree: 5a20bb58295a8839176746e90bb649355eb08f36
+proposedTree: 5a20bb58295a8839176746e90bb649355eb08f36
+comparison: 80ec96937f1696ac9c13eef4eb822aceb222539b679a1b48a0c2849e3ebdfd99
+eligibleChanges: 0
+codeInputs: {}
+codePaths: []
+currentVersion: 1.0.0
+versionSources:
+  packageVersion: 1.0.0
+  deliveredVersion: 1.0.0
+  previousRelease: 1.0.0
+bump: patch
+version: 1.0.1
+language: ru
+reason: Сборка
+summary: Сборка
+changelog: Сборка
+files: []
+attachments:
+  - path: doc/spec/0044.pos-system-max-db.md
+    revision: 7e65b683c20698531ace1d37cbb44122198d94f51bf291044e7f0fd9bd23f957
+    snapshotId: a3700183-bc19-4998-a66b-f96cde0be1b6
+    sourceId: f0778e54-52ee-4761-9db8-4d1ae8b1ef6d
+  - path: doc/spec/pos-waiter-spec.md
+    revision: 7e3062177c1eb6a189403718f9a66da4691eac91aa3baf3f1d8dd7d99f4e6231
+    snapshotId: a3700183-bc19-4998-a66b-f96cde0be1b6
+    sourceId: 74d9b502-b1b6-4eb0-b792-6a75c3a7f32c
+  - path: doc/spec/rest-api-spec.md
+    revision: 4cb1856616048698b09f99620b1d23571654b776ff4cad93f22c65722ca4f5fc
+    snapshotId: a3700183-bc19-4998-a66b-f96cde0be1b6
+    sourceId: aaea583b-86a0-400e-9aef-469784f94690
+decisions:
+  - text: >-
+      Правки карты зала и карточки стола, четыре вещи.
+
+
+      На карточке стола в карте зала иконку человека показывать всегда. Цифра
+      рядом — число открытых заказов за столом (не места); если открытых заказов
+      нет — цифру не показывать, одна иконка.
+
+      Часики «0 мин» на карточке убери. Вместо них — время, когда заказ
+      сформирован, в формате часы:минуты (например 14:32), чтобы всегда влезало.
+      Для черновиков оставь как есть — метку «прошлая смена»/дату.
+
+      Карта зала: свободные столики сделай заметнее с первого взгляда (рамка или
+      жирный шрифт). Синие «передан» и зелёные «дозаказ» сделай различимыми не
+      только оттенком цвета — добавь рамку или метку.
+
+      Статус «дозаказ» — единое правило: если в уже переданный заказ добавили
+      новые блюда, неважно каким путём — черновиком или сразу «в работу» —
+      статус становится «дозаказ». Сейчас при добавлении сразу «в работу» статус
+      не меняется — исправь.
+
+      Ничего сверх этих четырёх пунктов не меняй. Покажи, что изменилось, и
+      напиши, как проверить каждую правку руками.
+    input:
+      kind: message
+      conversationId: 1b0a2094-dc97-4133-8993-21c39cef42b4
+      messageId: 27f6ad69-db68-47f7-ac9e-9e63f87d7093
+      contentDigest: 2b4dd5cafd36b8ac0379203afb3107b53f5f8e15f52e56b9acc6cefbc40941b5
+      range: &a1
+        start: 0
+        end: 987
+      reference:
+        snapshotId: 48f1e5e9-2fe0-4e11-9aa6-f333ce2f6bf3
+        sourceId: 2e17b30e-9d0c-4d2e-9b78-5252d2a8674c
+        range: *a1
+    disposition: included
+messages:
+  - path: conversation/1b0a2094-dc97-4133-8993-21c39cef42b4/c0bffccb-c068-4145-ad14-430d629719cc
+    sourceId: da1c3d91-a5c1-4acb-9d97-e7bdd70ff473
+    revision: daa5973521907fcd8de27de605c2d44f8baac35ccfedfdd3ea93af0e74c130e1
+    snapshotId: 48f1e5e9-2fe0-4e11-9aa6-f333ce2f6bf3
+  - path: conversation/1b0a2094-dc97-4133-8993-21c39cef42b4/27f6ad69-db68-47f7-ac9e-9e63f87d7093
+    sourceId: 2e17b30e-9d0c-4d2e-9b78-5252d2a8674c
+    revision: 2b4dd5cafd36b8ac0379203afb3107b53f5f8e15f52e56b9acc6cefbc40941b5
+    snapshotId: 48f1e5e9-2fe0-4e11-9aa6-f333ce2f6bf3
+inputs:
+  doc/diagrams/manifest.json: a18c9092d7a8a3d581b43f0c64c344f3e88d0a80f0c1f591a43f56904c7042d9
+  doc/diagrams/waiter-order.mmd: 14e9dcac6b68a7c1f0e5bf718acdc477873a1ce198cafa4bf65fbd95d6b09c54
+  doc/diagrams/waiter-sync.mmd: aa53965336ac3227e6dc3a6ecb888ac3bf91ad70261eb0bf46f39fff59a0b14c
+  doc/spec/0044.pos-system-max-db.md: 7e65b683c20698531ace1d37cbb44122198d94f51bf291044e7f0fd9bd23f957
+  doc/spec/pos-waiter-spec.md: 7e3062177c1eb6a189403718f9a66da4691eac91aa3baf3f1d8dd7d99f4e6231
+  doc/spec/rest-api-spec.md: 4cb1856616048698b09f99620b1d23571654b776ff4cad93f22c65722ca4f5fc
+  doc/spec/specification.md: 9fa64a0ec918f37e481ddf2918fb8880d92011e6feac1ab3bee602545ad851dd
+  package.json: c11d66144d0545426b81767b51f038b07ae438bb1bef6f17f8cdc8b45bdc20e5
+  CHANGELOG.md: f51a4f4acf4aaaa5a885279bf03342e9131417ff8627fa92adf3b747eb98ac9c
+  app.manifest.yaml: 6d94040a1e01c0679117b83ab1ba0747e23cd880c26e1c66c4fedb2ad502f1fe
+state: approved
+applied: []
+reference:
+  id: bee49fc3-19f7-43d8-959f-4203b4811fce
+  revision: 3ddfd47f088cc3bf773040544ec615643483d826c10255cc548eca8b6ecb220e

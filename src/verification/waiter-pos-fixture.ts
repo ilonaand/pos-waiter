@@ -24,6 +24,7 @@ export async function posFixture() {
       sumWithoutDiscount: sum, sumDiscount: discount, sumWithDiscount: sum - discount };
   }
   const cash = { order: head('cash-41', 'К-41', 'cashier', '13', 40, 0, 1), lines: [line({ mongoLineId: '', goodId: '20', priceListLineId: '502', goodName: 'Чай', price: 40, quantity: 1 }, 99, false)] };
+  const foreignOrder = { ...head('foreign-15', '15.1', 'waiter', '15', 40, 0, 1), employeeId: 'other-waiter' };
   async function handle(request: IncomingMessage, response: ServerResponse) {
     const url = new URL(request.url ?? '/', 'http://localhost');
     const path = url.pathname;
@@ -42,7 +43,7 @@ export async function posFixture() {
         restaurantHalls: [{ internalCode: '17', name: 'Основной зал', canvasWidth: 800, canvasHeight: 600 }],
         restaurantTables: ['12','13','14','15','16','17'].map((number, index) => ({ internalCode: number, hallInternalCode: '17', number, shapeCode: 'rect', top: 0, left: index * 120, width: 110, height: 100, maxPersonCount: 4 })),
       });
-      if (path.endsWith('/orders/list')) return blockList ? failure('SYNC_FAILED', 'Список временно недоступен') : ok({ meta: { logicDate: day }, orders: [cash.order, ...(current ? [current.order] : [])] });
+      if (path.endsWith('/orders/list')) return blockList ? failure('SYNC_FAILED', 'Список временно недоступен') : ok({ meta: { logicDate: day }, orders: [cash.order, foreignOrder, ...(current ? [current.order] : [])] });
       if (path.endsWith('/orders/get')) {
         const id = url.searchParams.get('orderid');
         if (id === cash.order.orderid) return ok(cash);

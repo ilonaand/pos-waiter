@@ -1,0 +1,108 @@
+automatic: build
+workingTarget: doc/spec/specification.md
+linkedWorkingPaths: []
+baseline: a1d1863befee6b0cae155c2b79a9007fdf6b6370
+firstRelease: false
+branch: refs/heads/master
+tip: a1d1863befee6b0cae155c2b79a9007fdf6b6370
+workingTree: 6941d45ec4f3cc81d10a79b89a64835919298281
+sourceTree: 6941d45ec4f3cc81d10a79b89a64835919298281
+proposedTree: 6941d45ec4f3cc81d10a79b89a64835919298281
+comparison: dae24f777786b05847190866359d52975b113d44fa2908c2704d044869275437
+eligibleChanges: 0
+codeInputs: {}
+codePaths: []
+currentVersion: 1.0.1
+versionSources:
+  packageVersion: 1.0.1
+  deliveredVersion: 1.0.1
+  previousRelease: 1.0.1
+bump: patch
+version: 1.0.2
+language: ru
+reason: Сборка
+summary: Сборка
+changelog: Сборка
+files: []
+attachments:
+  - path: doc/spec/0044.pos-system-max-db.md
+    revision: 7e65b683c20698531ace1d37cbb44122198d94f51bf291044e7f0fd9bd23f957
+    snapshotId: a3700183-bc19-4998-a66b-f96cde0be1b6
+    sourceId: f0778e54-52ee-4761-9db8-4d1ae8b1ef6d
+  - path: doc/spec/pos-waiter-spec.md
+    revision: 7e3062177c1eb6a189403718f9a66da4691eac91aa3baf3f1d8dd7d99f4e6231
+    snapshotId: a3700183-bc19-4998-a66b-f96cde0be1b6
+    sourceId: 74d9b502-b1b6-4eb0-b792-6a75c3a7f32c
+  - path: doc/spec/rest-api-spec.md
+    revision: 4cb1856616048698b09f99620b1d23571654b776ff4cad93f22c65722ca4f5fc
+    snapshotId: a3700183-bc19-4998-a66b-f96cde0be1b6
+    sourceId: aaea583b-86a0-400e-9aef-469784f94690
+decisions:
+  - text: >+
+      Правки оформления карты зала — наведение порядка, смысл не трогай.
+
+      Сейчас на карточках три разных стиля рамок (яркая сплошная у свободных,
+      синяя сплошная у «передан», пунктирная у «дозаказ») — выглядит пёстро.
+      Сделай так:
+
+
+      У всех карточек столов — одинаковая сплошная рамка одной толщины, без
+      пунктиров.
+
+      Статус различается только цветом рамки и лёгкой подкраской фона карточки:
+      свободные — самые заметные (светлая рамка, их клиент просил выделять),
+      «передан» — приглушённая синяя, «дозаказ» — приглушённая зелёная, «занят»
+      — нейтральная тёмная.
+
+      Цветные точки-индикаторы перед словом статуса убери — цвет рамки уже
+      показывает состояние.
+
+      Цифру заказов и время формирования показывай спокойным серым цветом, не
+      белым.
+
+      Легенду статусов внизу карты оставь как есть.
+
+      Ничего кроме оформления не меняй. Покажи результат и собери.
+
+    input:
+      kind: message
+      conversationId: 1b0a2094-dc97-4133-8993-21c39cef42b4
+      messageId: 27498cfa-e1a6-4c28-8f58-a335dc25b556
+      contentDigest: 3b3616d9a3f598e4b2c86215e261de6d0e7ac2ae4af9242b766220549245a35d
+      range: &a1
+        start: 0
+        end: 823
+      reference:
+        snapshotId: d5e01dfc-6469-4acb-9e72-6518bfc068f3
+        sourceId: cd3dd1e8-d88f-4dc3-9072-5dc9f949dbd6
+        range: *a1
+    disposition: included
+messages:
+  - path: conversation/1b0a2094-dc97-4133-8993-21c39cef42b4/c0bffccb-c068-4145-ad14-430d629719cc
+    sourceId: 79da936b-9fef-4b49-9b8a-6c35215072f4
+    revision: daa5973521907fcd8de27de605c2d44f8baac35ccfedfdd3ea93af0e74c130e1
+    snapshotId: d5e01dfc-6469-4acb-9e72-6518bfc068f3
+  - path: conversation/1b0a2094-dc97-4133-8993-21c39cef42b4/27f6ad69-db68-47f7-ac9e-9e63f87d7093
+    sourceId: adad9265-e230-4714-9f09-bec75a498df0
+    revision: 2b4dd5cafd36b8ac0379203afb3107b53f5f8e15f52e56b9acc6cefbc40941b5
+    snapshotId: d5e01dfc-6469-4acb-9e72-6518bfc068f3
+  - path: conversation/1b0a2094-dc97-4133-8993-21c39cef42b4/27498cfa-e1a6-4c28-8f58-a335dc25b556
+    sourceId: cd3dd1e8-d88f-4dc3-9072-5dc9f949dbd6
+    revision: 3b3616d9a3f598e4b2c86215e261de6d0e7ac2ae4af9242b766220549245a35d
+    snapshotId: d5e01dfc-6469-4acb-9e72-6518bfc068f3
+inputs:
+  doc/diagrams/manifest.json: a3aa3f04032074b60acb334045994ddfb320fe370bca5c5a824916480bac7712
+  doc/diagrams/waiter-order.mmd: 50172e5465ede4517a086e102f3b729ee1ea737f72c9a555f19312a784e2241f
+  doc/diagrams/waiter-sync.mmd: 1f8c328e60cad4f2dbe1355db409393fd112c8fb117f9ed663202ba0bb2dea94
+  doc/spec/0044.pos-system-max-db.md: 7e65b683c20698531ace1d37cbb44122198d94f51bf291044e7f0fd9bd23f957
+  doc/spec/pos-waiter-spec.md: 7e3062177c1eb6a189403718f9a66da4691eac91aa3baf3f1d8dd7d99f4e6231
+  doc/spec/rest-api-spec.md: 4cb1856616048698b09f99620b1d23571654b776ff4cad93f22c65722ca4f5fc
+  doc/spec/specification.md: cb0153bfcbdc7a7afb2376c90d82358826cd4e05ac69c5e9c6577c226a5c5fcf
+  package.json: 07da001175190f83b1b987a73bd6238117adae9301907e6481b6db69587919e2
+  CHANGELOG.md: 1246493fc01994cf89b2361ca012f69f44ffba80267a3995cee8dc71d71ad567
+  app.manifest.yaml: 6d94040a1e01c0679117b83ab1ba0747e23cd880c26e1c66c4fedb2ad502f1fe
+state: approved
+applied: []
+reference:
+  id: 6662a8c6-8806-4c7b-b120-a9d795f338d0
+  revision: 84afe30243918975899170d7221c9bbc88d149b9c4f1ac6d59abee8cdc42ae0d

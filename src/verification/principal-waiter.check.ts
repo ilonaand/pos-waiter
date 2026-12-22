@@ -30,8 +30,20 @@ export async function verify({ page, context, origin, evidenceDirectory }: { pag
   const text = (value: string, exact = true) => page.getByText(value, { exact });
   const pass = () => assertions.push({ title: stage, status: 'passed', category: 'application', path: '/waiter' });
   const screenshot = async (name: string) => { await page.screenshot({ path: join(evidenceDirectory, name), timeout: 5000 }); artifacts.push(name); };
+  const tableCard = (number: string) => page.locator('.w-tables').getByRole('button', { name: new RegExp(`^Стол ${number}\\b`) });
+  const appearance = (card: Locator) => card.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return { style: style.borderTopStyle, width: parseFloat(style.borderTopWidth), border: style.borderTopColor, fill: style.backgroundColor };
+  });
+  async function checkCount(card: Locator, expected: number) {
+    const counter = card.locator('.w-table-count');
+    await see(counter.locator('svg'));
+    if ((await counter.textContent())?.trim() !== (expected ? String(expected) : '')) {
+      throw new Error(`Ожидалось открытых заказов: ${expected}.`);
+    }
+  }
   async function newDraft(table: string, guests: string) {
-    await click(button(`Стол ${table}`, false));
+    await click(tableCard(table));
     await page.getByLabel('Количество гостей', { exact: true }).fill(guests);
     await click(button('Создать заказ'));
   }
@@ -56,8 +68,30 @@ export async function verify({ page, context, origin, evidenceDirectory }: { pag
     await see(text('Связь установлена. Меню получено.'));
     await click(button('Сохранить настройки'));
     await see(text('Повторных строк пропущено: 1.', false));
-    await see(button('Стол 12', false));
-    await screenshot('karta-zalov.png');
+    await see(tableCard('12'));
+    pass();
+    stage = 'Счётчик и время читаются на карте; свободный стол показывает иконку без числа';
+    await see(tableCard('12').getByText('Свободен', { exact: true }));
+    await checkCount(tableCard('12'), 0);
+    await checkCount(tableCard('13'), 1);
+    const orderTime = tableCard('13').locator('time');
+    await see(orderTime);
+    const countColor = await tableCard('13').locator('.w-table-count').evaluate((element) => getComputedStyle(element).color);
+    const timeColor = await orderTime.evaluate((element) => getComputedStyle(element).color);
+    if (countColor !== timeColor || !/^rgb\((\d+), \1, \1\)$/.test(timeColor) || timeColor === 'rgb(255, 255, 255)') {
+      throw new Error('Счётчик и время должны отображаться одинаковым серым цветом.');
+    }
+    const timeFits = await orderTime.evaluate((element) => {
+      const time = element as HTMLTimeElement;
+      const opened = new Date(time.dateTime);
+      const expected = [opened.getHours(), opened.getMinutes()].map((value) => String(value).padStart(2, '0')).join(':');
+      const card = time.closest('button')?.getBoundingClientRect();
+      const label = time.getBoundingClientRect();
+      return !!card && /^\d{2}:\d{2}$/.test(expected) && time.textContent === expected &&
+        getComputedStyle(time).whiteSpace === 'nowrap' && time.scrollWidth <= time.clientWidth &&
+        label.left >= card.left && label.right <= card.right && label.top >= card.top && label.bottom <= card.bottom;
+    });
+    if (!timeFits) throw new Error('На карточке нет времени формирования в формате ЧЧ:ММ либо оно не помещается.');
     pass();
     stage = 'Заказ с кассы выбранной точки открывается с составом только для чтения';
     await click(button('Все заказы'));
@@ -79,6 +113,23 @@ export async function verify({ page, context, origin, evidenceDirectory }: { pag
     await see(text('В заказе пока нет блюд'));
     await see(text('СТОЛ 12 · 2 ГОСТ.'));
     await click(button('Назад к списку'));
+    pass();
+    stage = 'Число рядом с иконкой меняется с 1 на 2 и обратно; черновик показывает дату';
+    await checkCount(tableCard('12'), 1);
+    await see(tableCard('12').getByText('17 декабря', { exact: true }));
+    await click(button('Новый заказ', false));
+    await click(button('Создать заказ'));
+    await click(button('Черновик'));
+    await see(text('Черновик сохранён.'));
+    await checkCount(tableCard('12'), 2);
+    await click(button('Все заказы'));
+    const secondOrder = page.locator('.w-order-grid-row').filter({ has: button('№ 12.2', false) });
+    await click(secondOrder.getByRole('button', { name: 'Ещё' }));
+    await click(secondOrder.getByRole('button', { name: 'Удалить черновик' }));
+    await click(page.getByRole('dialog').getByRole('button', { name: 'Удалить', exact: true }));
+    await see(text('Черновик удалён.'));
+    await click(button('Карта залов'));
+    await checkCount(tableCard('12'), 1);
     pass();
     stage = 'Программа 5% и скидочная карта создаются администратором и доступны в заказе';
     await click(button('Администрирование'));
@@ -112,16 +163,92 @@ export async function verify({ page, context, origin, evidenceDirectory }: { pag
     if (await page.getByLabel('Количество: Суп').count()) throw new Error('Переданную строку можно редактировать.');
     await screenshot('zakaz-peredan.png');
     pass();
-    stage = 'В дозаказ уходят только новые строки; после добавления на 40 к оплате 133';
+    stage = 'Черновик с новым блюдом переводит переданный заказ в «Дозаказ» без отправки в POS';
+    await click(button('Напитки', false));
+    await click(button('Чай 40,00'));
+    await click(button('Черновик'));
+    await see(text('Изменения заказа сохранены.'));
+    await see(tableCard('12').getByText('Дозаказ', { exact: true }));
+    if (fixture.requests.some(({ path }) => path.endsWith('/orders/update'))) throw new Error('Черновик отправил новые блюда в POS.');
+    await click(button('Заказ № 42', false));
+    await click(button('Удалить: Чай'));
+    await click(button('Черновик'));
+    await see(tableCard('12').getByText('Передан', { exact: true }));
+    pass();
+    stage = 'Прямое «В работу» сохраняет «Дозаказ» после ответа POS и обновления; к оплате 133';
+    await click(button('Заказ № 42', false));
     await click(button('Напитки', false));
     await click(button('Чай 40,00'));
     await click(button('В работу'));
     await see(text('Заказ передан в работу.'));
+    await see(tableCard('12').getByText('Дозаказ', { exact: true }));
+    await click(button('Обновить данные'));
+    await see(text('Заказы смены обновлены.', false));
+    await see(tableCard('12').getByText('Дозаказ', { exact: true }));
+    await see(tableCard('13').getByText('Передан', { exact: true }));
     await click(button('Заказ № 42', false));
     await see(page.locator('.w-due').getByText('133,00', { exact: true }));
     const sent = fixture.requests.filter(({ path }) => /orders\/(create|update)$/.test(path));
     if (sent.length !== 2 || sent.some(({ items, card }) => items !== 1 || card !== '7829100456')) throw new Error('Внешняя система получила неожиданный набор новых строк или неверную карту.');
     pass();
+    stage = 'Пять статусов на карте: текст в цветах легенды, сплошные рамки и точки только в легенде';
+    await click(button('Назад к списку'));
+    await newDraft('16', '1');
+    await click(button('Черновик'));
+    await see(text('Черновик сохранён.'));
+    const statuses = [
+      { table: '12', label: 'Дозаказ', legendLabel: 'Дозаказ' },
+      { table: '13', label: 'Передан', legendLabel: 'Передан' },
+      { table: '14', label: 'Свободен', legendLabel: 'Свободен' },
+      { table: '15', label: 'Занят', legendLabel: 'Свободен' },
+      { table: '16', label: 'Черновик', legendLabel: 'Черновик' },
+    ];
+    const cards = await Promise.all(statuses.map(({ table }) => appearance(tableCard(table))));
+    if (cards.some(({ style, width }) => style !== 'solid' || width === 0 || width !== cards[0].width)) {
+      throw new Error('Рамки карточек не одинаковые сплошные.');
+    }
+    if (new Set(cards.map(({ border }) => border)).size !== cards.length || new Set(cards.map(({ fill }) => fill)).size !== cards.length) {
+      throw new Error('Статусы не различаются цветом рамки и фона.');
+    }
+    const legend = page.locator('.w-legend');
+    await see(legend);
+    if (await page.locator('.w-table .w-status i').count() || await legend.locator('.w-status i:visible').count() !== 4) {
+      throw new Error('Точки статуса должны остаться в нижней легенде и исчезнуть с карточек.');
+    }
+    for (const { table, label, legendLabel } of statuses) {
+      const status = tableCard(table).getByText(label, { exact: true });
+      await see(status);
+      const color = await status.evaluate((element) => getComputedStyle(element).color);
+      const dot = legend.getByText(legendLabel, { exact: true }).locator('i');
+      const legendColor = await dot.evaluate((element) => getComputedStyle(element).backgroundColor);
+      if (color !== legendColor) throw new Error(`Стол ${table}: цвет «${label}» не совпадает с цветом отметки «${legendLabel}».`);
+    }
+    await screenshot('karta-zalov.png');
+    pass();
+    const desktop = page.viewportSize();
+    if (desktop) {
+      stage = 'Пять надписей помещаются на карточках на небольшом планшете';
+      await page.setViewportSize({ width: 768, height: 1024 });
+      try {
+        for (const { table, label } of statuses) {
+          const status = tableCard(table).getByText(label, { exact: true });
+          await see(status);
+          const fits = await status.evaluate((element) => {
+            const card = element.closest('button')?.getBoundingClientRect();
+            const bounds = element.getBoundingClientRect();
+            return !!card && bounds.left >= card.left && bounds.right <= card.right &&
+              bounds.top >= card.top && bounds.bottom <= card.bottom;
+          });
+          if (!fits) throw new Error(`Стол ${table}: надпись «${label}» выходит за границы карточки.`);
+        }
+        await screenshot('karta-zalov-planshet.png');
+        pass();
+      } finally {
+        await page.setViewportSize(desktop);
+      }
+    }
+    await click(tableCard('12'));
+    await click(button('Заказ № 42', false));
     stage = 'Потерянный ответ дозаказа блокирует повторную отправку спорной строки';
     fixture.loseAddition();
     await click(button('Напитки', false));

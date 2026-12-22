@@ -13,14 +13,18 @@ stateDiagram-v2
   Editing --> Transfer : подтвердить первую передачу
   Draft --> Transfer : В работу
   Draft --> [*] : подтверждённое удаление
-  Transfer --> Sent : подтверждены строки
+  Transfer --> Sent : передача подтверждена, дозаказа нет
+  Transfer --> Addition : подтверждены новые блюда в переданном заказе
   Transfer --> Failed : явный отказ POS
   Transfer --> Uncertain : потерян или неполон ответ
   Failed --> Transfer : повтор допустим
-  Uncertain --> Sent : сверка подтвердила строки
-  Uncertain --> Addition : спорные строки удалены
+  Uncertain --> Sent : сверка подтвердила первую передачу
+  Uncertain --> Addition : сверка подтвердила новые блюда в переданном заказе
   Uncertain --> Draft : подтверждено отсутствие первого заказа
-  Sent --> Addition : новые позиции или смена карты
-  Addition --> Transfer : отправить изменения
+  Sent --> Addition : новые блюда сохранены через Черновик
+  Sent --> Transfer : В работу с новыми блюдами или сменой карты
+  Addition --> Transfer : В работу
   Sent --> Done : POS сообщил оплату, выдачу или закрытие
+  Addition --> Done : POS сообщил оплату, выдачу или закрытие
   Sent --> Cancelled : заказ отменён или не найден в POS
+  Addition --> Cancelled : заказ отменён или не найден в POS
