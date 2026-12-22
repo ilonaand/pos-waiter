@@ -103,7 +103,7 @@
 .w-table-count { flex: 0 0 auto; }
 .w-table-time { white-space: nowrap; }
 .w-table-info { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 3px; }
-.waiter-app .w-table .w-status { color: var(--muted); }
+.waiter-app .w-table .w-status:not(.w-draft, .w-sent, .w-addition) { color: var(--muted); }
 .w-table-total { font-weight: 700; }
 .w-status { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-size: 14px; font-weight: 650; color: var(--muted); }
 .w-status.w-draft, .w-old { color: var(--orange); }

@@ -1,3 +1,10 @@
+## 1.0.3
+
+Сборка · файлы приложения и проекта: 2 · спецификации и диаграммы: 1
+doc/spec/specification.md
+src/app/waiter/waiter.css
+src/verification/principal-waiter.check.ts
+
 ## 1.0.2
 
 Сборка · файлы приложения и проекта: 5 · спецификации и диаграммы: 1
