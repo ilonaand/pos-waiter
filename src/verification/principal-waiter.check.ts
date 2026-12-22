@@ -31,9 +31,9 @@ export async function verify({ page, context, origin, evidenceDirectory }: { pag
   const pass = () => assertions.push({ title: stage, status: 'passed', category: 'application', path: '/waiter' });
   const screenshot = async (name: string) => { await page.screenshot({ path: join(evidenceDirectory, name), timeout: 5000 }); artifacts.push(name); };
   const tableCard = (number: string) => page.locator('.w-tables').getByRole('button', { name: new RegExp(`^Стол ${number}\\b`) });
-  const border = (card: Locator) => card.evaluate((element) => {
+  const appearance = (card: Locator) => card.evaluate((element) => {
     const style = getComputedStyle(element);
-    return { style: style.borderTopStyle, width: parseFloat(style.borderTopWidth) };
+    return { style: style.borderTopStyle, width: parseFloat(style.borderTopWidth), border: style.borderTopColor, fill: style.backgroundColor };
   });
   async function checkCount(card: Locator, expected: number) {
     const counter = card.locator('.w-table-count');
@@ -70,15 +70,17 @@ export async function verify({ page, context, origin, evidenceDirectory }: { pag
     await see(text('Повторных строк пропущено: 1.', false));
     await see(tableCard('12'));
     pass();
-    stage = 'На свободном столе видны иконка без числа и усиленная рамка; время заказа помещается в карточке';
+    stage = 'Счётчик и время читаются на карте; свободный стол показывает иконку без числа';
     await see(tableCard('12').getByText('Свободен', { exact: true }));
     await checkCount(tableCard('12'), 0);
     await checkCount(tableCard('13'), 1);
-    const freeBorder = await border(tableCard('12'));
-    const sentBorder = await border(tableCard('13'));
-    if (freeBorder.style !== 'solid' || freeBorder.width <= sentBorder.width) throw new Error('Рамка свободного стола не выделяется.');
     const orderTime = tableCard('13').locator('time');
     await see(orderTime);
+    const countColor = await tableCard('13').locator('.w-table-count').evaluate((element) => getComputedStyle(element).color);
+    const timeColor = await orderTime.evaluate((element) => getComputedStyle(element).color);
+    if (countColor !== timeColor || !/^rgb\((\d+), \1, \1\)$/.test(timeColor) || timeColor === 'rgb(255, 255, 255)') {
+      throw new Error('Счётчик и время должны отображаться одинаковым серым цветом.');
+    }
     const timeFits = await orderTime.evaluate((element) => {
       const time = element as HTMLTimeElement;
       const opened = new Date(time.dateTime);
@@ -184,15 +186,30 @@ export async function verify({ page, context, origin, evidenceDirectory }: { pag
     await see(text('Заказы смены обновлены.', false));
     await see(tableCard('12').getByText('Дозаказ', { exact: true }));
     await see(tableCard('13').getByText('Передан', { exact: true }));
-    if ((await border(tableCard('12'))).style !== 'dashed' || (await border(tableCard('13'))).style !== 'solid') {
-      throw new Error('«Дозаказ» и «Передан» не различаются по рамке.');
-    }
-    await screenshot('karta-zalov.png');
     await click(button('Заказ № 42', false));
     await see(page.locator('.w-due').getByText('133,00', { exact: true }));
     const sent = fixture.requests.filter(({ path }) => /orders\/(create|update)$/.test(path));
     if (sent.length !== 2 || sent.some(({ items, card }) => items !== 1 || card !== '7829100456')) throw new Error('Внешняя система получила неожиданный набор новых строк или неверную карту.');
     pass();
+    stage = 'Четыре статуса на карте: одинаковые сплошные рамки, разные оттенки, точки только в легенде';
+    await click(button('Назад к списку'));
+    await see(tableCard('14').getByText('Свободен', { exact: true }));
+    await see(tableCard('15').getByText('Занят', { exact: true }));
+    const cards = await Promise.all(['12', '13', '14', '15'].map((number) => appearance(tableCard(number))));
+    if (cards.some(({ style, width }) => style !== 'solid' || width === 0 || width !== cards[0].width)) {
+      throw new Error('Рамки карточек не одинаковые сплошные.');
+    }
+    if (new Set(cards.map(({ border }) => border)).size !== cards.length || new Set(cards.map(({ fill }) => fill)).size !== cards.length) {
+      throw new Error('Статусы не различаются цветом рамки и фона.');
+    }
+    const legend = page.locator('.w-legend');
+    await see(legend);
+    if (await page.locator('.w-table .w-status i').count() || await legend.locator('.w-status i:visible').count() !== 4) {
+      throw new Error('Точки статуса должны остаться в нижней легенде и исчезнуть с карточек.');
+    }
+    await screenshot('karta-zalov.png');
+    pass();
+    await click(button('Заказ № 42', false));
     stage = 'Потерянный ответ дозаказа блокирует повторную отправку спорной строки';
     fixture.loseAddition();
     await click(button('Напитки', false));

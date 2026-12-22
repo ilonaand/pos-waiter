@@ -42,7 +42,7 @@ export function HallMap({ data, point, hall, table, selectHall, selectTable, cre
           const free = !first && !busy && count === 0;
           return <button key={item.id} className={`w-table ${first ? `w-${first.status}` : free ? 'w-table-free' : ''}`} aria-pressed={table === item.id} disabled={busy} onClick={() => { selectTable(item.id); if (!orders.length && !data.busy.includes(item.id)) create(item); }}>
             <span className="w-row w-between"><strong>Стол {item.number || '0'}</strong><span className="w-muted w-row w-table-count" title={`Открытых заказов: ${count}`}><Icon name="guests" size={15} />{count > 0 ? count : null}</span></span>
-            <span className="w-table-info">{first ? <StatusTag order={first} /> : <span className="w-status w-free"><i />{free ? 'Свободен' : 'Занят'}</span>}
+            <span className="w-table-info">{first ? <StatusTag order={first} showIndicator={false} /> : <span className="w-status w-free">{free ? 'Свободен' : 'Занят'}</span>}
             {first && <span className="w-table-total">{money(orders.reduce((sum, row) => sum + row.total, 0))}</span>}</span>
             {first?.status === 'draft' ? <span className={first.day !== data.day ? 'w-old' : 'w-muted'}>{first.day !== data.day ? 'Прошлая смена · ' : ''}{shortDate(first.day)}</span> : first ? <time className="w-muted w-table-time" dateTime={first.openedAt || undefined}>{clock(first.openedAt)}</time> : null}
           </button>;

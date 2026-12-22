@@ -1,8 +1,8 @@
 path: doc/spec/specification.md
-revision: cb0153bfcbdc7a7afb2376c90d82358826cd4e05ac69c5e9c6577c226a5c5fcf
+revision: c800aafde395bd94395481661f1d8b5baed5d052287e7a48ca599a8fd01697c1
 synthesized: true
-inputSnapshotId: 6ebc13d1-c792-4bf1-860e-b9b9c974ea06
-changeId: c7aaf8e5-5c5d-4e6b-b2c3-67d3754f47b9
+inputSnapshotId: f213f766-d678-43f3-a064-cf0e570423fb
+changeId: 62f6a691-dfdf-4054-a720-5fc68a9841cf
 derivedFrom:
   - kind: message
     conversationId: 1b0a2094-dc97-4133-8993-21c39cef42b4
@@ -37,4 +37,15 @@ derivedFrom:
       snapshotId: 48f1e5e9-2fe0-4e11-9aa6-f333ce2f6bf3
       sourceId: 2e17b30e-9d0c-4d2e-9b78-5252d2a8674c
       range: *a3
+  - kind: message
+    conversationId: 1b0a2094-dc97-4133-8993-21c39cef42b4
+    messageId: 27498cfa-e1a6-4c28-8f58-a335dc25b556
+    contentDigest: 3b3616d9a3f598e4b2c86215e261de6d0e7ac2ae4af9242b766220549245a35d
+    range: &a4
+      start: 0
+      end: 823
+    reference:
+      snapshotId: d5e01dfc-6469-4acb-9e72-6518bfc068f3
+      sourceId: cd3dd1e8-d88f-4dc3-9072-5dc9f949dbd6
+      range: *a4
 sectionOrigins: []

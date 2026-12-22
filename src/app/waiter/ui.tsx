@@ -23,8 +23,10 @@ const icons = {
 export function Icon({ name, size = 18 }: { name: keyof typeof icons; size?: number }) {
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round"><path d={icons[name]} /></svg>;
 }
-export function StatusTag({ order }: { order: Summary }) {
-  return <span className={`w-status w-${order.ready && order.status === 'sent' ? 'ready' : order.status}`}><i />{order.ready && order.status === 'sent' ? 'Готов к выдаче' : statuses[order.status]}</span>;
+export function StatusTag({ order, showIndicator = true }: { order: Summary; showIndicator?: boolean }) {
+  return <span className={`w-status w-${order.ready && order.status === 'sent' ? 'ready' : order.status}`}>
+    {showIndicator && <i />}{order.ready && order.status === 'sent' ? 'Готов к выдаче' : statuses[order.status]}
+  </span>;
 }
 export function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
