@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { money, statuses, type Status, type Summary, type Table, type Workspace } from '@/waiter/contracts';
-import { clock, elapsed, Empty, Icon, shortDate, StatusTag } from './ui';
+import { clock, Empty, Icon, shortDate, StatusTag } from './ui';
 import { query } from './client';
 
 type TableLine = { order: string; name: string; quantity: number };
@@ -12,7 +12,6 @@ export function HallMap({ data, point, hall, table, selectHall, selectTable, cre
   data: Workspace; point: string; hall?: string; table?: string; selectHall: (id: string) => void; selectTable: (id?: string) => void;
   create: (table: Table) => void; showOrder: (order: Summary) => void;
 }) {
-  const [now, setNow] = useState(() => Date.now());
   const [composition, setComposition] = useState<{ table: string; lines: TableLine[] }>();
   useEffect(() => {
     if (!table) return;
@@ -22,7 +21,6 @@ export function HallMap({ data, point, hall, table, selectHall, selectTable, cre
     }).catch(() => { if (active) setComposition(undefined); });
     return () => { active = false; };
   }, [point, table, data.orders]);
-  useEffect(() => { const timer = setInterval(() => setNow(Date.now()), 30000); return () => clearInterval(timer); }, []);
   const tables = data.tables.filter((item) => item.hall === hall);
   const selected = tables.find((item) => item.id === table);
   const tableOrders = selected ? data.orders.filter((row) => row.table === selected.id && active(row)) : [];
@@ -40,11 +38,13 @@ export function HallMap({ data, point, hall, table, selectHall, selectTable, cre
           const own = orders.find((row) => row.source === 'mine');
           const first = own ?? orders[0];
           const busy = data.busy.includes(item.id) && !own && !orders.length;
-          return <button key={item.id} className={`w-table ${first ? `w-${first.status}` : ''}`} aria-pressed={table === item.id} disabled={busy} onClick={() => { selectTable(item.id); if (!orders.length && !data.busy.includes(item.id)) create(item); }}>
-            <span className="w-row w-between"><strong>Стол {item.number || '0'}</strong><span className="w-muted w-row"><Icon name="guests" size={15} />{item.seats}</span></span>
-            <span className="w-table-info">{first ? <StatusTag order={first} /> : <span className="w-status w-free"><i />{busy ? 'Занят' : 'Свободен'}</span>}
+          const count = data.openOrderCounts[item.id] ?? 0;
+          const free = !first && !busy && count === 0;
+          return <button key={item.id} className={`w-table ${first ? `w-${first.status}` : free ? 'w-table-free' : ''}`} aria-pressed={table === item.id} disabled={busy} onClick={() => { selectTable(item.id); if (!orders.length && !data.busy.includes(item.id)) create(item); }}>
+            <span className="w-row w-between"><strong>Стол {item.number || '0'}</strong><span className="w-muted w-row w-table-count" title={`Открытых заказов: ${count}`}><Icon name="guests" size={15} />{count > 0 ? count : null}</span></span>
+            <span className="w-table-info">{first ? <StatusTag order={first} /> : <span className="w-status w-free"><i />{free ? 'Свободен' : 'Занят'}</span>}
             {first && <span className="w-table-total">{money(orders.reduce((sum, row) => sum + row.total, 0))}</span>}</span>
-            {first?.status === 'draft' ? <span className={first.day !== data.day ? 'w-old' : 'w-muted'}>{first.day !== data.day ? 'Прошлая смена · ' : ''}{shortDate(first.day)}</span> : first ? <span className="w-muted w-row"><Icon name="clock" size={14} />{elapsed(first.openedAt, now)}</span> : null}
+            {first?.status === 'draft' ? <span className={first.day !== data.day ? 'w-old' : 'w-muted'}>{first.day !== data.day ? 'Прошлая смена · ' : ''}{shortDate(first.day)}</span> : first ? <time className="w-muted w-table-time" dateTime={first.openedAt || undefined}>{clock(first.openedAt)}</time> : null}
           </button>;
         })}
       </div> : <Empty title={data.halls.length ? 'В этом зале пока нет столов' : 'Залы ещё не загружены'}>Карта заполняется из внешней системы при обновлении данных.</Empty>}

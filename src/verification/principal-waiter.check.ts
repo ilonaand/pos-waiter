@@ -30,8 +30,20 @@ export async function verify({ page, context, origin, evidenceDirectory }: { pag
   const text = (value: string, exact = true) => page.getByText(value, { exact });
   const pass = () => assertions.push({ title: stage, status: 'passed', category: 'application', path: '/waiter' });
   const screenshot = async (name: string) => { await page.screenshot({ path: join(evidenceDirectory, name), timeout: 5000 }); artifacts.push(name); };
+  const tableCard = (number: string) => page.locator('.w-tables').getByRole('button', { name: new RegExp(`^Стол ${number}\\b`) });
+  const border = (card: Locator) => card.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return { style: style.borderTopStyle, width: parseFloat(style.borderTopWidth) };
+  });
+  async function checkCount(card: Locator, expected: number) {
+    const counter = card.locator('.w-table-count');
+    await see(counter.locator('svg'));
+    if ((await counter.textContent())?.trim() !== (expected ? String(expected) : '')) {
+      throw new Error(`Ожидалось открытых заказов: ${expected}.`);
+    }
+  }
   async function newDraft(table: string, guests: string) {
-    await click(button(`Стол ${table}`, false));
+    await click(tableCard(table));
     await page.getByLabel('Количество гостей', { exact: true }).fill(guests);
     await click(button('Создать заказ'));
   }
@@ -56,8 +68,28 @@ export async function verify({ page, context, origin, evidenceDirectory }: { pag
     await see(text('Связь установлена. Меню получено.'));
     await click(button('Сохранить настройки'));
     await see(text('Повторных строк пропущено: 1.', false));
-    await see(button('Стол 12', false));
-    await screenshot('karta-zalov.png');
+    await see(tableCard('12'));
+    pass();
+    stage = 'На свободном столе видны иконка без числа и усиленная рамка; время заказа помещается в карточке';
+    await see(tableCard('12').getByText('Свободен', { exact: true }));
+    await checkCount(tableCard('12'), 0);
+    await checkCount(tableCard('13'), 1);
+    const freeBorder = await border(tableCard('12'));
+    const sentBorder = await border(tableCard('13'));
+    if (freeBorder.style !== 'solid' || freeBorder.width <= sentBorder.width) throw new Error('Рамка свободного стола не выделяется.');
+    const orderTime = tableCard('13').locator('time');
+    await see(orderTime);
+    const timeFits = await orderTime.evaluate((element) => {
+      const time = element as HTMLTimeElement;
+      const opened = new Date(time.dateTime);
+      const expected = [opened.getHours(), opened.getMinutes()].map((value) => String(value).padStart(2, '0')).join(':');
+      const card = time.closest('button')?.getBoundingClientRect();
+      const label = time.getBoundingClientRect();
+      return !!card && /^\d{2}:\d{2}$/.test(expected) && time.textContent === expected &&
+        getComputedStyle(time).whiteSpace === 'nowrap' && time.scrollWidth <= time.clientWidth &&
+        label.left >= card.left && label.right <= card.right && label.top >= card.top && label.bottom <= card.bottom;
+    });
+    if (!timeFits) throw new Error('На карточке нет времени формирования в формате ЧЧ:ММ либо оно не помещается.');
     pass();
     stage = 'Заказ с кассы выбранной точки открывается с составом только для чтения';
     await click(button('Все заказы'));
@@ -79,6 +111,23 @@ export async function verify({ page, context, origin, evidenceDirectory }: { pag
     await see(text('В заказе пока нет блюд'));
     await see(text('СТОЛ 12 · 2 ГОСТ.'));
     await click(button('Назад к списку'));
+    pass();
+    stage = 'Число рядом с иконкой меняется с 1 на 2 и обратно; черновик показывает дату';
+    await checkCount(tableCard('12'), 1);
+    await see(tableCard('12').getByText('17 декабря', { exact: true }));
+    await click(button('Новый заказ', false));
+    await click(button('Создать заказ'));
+    await click(button('Черновик'));
+    await see(text('Черновик сохранён.'));
+    await checkCount(tableCard('12'), 2);
+    await click(button('Все заказы'));
+    const secondOrder = page.locator('.w-order-grid-row').filter({ has: button('№ 12.2', false) });
+    await click(secondOrder.getByRole('button', { name: 'Ещё' }));
+    await click(secondOrder.getByRole('button', { name: 'Удалить черновик' }));
+    await click(page.getByRole('dialog').getByRole('button', { name: 'Удалить', exact: true }));
+    await see(text('Черновик удалён.'));
+    await click(button('Карта залов'));
+    await checkCount(tableCard('12'), 1);
     pass();
     stage = 'Программа 5% и скидочная карта создаются администратором и доступны в заказе';
     await click(button('Администрирование'));
@@ -112,11 +161,33 @@ export async function verify({ page, context, origin, evidenceDirectory }: { pag
     if (await page.getByLabel('Количество: Суп').count()) throw new Error('Переданную строку можно редактировать.');
     await screenshot('zakaz-peredan.png');
     pass();
-    stage = 'В дозаказ уходят только новые строки; после добавления на 40 к оплате 133';
+    stage = 'Черновик с новым блюдом переводит переданный заказ в «Дозаказ» без отправки в POS';
+    await click(button('Напитки', false));
+    await click(button('Чай 40,00'));
+    await click(button('Черновик'));
+    await see(text('Изменения заказа сохранены.'));
+    await see(tableCard('12').getByText('Дозаказ', { exact: true }));
+    if (fixture.requests.some(({ path }) => path.endsWith('/orders/update'))) throw new Error('Черновик отправил новые блюда в POS.');
+    await click(button('Заказ № 42', false));
+    await click(button('Удалить: Чай'));
+    await click(button('Черновик'));
+    await see(tableCard('12').getByText('Передан', { exact: true }));
+    pass();
+    stage = 'Прямое «В работу» сохраняет «Дозаказ» после ответа POS и обновления; к оплате 133';
+    await click(button('Заказ № 42', false));
     await click(button('Напитки', false));
     await click(button('Чай 40,00'));
     await click(button('В работу'));
     await see(text('Заказ передан в работу.'));
+    await see(tableCard('12').getByText('Дозаказ', { exact: true }));
+    await click(button('Обновить данные'));
+    await see(text('Заказы смены обновлены.', false));
+    await see(tableCard('12').getByText('Дозаказ', { exact: true }));
+    await see(tableCard('13').getByText('Передан', { exact: true }));
+    if ((await border(tableCard('12'))).style !== 'dashed' || (await border(tableCard('13'))).style !== 'solid') {
+      throw new Error('«Дозаказ» и «Передан» не различаются по рамке.');
+    }
+    await screenshot('karta-zalov.png');
     await click(button('Заказ № 42', false));
     await see(page.locator('.w-due').getByText('133,00', { exact: true }));
     const sent = fixture.requests.filter(({ path }) => /orders\/(create|update)$/.test(path));

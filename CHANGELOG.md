@@ -1,3 +1,19 @@
+## 1.0.1
+
+Сборка · файлы приложения и проекта: 11 · спецификации и диаграммы: 4
+doc/diagrams/manifest.json
+doc/diagrams/waiter-order.mmd
+doc/diagrams/waiter-sync.mmd
+doc/spec/specification.md
+er/waiter/OrderExchange.yaml
+src/app/waiter/overview.tsx
+src/app/waiter/ui.tsx
+src/app/waiter/waiter.css
+src/app/waiter/workspace.tsx
+src/server/data-model.snapshot.json
+src/server/owned-data-model.json
+src/server/waiter/orders.ts
+
 ## 1.0.0
 
 Сборка · файлы приложения и проекта: 154 · спецификации и диаграммы: 7

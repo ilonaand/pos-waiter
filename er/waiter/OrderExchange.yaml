@@ -11,6 +11,7 @@ attributes:
   pendingIds: {type: array, of: objectid}
   awaitingCard: {type: string}
   inFlightUntil: {type: timestamp}
+  hasConfirmedAddition: {type: boolean}
 indexes:
   - fields: {orderId: 1}
     options: {unique: true}

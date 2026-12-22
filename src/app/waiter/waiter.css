@@ -68,8 +68,12 @@
 .w-tables { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
 .waiter-app .w-table { width: 100%; max-width: 220px; height: 128px; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 12px; gap: 8px; text-align: left; }
 .w-table > strong, .w-table .w-between > strong { font-size: 18px; }
+.w-table-count { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+.w-table-time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.waiter-app .w-table.w-table-free { border: 2px solid var(--muted); }
 .w-table.w-sent { border-color: var(--blue); } .w-table.w-draft { border-color: var(--orange); }
-.w-table.w-addition { border-color: var(--green); } .w-table.w-failed { border-color: var(--red); }
+.waiter-app .w-table.w-addition { border: 2px dashed var(--green); }
+.w-table.w-failed { border-color: var(--red); }
 .waiter-app .w-table[aria-pressed='true'] { outline: 2px solid var(--accent); outline-offset: 1px; color: var(--ink); }
 .w-table-info { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 3px; }
 .w-table-total { font-weight: 700; }

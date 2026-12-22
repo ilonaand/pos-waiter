@@ -10,21 +10,34 @@ const mine = (row: Row, actor: Actor) => row.orderMode === 'waiter' && equals(ro
 const open = { orderStatus: { $in: ['draft','active'] }, paymentStatus: { $ne: 'paid' }, fulfillmentStatus: { $ne: 'done' } };
 const editableError = () => new WaiterError('Этот заказ доступен только для просмотра.', 403);
 const inFlight = (exchange?: Row | null) => exchange?.inFlightUntil && exchange.inFlightUntil > new Date();
-export function summary(row: Row, hasUnsent: boolean): Summary {
+export function summary(row: Row, hasAddition: boolean): Summary {
   const status = row.orderStatus === 'cancelled' ? 'cancelled' : closed(row) ? 'done' : row.syncStatus === 'failed' ? 'failed' :
-    row.internalCode ? hasUnsent ? 'addition' : 'sent' : 'draft';
+    row.internalCode ? hasAddition ? 'addition' : 'sent' : 'draft';
   return { id: String(row._id), number: row.number, table: String(row.waiterContext?.tableId ?? ''), hall: String(row.waiterContext?.restaurantHallId ?? ''), guests: row.waiterContext?.guestsCount ?? 1,
     openedAt: (row.openedAt ?? row.createdAt)?.toISOString() ?? '', day: dayOf(row.logicDate), total: row.sumWithDiscount, status,
     source: row.orderMode === 'cashier' ? 'cash' : 'mine', sent: !!row.internalCode, ready: row.fulfillmentStatus === 'ready', removable: status === 'draft' && row.orderMode === 'waiter' };
 }
 export async function listOrders(s: Store, actor: Actor, point: Row, day: string, tables: string[]) {
-  const orderRows = await s.orders.find({ servicePointId: point._id, 'waiterContext.tableId': { $in: tables.map(oid) }, $or: [
-    { logicDate: dateField(day), orderMode: { $in: ['waiter','cashier'] } }, { ...open, orderMode: 'waiter', $or: [{ orderStatus: 'draft' }, { employeeId: actor.id }] },
-  ] }).sort({ openedAt: -1, createdAt: -1 }).lean();
+  const tableScope = { servicePointId: point._id, 'waiterContext.tableId': { $in: tables.map(oid) } };
+  const [orderRows, counts] = await Promise.all([
+    s.orders.find({ ...tableScope, $or: [
+      { logicDate: dateField(day), orderMode: { $in: ['waiter','cashier'] } }, { ...open, orderMode: 'waiter', $or: [{ orderStatus: 'draft' }, { employeeId: actor.id }] },
+    ] }).sort({ openedAt: -1, createdAt: -1 }).lean(),
+    s.orders.aggregate<{ _id: Row['_id']; count: number }>([
+      { $match: { ...tableScope, ...open } },
+      { $group: { _id: '$waiterContext.tableId', count: { $sum: 1 } } },
+    ]),
+  ]);
   const visible = orderRows.filter((row) => mine(row, actor) || row.orderMode === 'cashier');
-  const hasUnsent = new Set((await s.lines.find({ orderId: { $in: visible.filter((row) => mine(row, actor) && row.internalCode).map(({ _id }) => _id) }, internalCode: null }).select('orderId').lean()).map((line) => String(line.orderId)));
+  const sentIds = visible.filter((row) => mine(row, actor) && row.internalCode && !closed(row)).map(({ _id }) => _id);
+  const [unsentLines, confirmedAdditions] = await Promise.all([
+    s.lines.find({ orderId: { $in: sentIds }, internalCode: null }).select('orderId').lean(),
+    s.exchange.find({ orderId: { $in: sentIds }, hasConfirmedAddition: true }).select('orderId').lean(),
+  ]);
+  const additions = new Set([...unsentLines, ...confirmedAdditions].map(({ orderId }) => String(orderId)));
   const busy = [...new Set(orderRows.filter((row) => !closed(row) && row.orderMode === 'waiter' && !mine(row, actor)).map((row) => String(row.waiterContext.tableId)))];
-  return { orders: visible.map((row) => summary(row, hasUnsent.has(String(row._id)))), busy };
+  const openOrderCounts = Object.fromEntries(counts.map(({ _id, count }) => [String(_id), count]));
+  return { orders: visible.map((row) => summary(row, additions.has(String(row._id)))), busy, openOrderCounts };
 }
 export async function visibleOrder(s: Store, actor: Actor, point: Row, orderId: string) {
   const row = await s.orders.findOne({ _id: orderId, servicePointId: point._id }).lean();
@@ -41,7 +54,7 @@ export async function orderView(s: Store, actor: Actor, row: Row): Promise<Order
     gross: line.sumWithoutDiscount, discount: line.sumDiscount, total: line.sumWithDiscount,
     sent: !!line.internalCode || row.orderMode === 'cashier', uncertain: !line.internalCode && pending.has(String(line._id)),
   }));
-  return { ...summary(row, lines.some((line) => !line.sent)), lines, menu: row.priceListId && String(row.priceListId), card: row.loyaltyAccountId && String(row.loyaltyAccountId),
+  return { ...summary(row, !!exchange?.hasConfirmedAddition || lines.some((line) => !line.sent)), lines, menu: row.priceListId && String(row.priceListId), card: row.loyaltyAccountId && String(row.loyaltyAccountId),
     remoteCard: exchange?.cardSent ?? '', readOnly: !mine(row, actor) || closed(row) || !!inFlight(exchange), remoteEmpty: !!exchange?.remoteEmpty,
     firstUncertain: !!exchange?.firstUncertain && !row.internalCode, blockCard: exchange?.awaitingCard != null, confirmedBefore: !!row.internalCode || row.syncStatus === 'failed',
     revision: exchange?.revision ?? '', gross: row.sumWithoutDiscount, discount: row.sumDiscount };

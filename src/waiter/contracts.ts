@@ -27,7 +27,7 @@ export type Order = Summary & {
 };
 export type Workspace = {
   day: string; halls: Hall[]; tables: Table[]; busy: Id[]; menus: Menu[]; groups: Group[]; cards: Card[];
-  orders: Summary[]; lastHall?: Id;
+  orders: Summary[]; openOrderCounts: Record<Id, number>; lastHall?: Id;
 };
 
 export const id = z.string().regex(/^[a-f\d]{24}$/i);

@@ -14,7 +14,7 @@ import { Empty, Icon, Modal, shortDate } from './ui';
 type Page = 'map' | 'list';
 type Feedback = { text: string; error?: boolean };
 type Confirm = { title: string; message?: string; action: string; danger?: boolean; run: () => void };
-const blank: Workspace = { day: '', halls: [], tables: [], busy: [], menus: [], groups: [], cards: [], orders: [] };
+const blank: Workspace = { day: '', halls: [], tables: [], busy: [], menus: [], groups: [], cards: [], orders: [], openOrderCounts: {} };
 export function Waiter({ points: initialPoints, user }: { points: Point[]; user: { name: string; isAdmin: boolean } }) {
   const { snapshot, setSnapshot } = useUserProfile();
   const [theme, setTheme] = useState<'light' | 'dark'>('dark');

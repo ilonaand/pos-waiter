@@ -60,6 +60,7 @@ async function applyDetail(s: Store, actor: Actor, order: Row, detail: RemoteDet
     const pending = new Set<string>((state?.pendingIds ?? []).map(String));
     const knownRemote = new Map(before.filter((line) => line.internalCode).map((line) => [line.internalCode as string, line]));
     let complete = detail.lines.length > 0;
+    let confirmsAddition = false;
     const returned = new Set<string>();
     let taxAmount = 0;
     const allowedFallback = detail.lines.filter((line) => !knownRemote.has(line.lineid));
@@ -79,7 +80,8 @@ async function applyDetail(s: Store, actor: Actor, order: Row, detail: RemoteDet
       };
       taxAmount += line.taxAmount;
       if (matched) {
-        pending.delete(String(matched._id));
+        const wasPending = pending.delete(String(matched._id));
+        if (current.internalCode && wasPending) confirmsAddition = true;
         returned.add(String(matched._id));
         await s.lines.updateOne({ _id: matched._id }, { $set: { ...values, ...audit(actor.id) } }, { session, runValidators: true });
       } else await s.lines.create([{ ...values, ...created(actor.id) }], { session });
@@ -97,7 +99,8 @@ async function applyDetail(s: Store, actor: Actor, order: Row, detail: RemoteDet
     await s.orders.updateOne({ _id: order._id }, { $set: { ...totals, ...remoteStatus(detail.order), internalCode: detail.order.orderid,
       number: detail.order.number, syncStatus: unresolved || isWaitingForCard ? 'failed' : 'sent', ...(remoteCard ? { loyaltyAccountId: remoteCard._id } : {}), ...audit(actor.id) } }, { session, runValidators: true });
     await s.exchange.updateOne({ orderId: order._id }, { $set: { revision: state?.revision ?? randomUUID(), cardSent: detail.order.cardToken,
-      remoteEmpty: empty, pendingIds: [...pending].map(oid), firstUncertain: false }, $unset: { inFlightUntil: 1, ...(!isWaitingForCard ? { awaitingCard: 1 } : {}) } }, { session, upsert: true, runValidators: true });
+      remoteEmpty: empty, pendingIds: [...pending].map(oid), firstUncertain: false, ...(confirmsAddition ? { hasConfirmedAddition: true } : {}) },
+      $unset: { inFlightUntil: 1, ...(!isWaitingForCard ? { awaitingCard: 1 } : {}) } }, { session, upsert: true, runValidators: true });
     return empty ? 'Состав заказа во внешней системе пуст. Передача и смена карты недоступны.' :
       unresolved || !complete ? 'Внешняя система вернула неполный состав. Спорные позиции сохранены; проверьте их во внешней системе.' :
       isWaitingForCard ? 'Внешняя система пока не подтвердила смену карты.' : undefined;
@@ -223,7 +226,8 @@ export async function sendOrder(s: Store, actor: Actor, point: Row, input: EditO
     message = `Заказ сохранён. ${safeReason(error)}`;
     if (!known && !saved.first) {
       const reconciled = await openOrder(s, actor, point, saved.id);
-      if (!reconciled.order.lines.some((line) => line.uncertain) && !reconciled.order.blockCard && reconciled.order.status === 'sent') {
+      const { order } = reconciled;
+      if (!order.blockCard && order.lines.every((line) => line.sent) && (order.status === 'sent' || order.status === 'addition')) {
         return { ...reconciled, ok: true, message: 'Передача подтверждена сверкой.' };
       }
     }

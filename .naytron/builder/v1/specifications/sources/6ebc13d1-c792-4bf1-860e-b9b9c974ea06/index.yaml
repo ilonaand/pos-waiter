@@ -1,0 +1,78 @@
+id: 6ebc13d1-c792-4bf1-860e-b9b9c974ea06
+digest: ec0e116cb61dce2ee0e663eff9d96d6f630a29dfd77ec3bb27d7d325ebce6ddc
+capturedAt: 2026-12-22T10:59:12.902Z
+sources:
+  - id: 98d2b0e9-a8a6-4217-963e-331621e6672b
+    path: doc/spec/0044.pos-system-max-db.md
+    kind: md
+    renditionVersion: 1
+    status: readable
+    length: 145717
+    revision: 7e65b683c20698531ace1d37cbb44122198d94f51bf291044e7f0fd9bd23f957
+    textRevision: 7e65b683c20698531ace1d37cbb44122198d94f51bf291044e7f0fd9bd23f957
+  - id: 55c4f2fd-7a54-410b-bad4-f13b307cd08f
+    path: doc/spec/pos-waiter-spec.md
+    kind: md
+    renditionVersion: 1
+    status: readable
+    length: 25298
+    revision: 7e3062177c1eb6a189403718f9a66da4691eac91aa3baf3f1d8dd7d99f4e6231
+    textRevision: 7e3062177c1eb6a189403718f9a66da4691eac91aa3baf3f1d8dd7d99f4e6231
+  - id: fafb5461-648a-426f-96c7-54e2dccf23c5
+    path: doc/spec/rest-api-spec.md
+    kind: md
+    renditionVersion: 1
+    status: readable
+    length: 9030
+    revision: 4cb1856616048698b09f99620b1d23571654b776ff4cad93f22c65722ca4f5fc
+    textRevision: 4cb1856616048698b09f99620b1d23571654b776ff4cad93f22c65722ca4f5fc
+  - id: 9a50f77b-a832-4c9c-a246-1687da6e1442
+    path: doc/spec/specification.md
+    kind: md
+    renditionVersion: 1
+    status: readable
+    length: 2616
+    revision: 9fa64a0ec918f37e481ddf2918fb8880d92011e6feac1ab3bee602545ad851dd
+    textRevision: 9fa64a0ec918f37e481ddf2918fb8880d92011e6feac1ab3bee602545ad851dd
+  - id: d3542d41-e527-4cb4-8032-1e4131890a37
+    path: conversation/1b0a2094-dc97-4133-8993-21c39cef42b4/c0bffccb-c068-4145-ad14-430d629719cc
+    kind: message
+    revision: daa5973521907fcd8de27de605c2d44f8baac35ccfedfdd3ea93af0e74c130e1
+    textRevision: daa5973521907fcd8de27de605c2d44f8baac35ccfedfdd3ea93af0e74c130e1
+    renditionVersion: 1
+    status: readable
+    length: 62
+    origin:
+      kind: message
+      conversationId: 1b0a2094-dc97-4133-8993-21c39cef42b4
+      messageId: c0bffccb-c068-4145-ad14-430d629719cc
+      role: user
+      contentDigest: daa5973521907fcd8de27de605c2d44f8baac35ccfedfdd3ea93af0e74c130e1
+  - id: 3f8cbfee-7e04-43fd-a0e2-d7be3fc0958f
+    path: conversation/1b0a2094-dc97-4133-8993-21c39cef42b4/5eb993af-aab6-4d81-b549-1a79dbe9fee5
+    kind: message
+    revision: c46087783dd0a82fdb78a502724bc213154e3efe4480ef80eab3d6355b4f153a
+    textRevision: c46087783dd0a82fdb78a502724bc213154e3efe4480ef80eab3d6355b4f153a
+    renditionVersion: 1
+    status: readable
+    length: 182
+    origin:
+      kind: message
+      conversationId: 1b0a2094-dc97-4133-8993-21c39cef42b4
+      messageId: 5eb993af-aab6-4d81-b549-1a79dbe9fee5
+      role: assistant
+      contentDigest: c46087783dd0a82fdb78a502724bc213154e3efe4480ef80eab3d6355b4f153a
+  - id: b46f0306-3db8-4348-89ca-2dd1f8732c20
+    path: conversation/1b0a2094-dc97-4133-8993-21c39cef42b4/27f6ad69-db68-47f7-ac9e-9e63f87d7093
+    kind: message
+    revision: 2b4dd5cafd36b8ac0379203afb3107b53f5f8e15f52e56b9acc6cefbc40941b5
+    textRevision: 2b4dd5cafd36b8ac0379203afb3107b53f5f8e15f52e56b9acc6cefbc40941b5
+    renditionVersion: 1
+    status: readable
+    length: 987
+    origin:
+      kind: message
+      conversationId: 1b0a2094-dc97-4133-8993-21c39cef42b4
+      messageId: 27f6ad69-db68-47f7-ac9e-9e63f87d7093
+      role: user
+      contentDigest: 2b4dd5cafd36b8ac0379203afb3107b53f5f8e15f52e56b9acc6cefbc40941b5
