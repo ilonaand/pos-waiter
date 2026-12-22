@@ -1,0 +1,2864 @@
+# Модель данных для POS-системы
+
+**Проект:** Универсальная основа данных для кассовых систем
+**Цель:** Единая модель продаж товаров и услуг для разных форматов торговли и обслуживания
+**Область:** общие сущности POS и дополнительные профили, включая ресторанный режим и SCO/SSK
+**Namespace:** `pos`
+**Язык приложения:** Русский (`ru`)
+
+## Назначение и границы спецификации
+
+0044 задаёт структуру данных общего модуля POS: сущности и их поля, типы и единицы
+измерения, связи, индексы и ограничения целостности. На этом модуле основаны
+кассы магазинов, ресторанов, предприятий услуг и киоски самообслуживания.
+Каждое решение использует нужную ему часть модели.
+
+Основе принадлежат общие кассовые данные в пространствах имён `pos`, `sys`
+и `sys-ref`. Сущности № 63–66 образуют дополнительный профиль обмена каталогом
+и продажами. Трассировки загрузчика, кэши и внутренние события платформы
+относятся к конкретной реализации.
+
+Алгоритмы расчёта, действия кассира и покупателя, работа с оборудованием
+и экраны описываются в спецификации кассового приложения.
+
+```mermaid
+flowchart LR
+    Foundation["0044: общие POS-данные и правила"] --> Grocery["Касса магазина"]
+    Foundation --> Hospitality["Ресторан, бар или fast food"]
+    Foundation --> Services["Фитнес и другие услуги"]
+    Foundation --> SelfService["Киоск самообслуживания"]
+```
+
+## Список сущностей
+
+| № | Полное имя сущности | Описание |
+|---|---------------------|----------|
+| 1 | [pos:auditEvent](#posauditevent) | Журнал аудита критичных действий |
+| 2 | [pos:booking](#posbooking) | Бронирование гостя или стола |
+| 3 | [pos:bookingAdvance](#posbookingadvance) | Аванс по бронированию |
+| 4 | [pos:coupon](#poscoupon) | Экземпляр купона |
+| 5 | [pos:couponBatch](#poscouponbatch) | Серия генерации купонов |
+| 6 | [pos:couponRedemption](#poscouponredemption) | Журнал погашения купонов |
+| 7 | [pos:customer](#poscustomer) | Карточка клиента |
+| 8 | [pos:device](#posdevice) | Реестр устройств |
+| 9 | [pos:deviceProfile](#posdeviceprofile) | Шаблон настроек устройства |
+| 10 | [pos:deviceStatus](#posdevicestatus) | Журнал состояний устройств |
+| 11 | [pos:deviceTransactionCounter](#posdevicetransactioncounter) | Счетчик транзакций устройства |
+| 12 | [pos:employeeCreditAccount](#posemployeecreditaccount) | Кредитный счет сотрудника |
+| 13 | [pos:employeeCreditLedger](#posemployeecreditledger) | Журнал операций по кредитному счету |
+| 14 | [pos:fiscalLog](#posfiscallog) | Журнал фискальных операций |
+| 15 | [pos:fiscalOperation](#posfiscaloperation) | Справочник фискальных операций |
+| 16 | [pos:fraudLock](#posfraudlock) | Антифрод-блокировка сущности |
+| 17 | [pos:giftCard](#posgiftcard) | Экземпляр подарочной карты |
+| 18 | [pos:giftCardLedger](#posgiftcardledger) | Журнал операций по подарочной карте |
+| 19 | [pos:giftCardProduct](#posgiftcardproduct) | Шаблон подарочной карты |
+| 20 | [pos:kioskPolicy](#poskioskpolicy) | Политика поведения киоска |
+| 21 | [pos:loyaltyAccount](#posloyaltyaccount) | Счет клиента в программе лояльности |
+| 22 | [pos:loyaltyLedger](#posloyaltyledger) | Журнал движений по счету лояльности |
+| 23 | [pos:loyaltyPeriodSnapshot](#posloyaltyperiodsnapshot) | Снимок периода лояльности |
+| 24 | [pos:loyaltyProgram](#posloyaltyprogram) | Конфигурация программы лояльности |
+| 25 | [pos:paymentForm](#pospaymentform) | Базовая форма расчета |
+| 26 | [pos:paymentType](#pospaymenttype) | Конкретный тип оплаты |
+| 27 | [pos:priceList](#pospricelist) | Источник цен на товары |
+| 28 | [pos:priceListLine](#pospricelistline) | Позиция прайс-листа |
+| 29 | [pos:priceListType](#pospricelisttype) | Классификатор прайс-листов |
+| 30 | [pos:promoCampaign](#pospromocampaign) | Карточка промо-кампании |
+| 31 | [pos:promoCampaignVersion](#pospromocampaignversion) | Версия конфигурации кампании |
+| 32 | [pos:promoRuleSet](#pospromoruleset) | Набор правил промо-движка |
+| 33 | [pos:promoSimulation](#pospromosimulation) | Результат симуляции промо-правил |
+| 34 | [pos:promotionEvaluation](#pospromotionevaluation) | Трассировка расчета промо-правил |
+| 35 | [pos:reasonCode](#posreasoncode) | Справочник причин операций |
+| 36 | [pos:receipt](#posreceipt) | Основной документ продажи или возврата |
+| 37 | [pos:receiptLine](#posreceiptline) | Позиция чека |
+| 38 | [pos:receiptOperationCounter](#posreceiptoperationcounter) | Счетчик операций с чеками |
+| 39 | [pos:receiptPayment](#posreceiptpayment) | Оплата чека |
+| 40 | [pos:restaurantHall](#posrestauranthall) | План зала общепита |
+| 41 | [pos:restaurantTable](#posrestauranttable) | Стол в зале ресторана |
+| 42 | [pos:order](#posorder) | Бизнес-заказ до итогового расчета |
+| 43 | [pos:orderLine](#posorderline) | Позиция заказа |
+| 44 | [pos:scoIntervention](#posscointervention) | Журнал вмешательств в SCO |
+| 45 | [pos:scoInterventionType](#posscointerventiontype) | Классификатор вмешательств в SCO |
+| 46 | [pos:scoKiosk](#posscokiosk) | Реестр киосков самообслуживания |
+| 47 | [pos:scoKioskType](#posscokiosktype) | Классификатор типов киосков |
+| 48 | [pos:scoSession](#posscosession) | Сессия покупки на SCO |
+| 49 | [pos:terminal](#posterminal) | Реестр POS-терминалов |
+| 50 | [pos:servicePoint](#posservicepoint) | Точка обслуживания или выдачи |
+| 51 | [pos:userAction](#posuseraction) | Справочник действий пользователя |
+| 52 | [pos:userLog](#posuserlog) | Журнал действий пользователей |
+| 53 | [sys-ref:Good](#sys-refgood) | POS-расширение карточки товара |
+| 54 | [sys-ref:GoodGroup](#sys-refgoodgroup) | POS-расширение группы товаров |
+| 55 | [sys-ref:Unit](#sys-refunit) | POS-расширение единицы измерения |
+| 56 | [sys-ref:Organization](#sys-reforganization) | POS-расширение организации |
+| 57 | [sys:User](#sysuser) | POS-расширение пользователя |
+| 58 | [pos:goodPackageOption](#posgoodpackageoption) | Допустимая обязательная упаковка товара |
+| 59 | [pos:paymentAttempt](#pospaymentattempt) | Долговечная попытка оплаты и её восстановление |
+| 60 | [pos:scoAssistanceRequest](#posscoassistancerequest) | Открытый запрос помощи на SCO |
+| 61 | [pos:scoWeightToleranceBand](#posscoweighttoleranceband) | Диапазоны допуска веса штучных товаров для SCO |
+| 62 | [pos:weightBarcodeLayout](#posweightbarcodelayout) | Раскладки готовых весовых штрихкодов |
+| 63 | [pos:catalogSyncJournal](#poscatalogsyncjournal) | Журнал идемпотентной синхронизации каталога |
+| 64 | [pos:catalogSyncLock](#poscatalogsynclock) | Ограниченная по времени блокировка синхронизации точки |
+| 65 | [pos:salesExportDelivered](#possalesexportdelivered) | Факт принятия продажи внешней системой |
+| 66 | [pos:salesExportMarkJournal](#possalesexportmarkjournal) | Журнал идемпотентной отметки выгруженных продаж |
+| 67 | [pos:terminalShift](#posterminalshift) | Открытие и закрытие кассовой смены, ответственные сотрудники |
+| 68 | [pos:roleUserAction](#posroleuseraction) | Разрешение кассового действия для роли сотрудника |
+
+
+# Правила, применяемые в данном документе
+
+1. Описываются **сущности** и их **атрибуты**.
+2. Связь между сущностями задается через атрибуты-ссылки (FK).
+  - Если поле является **истинным FK**, в колонке FK указывается только полное имя
+   сущности-назначения (например, `sys:User`, `pos:receipt`) без указания конкретного
+   поля этой сущности.
+  - Истинный FK должен храниться как `**ObjectId`** для скалярного поля или как
+  `**[ObjectId]`** для массива ссылок. Имена таких полей должны оканчиваться на
+  `**Id**` для скалярных ссылок и на `**Ids**` для массивов ссылок.
+  - Если поле по смыслу хранит не FK, а значение из уникального поля другой сущности
+  (например, бизнес-ID, код, номер карты, номер аккаунта), колонка FK должна быть
+  пустой, а в колонке «Описание» должно быть явно сказано, значению какого уникального
+  поля какой сущности оно должно соответствовать.
+3. Правило для `of`:
+  - у атрибута типа **Object** `of` описывает поля этого объекта;
+   то же правило действует для любого вложенного **Object**.
+    - у массива `of` задает тип одного элемента массива,
+    а для массива объектов **[Object]** `of` описывает поля одного элемента массива,
+    а не массив целиком.
+    - Если в документе есть подраздел **«Структура вложенного объекта ...»**,
+    `of` нужно заполнять по нему.
+    Если такой подраздел есть, использовать `mixed` в `of` **нельзя**;
+    `mixed` допустим только когда структура в документе не описана.
+    - Если поле типа **Object** или **[Object]** намеренно оставлено без фиксированной
+    вложенной структуры, это должно быть прямо указано в описании поля. В таком случае
+    при переносе в модель данных допускается `of: mixed`; если гибкость не оговорена явно,
+    отсутствие подраздела со структурой считается пробелом спецификации, а не нормой.
+    - Ограничения контейнера и ограничения элемента описываются отдельно. Например:
+    `type: [Number]`, `of: { type: "number", enum: [1, 2, 3], integer: true }`
+    означает массив чисел, где каждое значение ограничено числовым enum и целочисленностью;
+    `type: Map`, `of: { type: "string", enum: ["cashier", "kiosk"] }`
+    означает map со строковыми значениями из заданного enum.
+4. Правило для `enum`:
+  - Значения enum должны сохранять фактический скалярный тип, заданный типом поля:
+   строковые значения пишутся в кавычках (`enum: "draft", "published"`),
+   числовые значения пишутся числами (`enum: 1, 2, 3`),
+   булевы значения пишутся как `true`/`false`.
+    - Для массивов и map enum элемента задается в typed-описании `of`, а не только на
+    родительском контейнере. Пример: `[Number]` с днями недели должен переноситься как
+    `of: { type: "number", enum: [1, 2, 3, 4, 5, 6, 7] }`.
+    - Числовые enum-значения нельзя превращать в строки при извлечении спецификации,
+    сравнении моделей, генерации `Application`, сохранении `EntityDef` или построении
+    модели хранения. `enum: 1, 2, 3` и `enum: "1", "2", "3"` считаются разными контрактами.
+5. **«Поле для отображения».**
+  Если в колонке «Описание» у ссылки (FK) указано **«поле для отображения: `name`»**
+   (или другое имя поля целевой сущности), при переносе в модель данных у атрибута-ссылки
+   нужно задать `**displayedFields`**, чтобы в UI подставлялось человекочитаемое значение
+   связанного объекта, а не только его идентификатор.
+   Если у ссылки указано **«нет поля для отображения»**, `displayedFields` задавать не нужно:
+   ссылка считается технической или самодостаточной для показа как есть.
+   Для каждого атрибута-ссылки в этом документе должна быть явно указана одна из этих
+   двух пометок. Отсутствие такой пометки считается пробелом спецификации.
+6. Для сущностей `pos:deviceProfile`, `pos:device`, `pos:terminal`, `pos:servicePoint`,
+  `pos:order`, `pos:orderLine`, `pos:receipt`, `pos:receiptLine`,
+   `pos:receiptPayment`, `pos:paymentAttempt`, `pos:priceList`, `pos:priceListLine`,
+   `pos:priceListType`, `pos:paymentForm`, `pos:paymentType`, `pos:userAction`, `pos:roleUserAction`,
+   `pos:fiscalOperation`, `pos:restaurantHall`, `pos:restaurantTable`, `pos:booking`,
+   `pos:bookingAdvance`, `pos:receiptOperationCounter`, `pos:scoKioskType`,
+   `pos:scoKiosk`, `pos:customer`, `pos:scoSession`, `pos:scoAssistanceRequest`,
+   `pos:scoWeightToleranceBand`, `pos:weightBarcodeLayout`, `pos:scoInterventionType`, `pos:goodPackageOption`,
+   `pos:promoCampaign`, `pos:promoCampaignVersion`, `pos:promoRuleSet`,
+   `pos:couponBatch`, `pos:coupon`, `pos:giftCardProduct`, `pos:giftCard`,
+   `pos:loyaltyProgram`, `pos:loyaltyAccount`, `pos:employeeCreditAccount`,
+   `pos:kioskPolicy`, `pos:reasonCode`, `pos:fraudLock`
+   обязательно должны быть добавлены системные поля `createdBy`, `createdAt`,
+   `updatedBy`, `updatedAt`, даже если они не указаны явно в атрибутах сущности.
+7. Если в индексах, инвариантах или описании сущности используется системное поле
+  (например, `createdAt`), и оно не покрыто правилом 6, это поле должно быть явно
+   перечислено в таблице атрибутов сущности.
+8. Для append-only сущностей по умолчанию используется только системное поле
+  `createdAt`, если оно нужно для сортировки, фильтрации или индексов по времени.
+   Поля `createdBy`, `updatedBy`, `updatedAt` для append-only сущностей добавляются
+   только при прямом указании в разделе сущности.
+9. В атрибутах сущностей должно быть обязательно указано свойство `label` на языке приложения.
+
+# Расширения системных сущностей для POS
+
+**Область:** расширение системных сущностей ядра для поддержки специфики POS-сценариев
+**Цель:** зафиксировать, какие атрибуты нужно добавить в существующие системные сущности ядра
+(т.е. сущности из пространств имен `sys` и `sys-ref`) для поддержки POS.
+
+## Общие правила
+
+1. Системные сущности, которые **не дублируются** в POS-модели:
+  - `sys:User`
+  - `sys:Role`
+  - `sys:File` и `sys:FileLink` — файл и его связь с карточкой товара (в том числе для фотографии)
+  - `sys-ref:Department` — подразделение, из которого ведётся продажа
+  - `sys-ref:Good`
+  - `sys-ref:GroupHierarchy`
+  - `sys-ref:GoodGroup`
+  - `sys-ref:GoodGroupMembership`
+  - `sys-ref:Unit`
+  - `sys-ref:Currency`
+  - `sys-ref:Organization`
+2. Пространство имен (namespace) для новых атрибутов в системных сущностях — `pos`
+  (например, `pos:User.posPinHash`).
+3. В добавленных атрибутах должно быть обязательно указано свойство `label` на языке приложения.
+
+## sys:User
+
+Расширение для кассовых сценариев.
+
+```structured-spec
+{
+  "physicalCollection": "User",
+  "comparisonScope": "extension_delta"
+}
+```
+
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| posDisabled | Boolean |  |  |  | Пользователь отключен только в POS-контуре |
+| posPinHash | String |  |  |  | Хеш ПИН-кода кассира для быстрых операций (`bcrypt/argon2`, макс. 128) |
+| defaultTerminalId | ObjectId |  |  | `pos:terminal` | Терминал по умолчанию (поле для отображения: name) |
+| internalCode | String |  |  |  | Внутренний код для интеграции (макс. 50) |
+
+**Индексы:**
+
+- `{ internalCode: 1 }` (unique partial: `{ internalCode: { $type: "string" } }`)
+- `{ defaultTerminalId: 1 }` (sparse)
+
+## sys-ref:Good
+
+Расширение карточки товара для POS/SCO.
+
+```structured-spec
+{
+  "physicalCollection": "Good",
+  "comparisonScope": "extension_delta"
+}
+```
+
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| internalCode | String |  |  |  | Внутренний код для интеграции (макс. 50) |
+| weightCode | String |  |  |  | Код для весового штрихкода (макс. 20) |
+| GTIN | String |  |  |  | EAN/UPC (8..14) |
+| isMarked | Boolean |  |  |  | Признак маркируемого товара |
+| isFractional | Boolean |  |  |  | Весовой/дробный товар |
+| isBag | Boolean |  |  |  | Признак магазинного пакета, продаваемого как отдельный товар |
+| isSpecFood | Boolean |  |  |  | Признак спецпитания |
+| specFoodQuantity | Number |  |  |  | Кол-во порций спецпитания (> 0, целое) |
+| grossWeight | Number |  |  |  | Масса брутто единицы товара в граммах (целое ≥ 1) |
+| scoGrossWeight | Number |  |  |  | Последнее эталонное измерение брутто на киоске, граммы (> 0, целое) |
+| expectedWeight | Number |  |  |  | Эталонная масса одной учётной единицы в граммах (≥ 0). Ноль или отсутствие значения означает, что эталон не задан |
+| toleranceMode | Number |  |  |  | Номер набора допусков товара в `pos:scoWeightToleranceBand.mode` (целое ≥ 1) |
+| weightTolerance | Number |  |  |  | Индивидуальный допуск массы товара в граммах (≥ 0, точность 0,1 г) |
+| packageWeight | Number |  |  |  | Масса неснимаемой упаковки весового товара в граммах (≥ 0) |
+| isAgeRestricted | Boolean |  |  |  | Возрастное ограничение на уровне товара (дополняет группу) |
+| minAge | Number |  |  |  | Мин. возраст (0..150, целое); при совпадении с группой — максимум |
+| disabledInPos | Boolean |  |  |  | Товар скрыт в POS |
+| quantityRequired | Boolean |  |  |  | Признак ручного ввода количества товара (по умолчанию false) |
+
+
+**Индексы:**
+
+- `{ internalCode: 1 }` (unique partial: `{ internalCode: { $type: "string" } }`)
+- `{ GTIN: 1 }` (sparse)
+- `{ weightCode: 1 }` (partial: `{ weightCode: { $type: "string" } }`)
+- `{ isAgeRestricted: 1 }`
+- `{ disabledInPos: 1 }`
+
+## pos:scoWeightToleranceBand
+
+Интервалы номинальной массы штучного товара и соответствующие им допуски.
+Строки сгруппированы по номеру набора `mode` и упорядочены внутри набора по `sortOrder`.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| mode | Number | * |  |  | Номер набора допусков (целое ≥ 1) |
+| weightFrom | Number | * |  |  | Нижняя граница интервала массы в граммах, исключительная (целое ≥ 0) |
+| weightTo | Number |  |  |  | Верхняя граница интервала массы в граммах, включительная (целое ≥ 0). Отсутствие значения означает открытый верхний предел |
+| tolerancePercent | Number |  |  |  | Относительный допуск в процентах от номинальной массы (≥ 0) |
+| toleranceGrams | Number |  |  |  | Абсолютный допуск в граммах (≥ 0, точность 0,1 г) |
+| sortOrder | Number | * |  |  | Порядок интервала внутри набора (целое ≥ 1) |
+
+**Индексы:**
+
+- `{ mode: 1, sortOrder: 1 }` (unique)
+
+## pos:weightBarcodeLayout
+
+Раскладка весовой этикетки задаёт префикс, положение кода товара и массы, а также делитель массы. Позиции нумеруются с 1, обе границы включительны. Разрешённые раскладки киоска перечислены в `pos:scoKiosk.weightBarcodeLayoutIds` в порядке приоритета.
+
+Пример: раскладка `21 / 1..2 / товар 3..7 / вес 8..12 / 1000` → этикетка `210424200200` → `weightCode` **4242**, **0,200 кг**.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| name | String | * | * |  | Наименование для админки (макс. 200) |
+| internalCode | String |  |  |  | Стабильный код для интеграций (макс. 50) |
+| prefix | String | * |  |  | Цифровой префикс этикетки (1..8 символов), напр. `21` |
+| prefixFrom | Number | * |  |  | Начальная позиция префикса (целое, >= 1) |
+| prefixTo | Number | * |  |  | Конечная позиция префикса (целое, >= 1) |
+| itemFrom | Number | * |  |  | Начальная позиция `weightCode` (целое) |
+| itemTo | Number | * |  |  | Конечная позиция `weightCode` (целое) |
+| weightFrom | Number | * |  |  | Начальная позиция веса на этикетке в граммах (целое) |
+| weightTo | Number | * |  |  | Конечная позиция веса (целое) |
+| weightDivisor | Number | * |  |  | Делитель веса (> 0; обычно 1000) |
+| sortOrder | Number |  |  |  | Порядок в списках админки (целое, >= 1) |
+| disabled | Boolean |  |  |  | Деактивация |
+
+**Индексы:**
+
+- `{ name: 1 }` (unique)
+- `{ internalCode: 1 }` (unique partial: `{ internalCode: { $type: "string" } }`)
+
+## pos:goodPackageOption
+
+Допустимая обязательная упаковка для конкретного товара.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| goodId | ObjectId | * |  | `sys-ref:Good` | Товар, которому требуется упаковка (поле для отображения: name) |
+| packageGoodId | ObjectId | * |  | `sys-ref:Good` | Товар-упаковка, добавляемый отдельной строкой (поле для отображения: name) |
+| internalCode | String |  |  |  | Внешний код связи товара с упаковкой (макс. 50) |
+| disabled | Boolean |  |  |  | Связь отключена |
+
+**Индексы:**
+
+- `{ goodId: 1, packageGoodId: 1 }` (unique)
+- `{ goodId: 1, disabled: 1 }`
+- `{ internalCode: 1 }` (unique partial: `{ internalCode: { $type: "string" } }`)
+- `{ packageGoodId: 1 }`
+
+## sys-ref:GoodGroup
+
+Расширение групп товаров для POS.
+
+```structured-spec
+{
+  "physicalCollection": "GoodGroup",
+  "comparisonScope": "extension_delta"
+}
+```
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| internalCode | String |  |  |  | Внутренний код для интеграции (макс. 50) |
+| isAgeRestricted | Boolean |  |  |  | Возрастное ограничение группы |
+| minAge | Number |  |  |  | Мин. возраст (0..150, целое) |
+| disabledInPos | Boolean |  |  |  | Группа скрыта в POS |
+
+**Индексы:**
+
+- `{ isAgeRestricted: 1 }`
+- `{ disabledInPos: 1 }`
+- `{ internalCode: 1 }` (unique partial: `{ internalCode: { $type: "string" } }`)
+
+## sys-ref:Unit
+
+Расширение единиц измерения для POS.
+
+```structured-spec
+{
+  "physicalCollection": "Unit",
+  "comparisonScope": "extension_delta"
+}
+```
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| internalCode | String |  |  |  | Внутренний код для интеграции (макс. 50) |
+
+**Индексы:**
+
+- `{ internalCode: 1 }` (unique partial: `{ internalCode: { $type: "string" } }`)
+
+## sys-ref:Organization
+
+Расширение для кассового контура.
+
+```structured-spec
+{
+  "physicalCollection": "Contact",
+  "comparisonScope": "extension_delta"
+}
+```
+
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| posTaxMode | String |  |  |  | Налоговый режим для кассовых операций |
+| defaultCurrencyId | ObjectId |  |  | `sys-ref:Currency` | Валюта по умолчанию (поле для отображения: alphabeticCode) |
+| receiptFooterTemplate | String |  |  |  | Шаблон подвала чека |
+| eReceiptSender | Object |  |  |  | Параметры отправки e-receipt (структура `sys-ref:Organization.eReceiptSender`) |
+
+
+### Структура вложенного объекта `sys-ref:Organization.eReceiptSender`
+
+
+| Поле | Тип | Req | Uq | FK | Описание |
+| --- | --- | --- | --- | --- | --- |
+| emailFrom | String |  |  |  | Email отправителя e-receipt |
+| smsSender | String |  |  |  | Имя отправителя SMS для e-receipt |
+
+
+**Индексы:**
+
+- `{ defaultCurrencyId: 1 }`
+
+# Сущности POS системы
+
+## pos:deviceProfile
+
+Шаблоны настроек для устройств.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| name | String | * | * |  | Наименование профиля (макс. 200) |
+| type | String |  |  |  | Тип устройства (enum: "fiscalRegister", "paymentTerminal", "scanner", "printer", "display", "scale"); если не указан — профиль общий |
+| settings | Object | * |  |  | Шаблон настроек. Структура зависит от `type` и в данном документе намеренно не фиксирована; при переносе в модель данных допускается `of: mixed`. Поле содержит дефолты подключения и прочие настройки устройства. Раскладки весовых этикеток — [pos:weightBarcodeLayout](#posweightbarcodelayout) на карточке киоска |
+| disabled | Boolean |  |  |  | Деактивация |
+
+**Индексы:**
+
+- `{ name: 1 }` (unique)
+- `{ type: 1 }`
+
+## pos:device
+
+Реестр конкретных устройств (сканеры, принтеры, дисплеи, весы и т.д.), привязанных к терминалам.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| terminalId | ObjectId | * |  | `pos:terminal` | Терминал, к которому привязано устройство (поле для отображения: name) |
+| name | String | * |  |  | Наименование устройства (макс. 200) |
+| type | String | * |  |  | Тип устройства (enum: "fiscalRegister", "paymentTerminal", "scanner", "printer", "display", "scale") |
+| roleCode | String |  |  |  | Роль устройства внутри терминала (макс. 50), например `primaryScale` или `baggingScale`; позволяет однозначно выбрать одно из нескольких устройств одного типа |
+| settings | Object | * |  |  | Настройки устройства. Структура зависит от `type` и в данном документе намеренно не фиксирована; при переносе в модель данных допускается `of: mixed`. Поле содержит параметры подключения и прочие настройки. Раскладки весовых этикеток — [pos:weightBarcodeLayout](#posweightbarcodelayout) на карточке киоска |
+| profileIds | [ObjectId] |  |  | `pos:deviceProfile` | Профили настроек в порядке возрастания приоритета (поле для отображения: name) |
+| disabled | Boolean |  |  |  | Деактивация |
+
+**Индексы:**
+
+- `{ terminalId: 1, name: 1 }` (unique)
+- `{ terminalId: 1, roleCode: 1 }` (unique partial: `{ roleCode: { $type: "string" } }`)
+- `{ type: 1 }`
+
+## pos:terminal
+
+Реестр POS терминалов для управления синхронизацией, конфигурацией и привязкой к рабочим местам.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор (terminalId для синхронизации) |
+| name | String | * |  |  | Наименование кассы (макс. 200) |
+| code | String |  |  |  | Код POS-терминала для учёта и отчётности (макс. 20) |
+| type | String | * |  |  | Тип терминала (enum: "pos", "kiosk") |
+| organizationId | ObjectId |  |  | `sys-ref:Organization` | Юр.лицо/контур обслуживания (поле для отображения: name) |
+| servicePointId | ObjectId |  |  | `pos:servicePoint` | Точка обслуживания/выдачи, к которой привязан терминал (поле для отображения: name) |
+| allowedDepartmentIds | [ObjectId] |  |  | `sys-ref:Department` | Разрешённые подразделения терминала в порядке приоритета (поле для отображения: name) |
+| lastSaleReceiptNumber | Number |  |  |  | Последний номер чека продажи в сквозной нумерации терминала |
+| location | String |  |  |  | Расположение/адрес (макс. 500) |
+| computerName | String |  |  |  | Имя компьютера в сети (макс. 255) |
+| disabled | Boolean |  |  |  | Деактивация |
+
+**Индексы:**
+
+- `{ organizationId: 1, name: 1 }` (unique partial: `{ organizationId: { $type: "objectId" }, name: { $type: "string" } }`)
+- `{ servicePointId: 1 }` (sparse)
+- `{ servicePointId: 1, code: 1 }` (unique partial: `{ servicePointId: { $type: "objectId" }, code: { $type: "string" } }`)
+- `{ allowedDepartmentIds: 1 }` (sparse)
+
+## pos:terminalShift
+
+Кассовая смена терминала с фискальным номером, временем открытия и закрытия и ссылками на ответственных сотрудников.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| ul_id | String | * | * |  | Стабильный ключ открытия `{terminalId}:{clientActionId}` (макс. 128) |
+| terminalId | ObjectId | * |  | `pos:terminal` | Терминал смены (поле для отображения: name) |
+| scoKioskId | ObjectId |  |  | `pos:scoKiosk` | Киоск, если смена открыта на кассе самообслуживания (поле для отображения: name) |
+| shiftNumber | String | * |  |  | Номер фискальной смены (макс. 20) |
+| status | String | * |  |  | Состояние смены (enum: "open", "closed") |
+| openedByUserId | ObjectId | * |  | `sys:User` | Кассир, открывший смену (поле для отображения: name) |
+| openedAt | Date | * |  |  | Время открытия |
+| closedByUserId | ObjectId |  |  | `sys:User` | Сотрудник, закрывший смену (поле для отображения: name) |
+| closedAt | Date |  |  |  | Время закрытия |
+| openUserActionCode | String |  |  |  | Код выполненного действия открытия, соответствует `pos:userAction.code` (макс. 50) |
+| frSerialNumber | String |  |  |  | Серийный номер фискального регистратора на момент открытия (макс. 50) |
+
+**Индексы:**
+
+- `{ ul_id: 1 }` (unique)
+- `{ terminalId: 1, status: 1 }`
+- `{ terminalId: 1, shiftNumber: 1 }`
+
+## pos:servicePoint
+
+Бизнес-объект точки обслуживания или выдачи: столовая, кафе, магазин, ресторанный зал продаж, пункт выдачи и т.п.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| internalCode | String |  |  |  | Внутренний код для интеграции (макс. 50) |
+| name | String | * |  |  | Наименование точки (макс. 200) |
+| type | String | * |  |  | Тип точки (enum: "store", "canteen", "cafe", "pickupPoint", "restaurant", "other") |
+| organizationId | ObjectId |  |  | `sys-ref:Organization` | Юр.лицо/контур обслуживания (поле для отображения: name) |
+| location | String |  |  |  | Расположение/адрес (макс. 500) |
+| workHours | String |  |  |  | Режим работы или комментарий к графику (макс. 500) |
+| isOrderAheadEnabled | Boolean |  |  |  | Разрешен ли предзаказ/резерв для данной точки |
+| isExternalSyncEnabled | Boolean |  |  |  | Признак обмена каталогом и чеками с внешней учётной системой (по умолчанию true) |
+| dailyOrderLimit | Number |  |  |  | Суточный лимит заказов/резервов (>= 0) |
+| disabled | Boolean |  |  |  | Деактивация |
+| crmBaseUrl | String |  |  |  | Базовый URL HTTP API внешней CRM без завершающего «/» (макс. 500) |
+| crmFetchMs | Number |  |  |  | Таймаут HTTP-запросов к CRM, миллисекунды (целое, > 0); по умолчанию 25000 |
+| crmApiToken | String |  |  |  | Статический токен доступа к HTTP API внешней CRM |
+
+**Индексы:**
+
+- `{ organizationId: 1, name: 1 }` (unique partial: `{ organizationId: { $type: "objectId" }, name: { $type: "string" } }`)
+- `{ type: 1 }`
+- `{ internalCode: 1 }` (unique partial: `{ internalCode: { $type: "string" } }`)
+
+## pos:order
+
+Бизнес-заказ товаров/питания до итогового расчета; покрывает подготовку, выдачу по коду и последующее формирование итогового чека.
+
+Примечание: это не фискальный документ. Финальный расчет, когда он требуется, оформляется через `pos:receipt`.
+`pos:order` описывает общий заказ независимо от канала создания. Терминальные, SCO и фискальные связи хранятся в специализированных сущностях: `pos:scoSession.orderId` и `pos:receipt.orderId`.
+В активном заказе финансовые поля заказа и его строк содержат промежуточные суммы. В закрытом или отменённом заказе это неизменяемый снимок.
+Итоги заказа по скидкам, налогам и суммам равны суммам соответствующих полей его строк.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| internalCode | String |  |  |  | Внутренний код для интеграции (макс. 50) |
+| number | String | * |  |  | Номер или код заказа (макс. 50) |
+| orderMode | String | * |  |  | Режим заказа (enum: "cashier", "kiosk", "waiter", "preorder") |
+| customerId | ObjectId |  |  | `pos:customer` | Клиент, если заказ оформлен на покупателя (поле для отображения: name) |
+| employeeId | ObjectId |  |  | `sys:User` | Ответственный сотрудник/оператор заказа, если применимо (поле для отображения: name) |
+| priceListId | ObjectId |  |  | `pos:priceList` | Ссылка на прайс-лист (меню) для заказа; опционально (поле для отображения: name) |
+| servicePointId | ObjectId |  |  | `pos:servicePoint` | Точка обслуживания или выдачи (поле для отображения: name) |
+| orderStatus | String | * |  |  | Статус заказа (enum: "draft", "active", "closed", "cancelled") |
+| paymentStatus | String | * |  |  | Вычисляемый кэш статуса оплаты по связанным чекам/оплатам (enum: "unpaid", "partial", "paid", "refunded", "partially_refunded") |
+| fulfillmentStatus | String | * |  |  | Статус выполнения (enum: "new", "in_progress", "ready", "done") |
+| syncStatus | String |  |  |  | Статус синхронизации с внешними системами (enum: "notRequired", "pending", "sent", "confirmed", "failed") |
+| origin | String |  |  |  | Идентификатор источника создания записи (макс. 60) |
+| openedAt | Date |  |  |  | Дата и время открытия заказа |
+| logicDate | Date |  |  |  | Бизнес-день смены |
+| plannedFulfillmentAt | Date |  |  |  | Плановая дата и время выдачи/получения |
+| cutoffAt | Date |  |  |  | Момент закрытия изменений заказа |
+| fulfilledAt | Date |  |  |  | Дата и время фактической выдачи/исполнения |
+| fulfilledById | ObjectId |  |  | `sys:User` | Пользователь, зафиксировавший выдачу/исполнение (поле для отображения: name) |
+| settlementMode | String |  |  |  | Режим расчета (enum: "cashdesk", "payrollDeduction", "external", "prepaid") |
+| waiterContext | Object |  |  |  | Контекст заказа официанта (структура `pos:order.waiterContext`) |
+| preorderContext | Object |  |  |  | Контекст предзаказа (структура `pos:order.preorderContext`) |
+| taxAmount | Number | * |  |  | Сумма НДС по заказу |
+| loyaltyAccountId | ObjectId |  |  | `pos:loyaltyAccount` | Счет лояльности (поле для отображения: cardToken) |
+| sumWithoutDiscount | Number | * |  |  | Сумма без скидки (>= 0) |
+| sumDiscount | Number | * |  |  | Сумма скидки (>= 0) |
+| sumWithDiscount | Number | * |  |  | Сумма с учетом скидки (>= 0) |
+| comment | String |  |  |  | Комментарий к заказу (макс. 1000) |
+
+### Структура вложенного объекта `pos:order.waiterContext`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| restaurantHallId | ObjectId | * |  | `pos:restaurantHall` | Зал (поле для отображения: name) |
+| tableId | ObjectId | * |  | `pos:restaurantTable` | Стол (поле для отображения: number) |
+| guestsCount | Number | * |  |  | Количество гостей за столом (>= 1, целое) |
+
+### Структура вложенного объекта `pos:order.preorderContext`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| pickupCode | String |  |  |  | Публичный код выдачи заказа (макс. 50) |
+| contactName | String |  |  |  | Контактное имя получателя (макс. 200) |
+| contactPhone | String |  |  |  | Контактный телефон получателя (макс. 20, E.164) |
+
+### Инварианты `pos:order` по `orderMode`
+
+- Для `orderMode = "waiter"` должен быть заполнен `waiterContext`. Позиции заказа ссылаются на меню через `pos:orderLine.priceListLineId`; в шапке заказа `priceListId` опционален.
+- Для `orderMode = "preorder"` плановое время выдачи задается через `plannedFulfillmentAt`; контактные данные могут храниться в `preorderContext`, если заказ оформлен без зарегистрированного клиента.
+- Для `orderMode = "kiosk"` связь с киоском и терминалом задается через `pos:scoSession.orderId`; поля `scoSessionId`, `scoKioskId` и `terminalId` в `pos:order` не хранятся.
+- Для `orderMode = "cashier"` терминальный и фискальный контекст задается через `pos:receipt.orderId`; поле `terminalId` в `pos:order` не хранится.
+- Связь `pos:receipt.orderId` не является уникальной: у одного заказа могут быть чеки продажи, возврата, коррекции или предоплаты.
+
+**Индексы:**
+
+- `{ internalCode: 1 }` (unique partial: `{ internalCode: { $type: "string" } }`)
+- `{ orderMode: 1, orderStatus: 1 }`
+- `{ orderStatus: 1, fulfillmentStatus: 1 }`
+- `{ "waiterContext.tableId": 1, orderStatus: 1 }` (sparse)
+- `{ "preorderContext.pickupCode": 1 }` (sparse)
+- `{ plannedFulfillmentAt: 1, fulfillmentStatus: 1 }` (sparse)
+- `{ customerId: 1, createdAt: -1 }` (sparse)
+- `{ employeeId: 1, createdAt: -1 }` (sparse)
+- `{ priceListId: 1 }` (sparse)
+
+## pos:orderLine
+
+Позиция заказа с товаром, количеством и зафиксированной ценой на момент оформления.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| internalCode | String |  |  |  | Внутренний код для интеграции (макс. 50) |
+| number | String | * |  |  | Номер позиции (макс. 50)|
+| status | String | * |  |  | Статус позиции (enum: "pending_approval", "new", "in_progress", "ready", "done", "cancelled") |
+| orderId | ObjectId | * |  | `pos:order` | Ссылка на заказ (поле для отображения: number) |
+| priceListLineId | ObjectId |  |  | `pos:priceListLine` | Позиция прайс-листа, если строка создана из меню/прайса; для ручных позиций может отсутствовать (нет поля для отображения) |
+| packageForOrderLineId | ObjectId |  |  | `pos:orderLine` | Позиция товара, к которой относится эта строка упаковки (поле для отображения: number) |
+| departmentId | ObjectId |  |  | `sys-ref:Department` | Подразделение продажи из выбранной строки прайса (поле для отображения: name) |
+| departmentCode | String |  |  |  | Код подразделения на момент добавления позиции (макс. 20) |
+| barcode | String |  |  |  | Штрихкод из карточки товара на момент добавления позиции |
+| goodId | ObjectId | * |  | `sys-ref:Good` | Товар (поле для отображения: name) |
+| goodName | String | * |  |  | Денормализованное название товара (макс. 200) |
+| price | Number | * |  |  | Цена за единицу на момент оформления (>= 0) |
+| priceSale | Number | * |  |  | Финальная цена за единицу с учетом скидки (>= 0) |
+| quantity | Number | * |  |  | Продаваемое количество в учётных единицах товара (> 0) |
+| soldWeightSource | String |  |  |  | Источник количества весовой позиции (enum: "weightedBarcode", "primaryScale", "manualLabel") |
+| vatRate | Number | * |  |  | Ставка НДС (%) |
+| taxAmount | Number | * |  |  | Сумма НДС по позиции |
+| sumWithoutDiscount | Number | * |  |  | Сумма без скидки (>= 0) |
+| sumDiscount | Number | * |  |  | Сумма скидки (>= 0) |
+| sumWithDiscount | Number | * |  |  | Сумма с учетом скидки (>= 0) |
+| comment | String |  |  |  | Комментарий к позиции (макс. 500) |
+| markCodes | [String] |  |  |  | Коды маркировки (CIS), если они применимы к позиции; поле необязательное |
+
+**Индексы:**
+
+- `{ orderId: 1, number: 1 }` (unique partial: `{ orderId: { $type: "objectId" }, number: { $type: "string" }, internalCode: null }`)
+- `{ orderId: 1, internalCode: 1 }` (unique partial: `{ internalCode: { $type: "string" } }`)
+- `{ packageForOrderLineId: 1 }` (unique partial: `{ packageForOrderLineId: { $type: "objectId" } }`)
+
+## pos:receipt
+
+Основной транзакционный документ продажи/возврата; хранит позиции, оплаты, суммы и фискальные реквизиты.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| ul_id | String | * | * |  | Идентификатор для идемпотентной репликации `"{terminalId}:{ULID}"` |
+| number | String | * |  |  | Номер чека в нумерации смены или терминала (макс. 50) |
+| receiptType | String | * |  |  | Тип чека (enum: "sale", "return", "correction_sale", "correction_return") — фискальный тип документа |
+| fiscalStatus | String | * |  |  | Фискальный статус чека (enum: "draft", "fiscalizing", "printed", "failed", "voided") — состояние фискализации документа в ККТ/облачной кассе |
+| financialStatus | String | * |  |  | Статус оплаты чека (enum: "pending", "authorized", "paid", "partiallyPaid", "refunded", "failed", "voided") — отражает жизненный цикл денежных средств, независимо от фискализации |
+| syncStatus | String |  |  |  | Статус синхронизации с внешними системами (enum: "notRequired", "pending", "sent", "confirmed", "failed") |
+| syncAttemptCount | Number |  |  |  | Число попыток передачи этого чека во внешнюю систему (целое ≥ 0) |
+| syncLastAttemptAt | Date |  |  |  | Момент последней попытки передачи |
+| syncErrorCode | String |  |  |  | Код последней ошибки обмена (макс. 50) |
+| syncErrorDetail | String |  |  |  | Описание последней ошибки обмена (макс. 2000) |
+| userId | ObjectId | * |  | `sys:User` | Кассир, от имени которого оформлен чек (поле для отображения: name) |
+| terminalId | ObjectId | * |  | `pos:terminal` | Идентификатор терминала (поле для отображения: name) |
+| orderId | ObjectId |  |  | `pos:order` | Ссылка на заказ, если чек сформирован из заказа (поле для отображения: number) |
+| logicDate | Date | * |  |  | Бизнес-день |
+| dateTimeOpen | Date | * |  |  | Открытие чека |
+| dateTimeClose | Date |  |  |  | Закрытие (>= dateTimeOpen) |
+| fiscalNumber | String |  |  |  | Фискальный номер (макс. 50) |
+| terminalCode | String |  |  |  | Код POS-терминала на момент оформления чека (макс. 20) |
+| shiftNumber | String |  |  |  | Номер смены (макс. 20) |
+| frSerialNumber | String |  |  |  | Серийный номер ФР (макс. 50) |
+| sumWithoutDiscount | Number | * |  |  | Сумма без скидки (>= 0) |
+| sumDiscount | Number | * |  |  | Сумма скидки (>= 0) |
+| sumWithDiscount | Number | * |  |  | Сумма к оплате (>= 0) |
+| taxAmount | Number |  |  |  | Сумма НДС по чеку |
+| refundedReceiptId | ObjectId |  |  | `pos:receipt` | Возвращаемый чек (поле для отображения: number) |
+| customerId | ObjectId |  |  | `pos:customer` | Клиент (поле для отображения: name) |
+| eReceipt | Object |  |  |  | Электронный чек (структура `pos:receipt.eReceipt`) |
+
+### Структура вложенного объекта `pos:receipt.eReceipt`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| email | String |  |  |  | Email для отправки чека (макс. 254) |
+| phone | String |  |  |  | Телефон для отправки чека (макс. 20, E.164) |
+| status | String |  |  |  | Статус отправки (enum: "pending", "sent", "failed") |
+| sentAt | Date |  |  |  | Дата и время отправки |
+
+**Индексы:**
+
+- `{ terminalId: 1, logicDate: 1 }`
+- `{ createdAt: 1 }`
+- `{ userId: 1, logicDate: 1 }`
+- `{ customerId: 1 }` (sparse)
+- `{ orderId: 1 }` (sparse)
+- `{ refundedReceiptId: 1 }` (sparse)
+- `{ terminalId: 1, shiftNumber: 1, number: 1 }` (sparse)
+- `{ syncStatus: 1 }` (sparse)
+
+## pos:receiptLine
+
+Позиция чека с товаром, ценой, количеством и скидками.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| ul_id | String | * | * |  | Идентификатор для идемпотентной репликации `"{terminalId}:{ULID}"` |
+| number | String | * |  |  | Номер позиции (макс. 50) |
+| receiptId | ObjectId | * |  | `pos:receipt` | Ссылка на чек (поле для отображения: number) |
+| departmentId | ObjectId |  |  | `sys-ref:Department` | Подразделение продажи по строке чека (поле для отображения: name) |
+| departmentCode | String |  |  |  | Код подразделения на момент продажи (макс. 20) |
+| goodId | ObjectId | * |  | `sys-ref:Good` | Товар (поле для отображения: name) |
+| goodName | String | * |  |  | Денормализованное название (макс. 200) |
+| priceListLineId | ObjectId | * |  | `pos:priceListLine` | Позиция прайс-листа (нет поля для отображения) |
+| GTIN | String |  |  |  | Штрихкод 8..14 |
+| price | Number | * |  |  | Базовая цена за единицу (>= 0) |
+| priceSale | Number | * |  |  | Финальная цена за единицу с учетом скидки (>= 0) |
+| percentDiscount | Number |  |  |  | Скидка 0..100 |
+| quantity | Number | * |  |  | Количество > 0 |
+| vatRate | Number | * |  |  | Ставка НДС (%) |
+| taxAmount | Number | * |  |  | Сумма НДС по позиции |
+| sumWithoutDiscount | Number | * |  |  | Сумма без скидки (>= 0) |
+| sumDiscount | Number | * |  |  | Сумма скидки (>= 0) |
+| sumWithDiscount | Number | * |  |  | Сумма с учетом скидки (>= 0) |
+| refundedReceiptLineId | ObjectId |  |  | `pos:receiptLine` | Ссылка на возвращаемую позицию (поле для отображения: number) |
+| refundQuantity | Number |  |  |  | Количество возвращённого товара (частичный возврат, 0 <= refundQuantity <= quantity) |
+| markCodes | [String] |  |  |  | Коды маркировки |
+
+**Индексы:**
+
+- `{ ul_id: 1 }` (unique)
+- `{ goodId: 1, createdAt: -1 }`
+- `{ refundedReceiptLineId: 1 }` (sparse)
+- `{ receiptId: 1, number: 1 }` (unique)
+
+## pos:receiptPayment
+
+Оплата чека с типом, суммой и дополнительными данными.
+
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| receiptId | ObjectId | * |  | `pos:receipt` | Ссылка на чек (поле для отображения: number) |
+| paymentTypeId | ObjectId | * |  | `pos:paymentType` | Тип оплаты (поле для отображения: name) |
+| sumNCU | Number | * |  |  | Сумма (>= 0) |
+| paymentAttemptId | ObjectId |  |  | `pos:paymentAttempt` | Долговечная попытка, которая привела к этой окончательной части оплаты (нет поля для отображения); отсутствует у исторических и неинтерактивных записей без попытки |
+| giftCardId | ObjectId |  |  | `pos:giftCard` | Подарочная карта (поле для отображения: cardNumber) |
+| loyaltyAccountId | ObjectId |  |  | `pos:loyaltyAccount` | Счет лояльности (поле для отображения: cardToken) |
+
+**Индексы:**
+
+- `{ receiptId: 1 }`
+- `{ paymentAttemptId: 1 }` (unique, sparse)
+
+## pos:paymentAttempt
+
+Долговечная попытка одного способа оплаты. Она хранит намерение до обращения к
+устройству, однозначный или неясный исход, данные сверки и реверса. Смешанная
+оплата представляется несколькими попытками с неизменяемой суммой каждой части,
+а не изменением суммы уже начатой попытки.
+
+```structured-spec
+{
+  "physicalCollection": "pos-paymentAttempt",
+  "comparisonScope": "full_schema",
+  "invariants": [
+    {
+      "kind": "stateTransition",
+      "stateField": "status",
+      "states": ["created", "inProgress", "authorized", "partiallyPaid", "paid", "failed", "cancelled", "reversePending", "reversed", "requiresRecovery"],
+      "initial": ["created"],
+      "terminal": ["failed", "cancelled", "reversed"],
+      "allowedTransitions": [
+        { "from": "created", "to": "inProgress" },
+        { "from": "created", "to": "failed" },
+        { "from": "created", "to": "cancelled" },
+        { "from": "inProgress", "to": "authorized" },
+        { "from": "inProgress", "to": "partiallyPaid" },
+        { "from": "inProgress", "to": "paid" },
+        { "from": "inProgress", "to": "failed" },
+        { "from": "inProgress", "to": "cancelled" },
+        { "from": "inProgress", "to": "requiresRecovery" },
+        { "from": "authorized", "to": "paid" },
+        { "from": "authorized", "to": "reversePending" },
+        { "from": "authorized", "to": "requiresRecovery" },
+        { "from": "partiallyPaid", "to": "paid" },
+        { "from": "partiallyPaid", "to": "reversePending" },
+        { "from": "partiallyPaid", "to": "requiresRecovery" },
+        { "from": "paid", "to": "reversePending" },
+        { "from": "paid", "to": "requiresRecovery" },
+        { "from": "reversePending", "to": "reversed" },
+        { "from": "reversePending", "to": "requiresRecovery" },
+        { "from": "requiresRecovery", "to": "inProgress" },
+        { "from": "requiresRecovery", "to": "authorized" },
+        { "from": "requiresRecovery", "to": "partiallyPaid" },
+        { "from": "requiresRecovery", "to": "paid" },
+        { "from": "requiresRecovery", "to": "reversePending" },
+        { "from": "requiresRecovery", "to": "reversed" },
+        { "from": "requiresRecovery", "to": "failed" }
+      ]
+    },
+    {
+      "kind": "stateScopedFieldRule",
+      "stateField": "status",
+      "states": ["inProgress", "authorized", "partiallyPaid", "paid", "failed", "cancelled", "reversePending", "reversed", "requiresRecovery"],
+      "immutableFields": ["attemptId", "idempotencyKey", "scoSessionId", "orderId", "terminalId", "paymentTypeId", "amount", "currencyId", "startedAt"]
+    },
+    {
+      "kind": "stateScopedFieldRule",
+      "stateField": "status",
+      "states": ["paid"],
+      "requiredFields": ["capturedAmount", "paidAt", "completedAt"],
+      "immutableFields": ["capturedAmount", "paidAt"]
+    },
+    {
+      "kind": "stateScopedFieldRule",
+      "stateField": "status",
+      "states": ["failed", "cancelled", "reversed"],
+      "requiredFields": ["completedAt"]
+    },
+    {
+      "kind": "stateScopedFieldRule",
+      "stateField": "status",
+      "states": ["requiresRecovery"],
+      "requiredFields": ["recoveryCode"]
+    }
+  ]
+}
+```
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| attemptId | String | * |  |  | Стабильный публичный ID попытки (макс. 100) |
+| idempotencyKey | String | * |  |  | Ключ повтора команды в пределах терминала (макс. 100) |
+| scoSessionId | ObjectId |  |  | `pos:scoSession` | SCO-сессия; обязательна для оплаты на SCO (нет поля для отображения) |
+| orderId | ObjectId | * |  | `pos:order` | Заказ, сумму которого оплачивает попытка (поле для отображения: number) |
+| receiptId | ObjectId |  |  | `pos:receipt` | Замороженный чек, когда он уже создан (поле для отображения: number) |
+| terminalId | ObjectId | * |  | `pos:terminal` | Терминал, от имени которого начата попытка (поле для отображения: name) |
+| paymentDeviceId | ObjectId |  |  | `pos:device` | Платёжное устройство, если способ использует его (поле для отображения: name) |
+| paymentTypeId | ObjectId | * |  | `pos:paymentType` | Способ оплаты (поле для отображения: name) |
+| amount | Number | * |  |  | Неизменяемая сумма этой попытки (> 0) |
+| currencyId | ObjectId | * |  | `sys-ref:Currency` | Валюта суммы ISO 4217 (поле для отображения: alphabeticCode) |
+| capturedAmount | Number |  |  |  | Подтверждённая провайдером сумма в той же валюте (>= 0, <= amount); растёт монотонно |
+| status | String | * |  |  | Статус (enum: "created", "inProgress", "authorized", "partiallyPaid", "paid", "failed", "cancelled", "reversePending", "reversed", "requiresRecovery") |
+| deviceOperationId | String |  |  |  | ID операции устройства для сверки и идемпотентного повтора (макс. 200) |
+| providerReference | String |  |  |  | Ссылка провайдера на финансовую операцию (макс. 200) |
+| correlationId | String |  |  |  | Сквозной ID корреляции с внешним контуром (макс. 200) |
+| errorCode | String |  |  |  | Нормализованный код однозначной ошибки (макс. 80) |
+| recoveryCode | String |  |  |  | Нормализованная причина, по которой нужна сверка/восстановление (макс. 80) |
+| compensatesAttemptId | ObjectId |  |  | `pos:paymentAttempt` | Исходная попытка, которую компенсирует отдельная реверсирующая попытка (нет поля для отображения) |
+| startedAt | Date | * |  |  | Время фиксации намерения до обращения к устройству |
+| paidAt | Date |  |  |  | Время подтверждённой полной оплаты; после заполнения неизменяемо |
+| completedAt | Date |  |  |  | Время получения конечного результата текущей операции |
+
+Правила финансовой согласованности:
+
+- `partiallyPaid` означает `0 < capturedAmount < amount` внутри одной попытки;
+- `paid` означает `capturedAmount = amount` и заполненный `paidAt`;
+- при неясном результате статус попытки — `requiresRecovery`, финансовый статус чека — `pending`;
+- `failed` после неясного результата означает подтверждённое отсутствие платежа либо подтверждённый реверс;
+- при реверсе исходные `capturedAmount`, `paidAt` и ссылки на операцию провайдера сохраняются;
+- итоговая запись `pos:receiptPayment`, связанная с попыткой, соответствует подтверждённой оплате в статусе `paid`.
+
+**Индексы:**
+
+- `{ attemptId: 1 }` (unique)
+- `{ terminalId: 1, idempotencyKey: 1 }` (unique)
+- `{ scoSessionId: 1, startedAt: -1 }` (sparse)
+- `{ orderId: 1, status: 1 }`
+- `{ receiptId: 1 }` (sparse)
+- `{ providerReference: 1 }` (sparse)
+- `{ status: 1, updatedAt: 1 }`
+
+## pos:priceList
+
+Источник цен на товары в заданный период; используется при расчете цен в чеке и, при необходимости, задает иерархию групп для навигации в POS/SCO. Также может использоваться как опубликованное меню или опубликованный ассортимент для сценариев предзаказа и выдачи.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| internalCode | String |  |  |  | Внутренний код для интеграции (макс. 50) |
+| name | String | * |  |  | Наименование (макс. 200) |
+| priceListTypeId | ObjectId | * |  | `pos:priceListType` | Тип прайс-листа (поле для отображения: name) |
+| servicePointId | ObjectId |  |  | `pos:servicePoint` | Точка обслуживания/выдачи, для которой действует прайс-лист (поле для отображения: name) |
+| fromDate | Date | * |  |  | Дата начала |
+| toDate | Date |  |  |  | Дата окончания (>= fromDate); отсутствие = бессрочно |
+| publicationStatus | String |  |  |  | Статус публикации для сценариев предзаказа (enum: "draft", "published", "archived") |
+| publishedAt | Date |  |  |  | Дата и время публикации |
+| orderAheadCutoff | Date |  |  |  | Дата и время закрытия приема предзаказов по данному прайс-листу |
+| navigationHierarchyId | ObjectId |  |  | `sys-ref:GroupHierarchy` | Иерархия групп, используемая для навигации и отображения товаров (поле для отображения: name) |
+| navigationMode | String |  |  |  | Режим отображения ассортимента: `tree` или `flat` |
+| disabled | Boolean |  |  |  | Признак деактивации |
+
+**Индексы:**
+
+- `{ name: 1 }`
+- `{ fromDate: 1, toDate: 1 }`
+- `{ servicePointId: 1 }` (sparse)
+- `{ navigationHierarchyId: 1 }` (sparse)
+- `{ servicePointId: 1, internalCode: 1 }` (unique partial: `{ servicePointId: { $type: "objectId" }, internalCode: { $type: "string" } }`)
+- `{ internalCode: 1 }` (unique partial: `{ internalCode: { $type: "string" }, servicePointId: null }`)
+
+## pos:priceListLine
+
+Позиция прайс-листа с товаром и ценой.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| internalCode | String |  |  |  | Внутренний код для интеграции (макс. 50); уникален в рамках прайс-листа |
+| priceListId | ObjectId | * |  | `pos:priceList` | Ссылка на прайс-лист (поле для отображения: name) |
+| goodId | ObjectId | * |  | `sys-ref:Good` | Товар (поле для отображения: name) |
+| departmentId | ObjectId |  |  | `sys-ref:Department` | Подразделение, для которого действует цена (поле для отображения: name) |
+| price | Number | * |  |  | Цена (>= 0) |
+| quantity | Number |  |  |  | Снимок количества товара по данным внешнего учёта (≥ 0) |
+| orderLimitQuantity | Number |  |  |  | Максимальное количество, доступное к предзаказу/резерву по данной позиции (>= 0) |
+| vat | Number |  |  |  | НДС |
+| disabled | Boolean |  |  |  | Деактивация |
+
+**Индексы:**
+
+- `{ priceListId: 1, disabled: 1 }`
+- `{ goodId: 1, priceListId: 1 }`
+- `{ priceListId: 1, goodId: 1, departmentId: 1 }` (unique partial: `{ departmentId: { $type: "objectId" } }`)
+- `{ priceListId: 1, internalCode: 1 }` (unique partial: `{ internalCode: { $type: "string" } }`)
+
+## pos:priceListType
+
+Классификатор режимов прайс-листов (обычный, акционный и т.д.) для выбора правил ценообразования.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| internalCode | String |  |  |  | Внутренний код для интеграции (макс. 50) |
+| name | String | * | * |  | Наименование (макс. 100) |
+| disabled | Boolean |  |  |  | Признак деактивации |
+
+
+**Индексы:**
+
+- `{ name: 1 }` (unique)
+- `{ internalCode: 1 }` (unique partial: `{ internalCode: { $type: "string" } }`)
+
+## pos:paymentForm
+
+Базовая форма расчета (наличные/безнал и т.д.); родительская классификация для типов оплат.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| sortNumber | Number | * |  |  | Порядковый номер (>= 1) |
+| name | String | * |  |  | Наименование |
+| disabled | Boolean |  |  |  | Признак деактивации |
+
+
+**Индексы:**
+
+- `{ sortNumber: 1 }` (unique)
+
+## pos:paymentType
+
+Конкретный тип оплаты, применяемый в чеке; задает фискальные и операционные правила платежа.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| paymentFormId | ObjectId | * |  | `pos:paymentForm` | Форма оплаты (поле для отображения: name) |
+| sortNumber | Number | * |  |  | Порядковый номер (>= 1) |
+| name | String | * |  |  | Наименование (макс. 200) |
+| typeCode | String |  |  |  | Код фискализации (макс. 20) |
+| isNonFiscal | Boolean |  |  |  | Нефискальный тип |
+| isAccurateSum | Boolean |  |  |  | Оплата без сдачи |
+| mayCombine | Boolean |  |  |  | Можно комбинировать |
+| disabled | Boolean |  |  |  | Деактивация |
+
+
+**Индексы:**
+
+- `{ paymentFormId: 1, sortNumber: 1 }` (unique)
+
+## pos:userAction
+
+Справочник допустимых действий кассира/оператора; используется для ролей и аудита.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| code | String | * | * |  | Код действия (макс. 50) |
+| name | String | * |  |  | Наименование (макс. 200) |
+| requestPassword | Boolean |  |  |  | Запрашивать ввод пароля перед выполнением |
+| disabled | Boolean |  |  |  | Признак деактивации |
+
+**Индексы:**
+
+- `{ code: 1 }` (unique)
+
+## pos:roleUserAction
+
+Связь роли сотрудника с разрешённым кассовым действием. Каждой паре «роль — действие» соответствует одна запись.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| roleId | ObjectId | * |  | `sys:Role` | Роль сотрудника (поле для отображения: name) |
+| userActionId | ObjectId | * |  | `pos:userAction` | Разрешённое кассовое действие (поле для отображения: name) |
+
+**Индексы:**
+
+- `{ roleId: 1, userActionId: 1 }` (unique)
+- `{ userActionId: 1 }`
+
+## pos:userLog
+
+Неретушируемый журнал фактических действий пользователей на терминале для аудита и расследований (append-only).
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор записи |
+| ul_id | String | * | * |  | Идентификатор для идемпотентной репликации `"{terminalId}:{ULID}"` |
+| userActionId | ObjectId | * |  | `pos:userAction` | Тип действия (поле для отображения: name) |
+| userId | ObjectId | * |  | `sys:User` | Пользователь (поле для отображения: name) |
+| terminalId | ObjectId | * |  | `pos:terminal` | Идентификатор терминала (поле для отображения: name) |
+| receiptId | ObjectId |  |  | `pos:receipt` | Чек (поле для отображения: number) |
+| receiptLineId | ObjectId |  |  | `pos:receiptLine` | Позиция чека (поле для отображения: number) |
+| date | Date | * |  |  | Календарная дата действия без времени |
+| time | String | * |  |  | Время `HH:mm:ss` |
+| wasError | Boolean |  |  |  | Признак ошибки |
+| description | String |  |  |  | Описание (макс. 2000) |
+| createdAt | Date | * |  |  | Время создания записи |
+
+**Индексы:**
+
+- `{ terminalId: 1, createdAt: 1 }`
+- `{ userId: 1, date: 1 }`
+- `{ receiptId: 1 }` (sparse)
+
+## pos:fiscalOperation
+
+Справочник операций фискального регистратора (X/Z-отчеты, фискализация и т.д.).
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| code | String | * | * |  | Код операции (макс. 50) |
+| name | String | * |  |  | Наименование (макс. 200) |
+
+
+**Индексы:**
+
+- `{ code: 1 }` (unique)
+
+## pos:fiscalLog
+
+Неретушируемый журнал вызовов фискальных операций и ошибок ФР (append-only).
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| ul_id | String | * | * |  | Идентификатор для идемпотентной репликации `"{terminalId}:{ULID}"` |
+| fiscalOperationId | ObjectId | * |  | `pos:fiscalOperation` | Тип операции (поле для отображения: name) |
+| userId | ObjectId | * |  | `sys:User` | Кассир (поле для отображения: name) |
+| terminalId | ObjectId | * |  | `pos:terminal` | Идентификатор терминала (поле для отображения: name) |
+| date | Date | * |  |  | Календарная дата операции без времени |
+| time | String | * |  |  | Время `HH:mm:ss` |
+| shiftNumber | String |  |  |  | Номер смены (макс. 20) |
+| wasError | Boolean |  |  |  | Признак ошибки |
+| description | String |  |  |  | Текст ошибки/детали (макс. 2000) |
+| createdAt | Date | * |  |  | Время создания записи |
+
+**Индексы:**
+
+- `{ terminalId: 1, createdAt: 1 }`
+- `{ date: 1 }`
+
+## pos:deviceTransactionCounter
+
+Счётчик транзакций устройств (в первую очередь платежных терминалов, при необходимости и других типов устройств) (append-only).
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| deviceId | ObjectId | * |  | `pos:device` | Устройство (поле для отображения: name) |
+| type | String | * |  |  | Тип транзакции (макс. 80) |
+| terminalCode | String | * |  |  | Код POS-терминала (макс. 20) |
+| shiftNumber | String | * |  |  | Номер смены (макс. 20) |
+| receiptId | ObjectId |  |  | `pos:receipt` | Чек (поле для отображения: number) |
+| transactionNumber | Number | * |  |  | Порядковый номер транзакции на кассе в смену (>= 1, целое; уникален в пределах пары `terminalCode` + `shiftNumber`) |
+| receiptNumber | String |  |  |  | Номер чека платёжного терминала (макс. 60) |
+| date | Date | * |  |  | Календарная дата транзакции без времени |
+| time | String | * |  |  | Время `HH:mm:ss` |
+| pan | String |  |  |  | Номер карты (макс. 20) |
+| currencyId | ObjectId |  |  | `sys-ref:Currency` | Валюта транзакции (поле для отображения: alphabeticCode) |
+| authorizationCode | String |  |  |  | Код авторизации (макс. 20) |
+| responseCode | String |  |  |  | Код авторизации (макс. 8) |
+| transactionAmount | Number |  |  |  | Сумма транзакции, сотые валюты (>= 1, целое) |
+| receiptAnnulment | Boolean |  |  |  | Аннулирование чека |
+
+
+**Индексы:**
+
+- `{ deviceId: 1, date: -1 }`
+- `{ terminalCode: 1, shiftNumber: 1, transactionNumber: 1 }` (unique)
+
+## pos:restaurantHall
+
+План зала общепита с координатами и параметрами столов для обслуживания и бронирования.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| internalCode | String |  |  |  | Внутренний код для интеграции (макс. 50) |
+| name | String | * |  |  | Наименование зала (макс. 200) |
+| servicePointId | ObjectId |  |  | `pos:servicePoint` | Точка обслуживания, к которой относится план зала (поле для отображения: name) |
+| canvasHeight | Number | * |  |  | Высота макета (> 0) |
+| canvasWidth | Number | * |  |  | Ширина макета (> 0) |
+
+
+**Индексы:**
+
+- `{ internalCode: 1 }` (unique partial: `{ internalCode: { $type: "string" } }`)
+- `{ name: 1 }`
+- `{ servicePointId: 1 }` (sparse)
+
+## pos:restaurantTable
+
+Стол в зале ресторана.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| internalCode | String |  |  |  | Внутренний код для интеграции (макс. 50) |
+| restaurantHallId | ObjectId | * |  | `pos:restaurantHall` | Ссылка на зал (поле для отображения: name) |
+| number | String | * |  |  | Номер стола (макс. 50) |
+| colorCode | String |  |  |  | Цвет |
+| shapeCode | String |  |  |  | Форма (enum: "rect", "circle", "ellipse") |
+| top | Number | * |  |  | Позиция сверху |
+| left | Number | * |  |  | Позиция слева |
+| width | Number | * |  |  | Ширина |
+| height | Number | * |  |  | Высота |
+| maxPersonCount | Number | * |  |  | Максимальное количество персон |
+
+**Индексы:**
+
+- `{ internalCode: 1 }` (unique partial: `{ internalCode: { $type: "string" } }`)
+- `{ restaurantHallId: 1, number: 1 }` (unique)
+
+## pos:booking
+
+Бронь гостя/стола на дату и время, включая блокировку слота и связанные авансы.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| tableId | ObjectId |  |  | `pos:restaurantTable` | Стол (поле для отображения: number) |
+| restaurantHallId | ObjectId |  |  | `pos:restaurantHall` | Зал (поле для отображения: name) |
+| receiptId | ObjectId |  |  | `pos:receipt` | Основной чек (поле для отображения: number) |
+| number | String | * |  |  | Номер бронирования (макс. 50) |
+| date | Date | * |  |  | Календарная дата бронирования без времени |
+| time | String | * |  |  | Время `HH:mm` |
+| duration | Number | * |  |  | Длительность в минутах (> 0) |
+| dateBlock | Date | * |  |  | Календарная дата начала блокировки без времени (<= date) |
+| timeBlock | String | * |  |  | Время блокировки `HH:mm` |
+| guestName | String | * |  |  | Имя гостя (макс. 200) |
+| additionalInfo | String |  |  |  | Комментарий (макс. 1000) |
+
+**Индексы:**
+
+- `{ date: 1, time: 1 }`
+- `{ tableId: 1, date: 1 }`
+- `{ number: 1 }`
+
+## pos:bookingAdvance
+
+Аванс по бронированию с чеком и суммой.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| bookingId | ObjectId | * |  | `pos:booking` | Ссылка на бронь (поле для отображения: number) |
+| receiptId | ObjectId | * |  | `pos:receipt` | Чек аванса (поле для отображения: number) |
+| number | String | * |  |  | Номер аванса |
+| sumNCU | Number | * |  |  | Сумма аванса (> 0) |
+
+**Индексы:**
+
+- `{ bookingId: 1 }`
+- `{ number: 1 }`
+
+## pos:receiptOperationCounter
+
+Счетчик операций с чеками в режиме общепита с обслуживанием за столиками.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| receiptId | ObjectId | * |  | `pos:receipt` | Чек (поле для отображения: number) |
+| terminalCode | String | * |  |  | Код POS-терминала (макс. 20) |
+| type | Number | * |  |  | Тип операции (enum: 1, 2, 3, 4, 5; целое): 1-оформление, 2-отмена, 3-коррекция, 4-закрытие, 5-добавление |
+| sumNCU | Number |  |  |  | Сумма операции |
+
+Системные поля `createdBy`, `createdAt`, `updatedBy`, `updatedAt` добавляются по правилу 5.
+
+## pos:scoKioskType
+
+Классификатор типов киосков самообслуживания (SCO/SSK/Scan&Go).
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| name | String | * | * |  | Тип (enum: "SCO", "SSK", "Scan&Go") |
+| description | String |  |  |  | Описание |
+| disabled | Boolean |  |  |  | Деактивация |
+
+**Индексы:**
+
+- `{ name: 1 }` (unique)
+
+## pos:scoKiosk
+
+Конфигурация киоска: режим оборудования, языки и темы, кассир, прайсы и способы оплаты.
+
+```structured-spec
+{
+  "comparisonScope": "full_schema",
+  "invariants": [
+    {
+      "kind": "fieldMembership",
+      "memberField": "defaultLanguage",
+      "setField": "supportedLanguages",
+      "memberCardinality": "scalar"
+    },
+    {
+      "kind": "fieldMembership",
+      "memberField": "defaultTheme",
+      "setField": "supportedThemes",
+      "memberCardinality": "scalar"
+    }
+  ]
+}
+```
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| internalCode | String | * |  |  | Стабильный внутренний код установки для интеграций и отчётов (макс. 50) |
+| name | String | * |  |  | Наименование киоска |
+| scoKioskTypeId | ObjectId | * |  | `pos:scoKioskType` | Тип киоска (поле для отображения: name) |
+| terminalId | ObjectId | * |  | `pos:terminal` | Ссылка на терминал (поле для отображения: name) |
+| serviceUserId | ObjectId |  |  | `sys:User` | Служебная учётная запись кассира установки (поле для отображения: name) |
+| location | String |  |  |  | Расположение (макс. 500) |
+| operationMode | String | * |  |  | Режим оборудования установки (enum: "hardware", "emulation") |
+| defaultLanguage | String | * |  |  | Код языка по ISO 639-1 (2 строчные латинские буквы) |
+| supportedLanguages | [String] | * |  |  | Поддерживаемые коды языков по ISO 639-1 (каждый элемент: 2 строчные латинские буквы) |
+| defaultTheme | String | * |  |  | Тема магазина по умолчанию (enum: "dark", "light") |
+| supportedThemes | [String] | * |  |  | Разрешённые темы; каждый элемент enum: "dark", "light" |
+| priceListBindings | [Object] | * |  |  | Привязки ролей установки к `pos:priceList.internalCode` (структура `pos:scoKiosk.priceListBindings[]`); массив непустой |
+| allowedPaymentTypeIds | [ObjectId] | * |  | `pos:paymentType` | Непустой список разрешённых на этой установке способов оплаты; доступность дополнительно пересекается с политикой и исправным оборудованием (поле для отображения: name) |
+| weightBarcodeLayoutIds | [ObjectId] |  |  | `pos:weightBarcodeLayout` | Разрешённые раскладки весовых этикеток в порядке приоритета (поле для отображения: name) |
+| multiDepotPriceChoice | String |  |  |  | Режим выбора цены по подразделению (enum: "manual", "firstAllowed", по умолчанию "manual") |
+| goodsToleranceMode | Number | * |  |  | Номер базового набора допусков киоска в `pos:scoWeightToleranceBand.mode` (целое ≥ 1, по умолчанию 1) |
+| allowedOwnBagWeightG | Number |  |  |  | Допустимая масса собственного пакета в граммах (целое ≥ 0) |
+| showBagChoiceScreen | Boolean |  |  |  | Признак доступности выбора пакета на киоске |
+| allowRemoteWeightMismatchConfirm | Boolean |  |  |  | Признак разрешённого дистанционного подтверждения расхождения веса или внесения эталона |
+| kioskPolicyId | ObjectId |  |  | `pos:kioskPolicy` | Политика ограничений (поле для отображения: name) |
+| disabled | Boolean |  |  |  | Деактивация |
+
+### Структура вложенного объекта `pos:scoKiosk.priceListBindings[]`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| role | String | * |  |  | Роль прайса внутри установки (макс. 50); уникальна в массиве киоска |
+| priceListInternalCode | String | * |  |  | Код прайса торговой точки терминала, соответствует `pos:priceList.internalCode` (макс. 50) |
+
+**Индексы:**
+
+- `{ internalCode: 1 }` (unique)
+- `{ name: 1 }`
+- `{ terminalId: 1 }`
+
+## pos:customer
+
+Карточка клиента для идентификации, контактов и применения программ лояльности/скидок.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| loyaltyCardNumber | String |  |  |  | Номер карты (макс. 50) |
+| phone | String |  |  |  | Телефон E.164 (макс. 20) |
+| email | String |  |  |  | Email (макс. 254) |
+| name | String |  |  |  | ФИО (макс. 200) |
+| birthDate | Date |  |  |  | Дата рождения (1900-01-01..today) |
+| bonusBalance | Number |  |  |  | Денормализованный баланс (>= 0) |
+| personalDiscountPercent | Number |  |  |  | Персональная скидка 0..100 |
+| registeredAt | Date | * |  |  | Дата регистрации |
+| isLocked | Boolean |  |  |  | Блокировка клиента |
+| lockReason | String |  |  |  | Причина блокировки (макс. 500) |
+| disabled | Boolean |  |  |  | Деактивация |
+
+**Индексы:**
+
+- `{ loyaltyCardNumber: 1 }` (unique, sparse)
+- `{ phone: 1 }` (unique, sparse)
+- `{ email: 1 }` (sparse)
+
+## pos:scoSession
+
+Жизненный цикл покупки на SCO от старта до завершения/отмены с телеметрией и
+ограниченной контрольной точкой восстановления. Финансовая истина остаётся в
+заказе, чеке, оплатах и `pos:paymentAttempt`: сессия не дублирует суммы, ответы
+провайдера или секреты устройств.
+
+```structured-spec
+{
+  "comparisonScope": "full_schema",
+  "invariants": [
+    {
+      "kind": "stateTransition",
+      "stateField": "status",
+      "states": ["active", "completed", "abandoned", "cancelled"],
+      "initial": ["active"],
+      "terminal": ["completed", "abandoned", "cancelled"],
+      "allowedTransitions": [
+        { "from": "active", "to": "completed" },
+        { "from": "active", "to": "abandoned" },
+        { "from": "active", "to": "cancelled" }
+      ]
+    },
+    {
+      "kind": "stateScopedFieldRule",
+      "stateField": "status",
+      "states": ["completed", "abandoned", "cancelled"],
+      "requiredFields": ["finishedAt"],
+      "immutableFields": ["scoKioskId", "terminalId", "customerId", "loyaltyAccountId", "orderId", "receiptId", "language", "theme", "workflowId", "workflowVersion", "workflowState", "stateRevision", "lastActivityAt", "bagMode", "bagBaselineWeightGrams", "bagBaselineRecordedAt", "pendingActionId", "pendingActionType"]
+    },
+    {
+      "kind": "stateScopedFieldRule",
+      "stateField": "status",
+      "states": ["completed"],
+      "requiredFields": ["receiptId"]
+    }
+  ]
+}
+```
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| ul_id | String | * | * |  | Идентификатор для идемпотентной репликации `"{terminalId}:{ULID}"` |
+| scoKioskId | ObjectId | * |  | `pos:scoKiosk` | Киоск (поле для отображения: name) |
+| terminalId | ObjectId | * |  | `pos:terminal` | Терминал (поле для отображения: name) |
+| customerId | ObjectId |  |  | `pos:customer` | Клиент (поле для отображения: name) |
+| loyaltyAccountId | ObjectId |  |  | `pos:loyaltyAccount` | Выбранный счёт лояльности (поле для отображения: cardToken) |
+| orderId | ObjectId |  |  | `pos:order` | Заказ, созданный в рамках SCO-сессии (поле для отображения: number) |
+| receiptId | ObjectId |  |  | `pos:receipt` | Итоговый чек (поле для отображения: number) |
+| language | String | * |  |  | Код языка интерфейса по ISO 639-1 (2 строчные латинские буквы) |
+| theme | String | * |  |  | Тема этой покупки (enum: "dark", "light"); выбирается из `pos:scoKiosk.supportedThemes` |
+| workflowId | String | * |  |  | Стабильный ID сценария, которому принадлежит контрольная точка (макс. 80) |
+| workflowVersion | Number | * |  |  | Версия сценария восстановления (> 0, целое) |
+| workflowState | String | * |  |  | Текущий безопасный шаг сценария (макс. 80) |
+| stateRevision | Number | * |  |  | Монотонная ревизия контрольной точки (> 0, целое), отличная от общей версии записи/команды |
+| lastActivityAt | Date | * |  |  | Последняя подтверждённая активность покупателя или устройства |
+| bagMode | String |  |  |  | Выбор внешней сумки покупателя (enum: "own", "none"); магазинные пакеты остаются обычными строками заказа |
+| bagBaselineWeightGrams | Number |  |  |  | Устойчивый опорный вес контрольной платформы в граммах (>= 0, целое) |
+| bagBaselineRecordedAt | Date |  |  |  | Момент фиксации выбора и опорного веса |
+| pendingActionId | String |  |  |  | Идемпотентный ID незавершённого действия, если оно есть (макс. 100) |
+| pendingActionType | String |  |  |  | Тип незавершённого действия (enum: "packageSelection", "quantity", "marking", "primaryWeight", "baggingWeight", "ageVerification", "assistance", "payment", "fiscalization") |
+| status | String | * |  |  | Статус (enum: "active", "completed", "abandoned", "cancelled") |
+| startedAt | Date | * |  |  | Начало сессии |
+| finishedAt | Date |  |  |  | Окончание сессии |
+| itemsScanned | Number |  |  |  | Кол-во позиций (>= 0, целое) |
+| interventionCount | Number |  |  |  | Кол-во вмешательств (>= 0, целое) |
+
+Правила контрольной точки:
+
+- `theme` должен входить в `pos:scoKiosk.supportedThemes`, а `language` — в
+  `supportedLanguages` того же киоска;
+- `pendingActionId` и `pendingActionType` либо заполнены вместе, либо оба отсутствуют. У завершённой сессии оба поля пусты;
+- при `bagMode = "none"` опорный вес равен нулю, при `bagMode = "own"` он положительный. В обоих случаях задано время измерения `bagBaselineRecordedAt`;
+- `stateRevision` — монотонно возрастающий номер ревизии контрольной точки.
+
+**Индексы:**
+
+- `{ scoKioskId: 1, startedAt: -1 }`
+- `{ status: 1 }`
+- `{ customerId: 1 }` (sparse)
+- `{ loyaltyAccountId: 1 }` (sparse)
+- `{ orderId: 1 }` (sparse)
+
+## pos:scoAssistanceRequest
+
+Запрос помощи хранит текущее состояние, сотрудника и результат рассмотрения. Журнал вмешательств `pos:scoIntervention` содержит отдельные записи о принятых решениях.
+
+```structured-spec
+{
+  "physicalCollection": "pos-scoAssistanceRequest",
+  "comparisonScope": "full_schema",
+  "invariants": [
+    {
+      "kind": "stateTransition",
+      "stateField": "status",
+      "states": ["waiting", "accepted", "resolved", "cancelled"],
+      "initial": ["waiting"],
+      "terminal": ["resolved", "cancelled"],
+      "allowedTransitions": [
+        { "from": "waiting", "to": "accepted" },
+        { "from": "waiting", "to": "resolved" },
+        { "from": "waiting", "to": "cancelled" },
+        { "from": "accepted", "to": "resolved" },
+        { "from": "accepted", "to": "cancelled" }
+      ]
+    },
+    {
+      "kind": "stateScopedFieldRule",
+      "stateField": "status",
+      "states": ["accepted"],
+      "requiredFields": ["acceptedAt", "acceptedByUserId"]
+    },
+    {
+      "kind": "stateScopedFieldRule",
+      "stateField": "status",
+      "states": ["resolved"],
+      "requiredFields": ["resolvedAt", "resolvedByUserId", "resolution"]
+    },
+    {
+      "kind": "stateScopedFieldRule",
+      "stateField": "status",
+      "states": ["cancelled"],
+      "requiredFields": ["cancelledAt"]
+    },
+    {
+      "kind": "stateScopedFieldRule",
+      "stateField": "status",
+      "states": ["resolved", "cancelled"],
+      "immutableFields": ["requestId", "idempotencyKey", "scoSessionId", "scoKioskId", "terminalId", "scoInterventionTypeId", "orderId", "orderLineId", "paymentAttemptId", "operationReference", "cartVersion", "sessionStateRevision", "lineIntent", "weightSnapshot", "requestedAt"]
+    }
+  ]
+}
+```
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| requestId | String | * |  |  | Стабильный публичный ID запроса (макс. 100) |
+| idempotencyKey | String | * |  |  | Ключ повтора команды в пределах терминала (макс. 100) |
+| scoSessionId | ObjectId | * |  | `pos:scoSession` | Сессия (нет поля для отображения) |
+| scoKioskId | ObjectId | * |  | `pos:scoKiosk` | Киоск (поле для отображения: name) |
+| terminalId | ObjectId | * |  | `pos:terminal` | Терминал (поле для отображения: name) |
+| scoInterventionTypeId | ObjectId | * |  | `pos:scoInterventionType` | Нормализованная причина помощи (поле для отображения: name) |
+| orderId | ObjectId |  |  | `pos:order` | Заказ, к которому относится запрос (поле для отображения: number) |
+| orderLineId | ObjectId |  |  | `pos:orderLine` | Строка заказа, если запрос относится к товару до создания чека (поле для отображения: number) |
+| paymentAttemptId | ObjectId |  |  | `pos:paymentAttempt` | Попытка оплаты, если запрос относится к восстановлению денег (нет поля для отображения) |
+| operationReference | String |  |  |  | ID связанного незавершённого действия или серверной команды (макс. 100) |
+| cartVersion | String |  |  |  | Версия серверной корзины в момент запроса (макс. 100) |
+| sessionStateRevision | Number |  |  |  | Ревизия `pos:scoSession.stateRevision` в момент запроса (> 0, целое) |
+| lineIntent | Object |  |  |  | Снимок товара и параметров позиции на момент запроса (структура `pos:scoAssistanceRequest.lineIntent`) |
+| weightSnapshot | Object |  |  |  | Устойчивый снимок ожидаемого и фактического веса (структура `pos:scoAssistanceRequest.weightSnapshot`) |
+| status | String | * |  |  | Статус (enum: "waiting", "accepted", "resolved", "cancelled") |
+| priority | String | * |  |  | Приоритет (enum: "low", "normal", "high", "critical") |
+| requestedAt | Date | * |  |  | Время отправки запроса |
+| acceptedAt | Date |  |  |  | Время принятия сотрудником |
+| acceptedByUserId | ObjectId |  |  | `sys:User` | Сотрудник, принявший запрос (поле для отображения: name) |
+| resolvedAt | Date |  |  |  | Время окончательного решения |
+| resolvedByUserId | ObjectId |  |  | `sys:User` | Сотрудник, принявший решение (поле для отображения: name) |
+| cancelledAt | Date |  |  |  | Время отмены запроса покупателем, сотрудником или системой |
+| cancelledByUserId | ObjectId |  |  | `sys:User` | Сотрудник-инициатор отмены, если отменил человек (поле для отображения: name) |
+| resolution | String |  |  |  | Решение (enum: "approved", "rejected", "overridden", "cancelled") |
+| comment | String |  |  |  | Комментарий или нормализованное пояснение (макс. 1000) |
+
+### Структура вложенного объекта `pos:scoAssistanceRequest.lineIntent`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| goodId | ObjectId | * |  | `sys-ref:Good` | Товар (поле для отображения: name) |
+| priceListLineId | ObjectId |  |  | `pos:priceListLine` | Выбранная строка прайса для позиции (нет поля для отображения) |
+| quantity | Number | * |  |  | Количество > 0 |
+| packageGoodId | ObjectId |  |  | `sys-ref:Good` | Выбранная обязательная упаковка (поле для отображения: name) |
+| markCode | String |  |  |  | Код маркировки, проверяемый сервером (макс. 255) |
+| soldWeightSource | String |  |  |  | Источник продаваемого веса (enum: "weightedBarcode", "primaryScale", "manualLabel") |
+| requiredAge | Number |  |  |  | Возрастной порог в годах (0..150, целое). Ноль в прежних записях означает отсутствие ограничения |
+| candidatePriceListLineIds | [ObjectId] |  |  | `pos:priceListLine` | Варианты строк прайса для товара по подразделениям (нет поля для отображения) |
+| unitExpectedWeightGrams | Number |  |  |  | Эталонная или предложенная эталонная масса единицы товара на момент запроса, граммы (целое ≥ 0) |
+| toleranceGrams | Number |  |  |  | Допуск для единицы товара на момент запроса, граммы (целое ≥ 0) |
+
+### Структура вложенного объекта `pos:scoAssistanceRequest.weightSnapshot`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| deviceId | ObjectId | * |  | `pos:device` | Контрольные весы (поле для отображения: name) |
+| expectedWeightGrams | Number | * |  |  | Ожидаемый вес в граммах (>= 0, целое) |
+| actualWeightGrams | Number | * |  |  | Фактический устойчивый вес в граммах (>= 0, целое) |
+| measuredAt | Date | * |  |  | Время устойчивого измерения |
+| reason | String |  |  |  | Причина расхождения для Assist (enum: `"verify"`, `"drift_light"`, `"drift_heavy"`, макс. 20) |
+
+**Индексы:**
+
+- `{ requestId: 1 }` (unique)
+- `{ terminalId: 1, idempotencyKey: 1 }` (unique)
+- `{ scoSessionId: 1, scoInterventionTypeId: 1 }` (unique partial: `{ resolvedAt: null, cancelledAt: null }`)
+- `{ scoKioskId: 1, status: 1, requestedAt: -1 }`
+- `{ acceptedByUserId: 1, status: 1 }` (sparse)
+
+## pos:scoInterventionType
+
+Классификатор причин и типов вмешательств сотрудника в SCO-сценарии.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| code | String | * | * |  | Код типа вмешательства |
+| name | String | * |  |  | Наименование |
+| description | String |  |  |  | Описание |
+
+**Индексы:**
+
+- `{ code: 1 }` (unique)
+
+## pos:scoIntervention
+
+Неретушируемый журнал вмешательств сотрудника в SCO-сессию с результатом решения (append-only).
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| ul_id | String | * | * |  | Идентификатор для идемпотентной репликации `"{terminalId}:{ULID}"` |
+| scoSessionId | ObjectId | * |  | `pos:scoSession` | Сессия (нет поля для отображения) |
+| scoKioskId | ObjectId | * |  | `pos:scoKiosk` | Киоск (поле для отображения: name) |
+| terminalId | ObjectId | * |  | `pos:terminal` | Терминал (поле для отображения: name) |
+| scoInterventionTypeId | ObjectId | * |  | `pos:scoInterventionType` | Тип вмешательства (поле для отображения: name) |
+| userId | ObjectId | * |  | `sys:User` | Сотрудник (поле для отображения: name) |
+| assistanceRequestId | ObjectId |  |  | `pos:scoAssistanceRequest` | Закрытый этим решением запрос помощи (нет поля для отображения) |
+| orderLineId | ObjectId |  |  | `pos:orderLine` | Позиция заказа до создания чека (поле для отображения: number) |
+| receiptLineId | ObjectId |  |  | `pos:receiptLine` | Позиция чека (поле для отображения: number) |
+| paymentAttemptId | ObjectId |  |  | `pos:paymentAttempt` | Попытка оплаты, к которой относится вмешательство (нет поля для отображения) |
+| operationReference | String |  |  |  | ID связанного серверного действия/команды (макс. 100) |
+| resolution | String | * |  |  | Решение (enum: "approved", "rejected", "overridden", "cancelled") |
+| description | String |  |  |  | Комментарий (макс. 1000) |
+| createdAt | Date | * |  |  | Время создания записи |
+
+
+**Индексы:**
+
+- `{ scoSessionId: 1 }`
+- `{ scoKioskId: 1, createdAt: -1 }`
+- `{ userId: 1, createdAt: -1 }`
+- `{ assistanceRequestId: 1 }` (sparse)
+- `{ orderLineId: 1 }` (sparse)
+- `{ paymentAttemptId: 1 }` (sparse)
+
+## pos:deviceStatus
+
+Неретушируемый журнал состояний и ошибок устройств POS/SCO для health-мониторинга (append-only).
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| ul_id | String | * | * |  | Идентификатор для идемпотентной записи события `"{deviceId}:{ULID}"` |
+| scoKioskId | ObjectId |  |  | `pos:scoKiosk` | Киоск (поле для отображения: name) |
+| deviceId | ObjectId | * |  | `pos:device` | Устройство (поле для отображения: name) |
+| status | String | * |  |  | Статус (enum: "online", "offline", "degraded", "error", "maintenance") |
+| reasonCode | String |  |  |  | Код причины/события (напр. `"paperLow"`, `"cashJam"`, `"coverOpen"`, макс. 80) |
+| errorCode | String |  |  |  | Код ошибки (макс. 50) |
+| errorDescription | String |  |  |  | Описание ошибки (макс. 2000) |
+| checkedAt | Date | * |  |  | Время проверки |
+
+**Индексы:**
+
+- `{ ul_id: 1 }` (unique)
+- `{ scoKioskId: 1, checkedAt: -1 }`
+- `{ deviceId: 1, checkedAt: -1 }`
+- `{ status: 1 }`
+
+## pos:catalogSyncJournal
+
+Долговечный результат одной идемпотентной попытки синхронизации каталога. Запись
+не содержит секрет API-ключа или полное исходное тело каталога.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| requestId | String | * | * |  | Стабильный идентификатор запроса |
+| servicePointId | ObjectId | * |  | `pos:servicePoint` | Точка обслуживания (поле для отображения: name) |
+| requestDigest | String | * |  |  | Отпечаток нормализованного тела для проверки повторов |
+| mode | String | * |  |  | Режим (enum: "full", "upsertAbsolute", "upsertOnly") |
+| status | String | * |  |  | Состояние (enum: "processing", "completed", "failed") |
+| counts | Mixed |  |  |  | Сохранённые счётчики результата; структура намеренно зависит от версии интеграционного ответа |
+| response | Mixed |  |  |  | Сохранённый безопасный ответ для точного повтора; структура намеренно зависит от версии API |
+| startedAt | Date | * |  |  | Начало обработки |
+| completedAt | Date |  |  |  | Завершение обработки |
+
+**Индексы:**
+
+- `{ requestId: 1 }` (unique)
+- `{ servicePointId: 1, startedAt: -1 }`
+- `{ status: 1, startedAt: -1 }`
+
+## pos:catalogSyncLock
+
+Текущая ограниченная по времени блокировка синхронизации одной точки. Истёкшая
+блокировка не подтверждает успех операции и может быть заменена новым запросом.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| servicePointId | ObjectId | * | * | `pos:servicePoint` | Заблокированная точка обслуживания (поле для отображения: name) |
+| requestId | String | * |  |  | Идентификатор выполняемого запроса |
+| requestDigest | String | * |  |  | Отпечаток нормализованного тела запроса |
+| acquiredAt | Date | * |  |  | Время получения блокировки |
+| leaseUntil | Date | * |  |  | Момент окончания lease |
+
+**Индексы:**
+
+- `{ servicePointId: 1 }` (unique)
+- `{ leaseUntil: 1 }` (TTL: 0 seconds)
+
+## pos:salesExportDelivered
+
+Неретушируемый факт того, что внешняя система приняла одну продажу (append-only).
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| saleId | String | * | * |  | ID продажи; значение должно соответствовать уникальному полю `ul_id` сущности `pos:receipt` |
+| receiptId | ObjectId | * |  | `pos:receipt` | Принятый чек (поле для отображения: number) |
+| requestId | String | * |  |  | Запрос, впервые создавший отметку |
+| deliveredAt | Date | * |  |  | Время принятия продажи внешней системой |
+
+**Индексы:**
+
+- `{ saleId: 1 }` (unique)
+- `{ receiptId: 1 }` (unique)
+- `{ requestId: 1 }`
+
+## pos:salesExportMarkJournal
+
+Долговечный результат одного идемпотентного запроса отметки выгруженных продаж.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| requestId | String | * | * |  | Стабильный идентификатор запроса |
+| requestDigest | String | * |  |  | Отпечаток нормализованного тела для проверки повторов |
+| status | String | * |  |  | Состояние (enum: "processing", "completed", "failed") |
+| results | Mixed |  |  |  | Сохранённый поэлементный результат; структура намеренно зависит от версии интеграционного ответа |
+| startedAt | Date | * |  |  | Начало обработки |
+| leaseUntil | Date | * |  |  | Срок блокировки незавершённого запроса |
+| completedAt | Date |  |  |  | Завершение обработки |
+
+**Индексы:**
+
+- `{ requestId: 1 }` (unique)
+- `{ leaseUntil: 1 }` (TTL: 0 seconds)
+- `{ status: 1, startedAt: -1 }`
+
+## Диаграмма связей сущностей ядра
+
+```mermaid
+flowchart LR
+  po["pos:order"] --> sp["pos:servicePoint"] & u["sys:User"] & c["pos:customer"] & pol["pos:orderLine"] & pl["pos:priceList"] & rh["pos:restaurantHall"] & rt["pos:restaurantTable"]
+  rh --> sp
+  rt --> rh
+  r["pos:receipt"] --> po & u["sys:User"] & t["pos:terminal"] & c["pos:customer"] & pt["pos:paymentType"] & rl["pos:receiptLine"] & rp["pos:receiptPayment"]
+  rp --> pa["pos:paymentAttempt"]
+  pa --> ss["pos:scoSession"] & po & r & t & d["pos:device"] & pt
+  pol --> g & pll["pos:priceListLine"]
+  pll --> pl["pos:priceList"]
+  pll --> dep["sys-ref:Department"]
+  pol --> dep
+  rl --> dep
+  t --> dep
+  ts["pos:terminalShift"] --> t & sk["pos:scoKiosk"] & u
+  t --> d["pos:device"] & sp
+  d --> dp["pos:deviceProfile"]
+  pl --> plt["pos:priceListType"] & g & pll & gh["sys-ref:GroupHierarchy"] & sp
+  pt --> pf["pos:paymentForm"]
+  ul["pos:userLog"] --> ua["pos:userAction"] & u & t & r
+  rua["pos:roleUserAction"] --> ua & role["sys:Role"]
+  fl["pos:fiscalLog"] --> fo["pos:fiscalOperation"] & u & t
+  gh --> gg["sys-ref:GoodGroup"] & ggm["sys-ref:GoodGroupMembership"]
+  ggm --> g["sys-ref:Good"] & gg
+  b["pos:booking"] --> rh & r & rt["pos:restaurantTable"] & ba["pos:bookingAdvance"]
+  sk --> skt["pos:scoKioskType"] & t["pos:terminal"] & u & pt & kp["pos:kioskPolicy"]
+  ss --> sk & c & po & r & t
+  ar["pos:scoAssistanceRequest"] --> ss & sk & t & sit["pos:scoInterventionType"] & po & pol & pa & u & d
+  si["pos:scoIntervention"] --> ss & sit & u & t & ar & pol & rl & pa
+  ds["pos:deviceStatus"] --> sk & d
+  csj["pos:catalogSyncJournal"] --> sp
+  csl["pos:catalogSyncLock"] --> sp
+  sed["pos:salesExportDelivered"] --> r
+  roc["pos:receiptOperationCounter"] --> r["pos:receipt"]
+  dtc["pos:deviceTransactionCounter"] --> r["pos:receipt"] & d["pos:device"]
+```
+
+# Структура сущностей POS: скидки, лояльность, аудит, антифрод
+
+**Область:** промо-движок, купоны, gift cards, лояльность, credit, audit/antifraud
+
+## pos:promoCampaign
+
+Верхнеуровневая карточка промо-кампании: область действия, бюджетные лимиты и ссылка на активную версию правил.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| campaignId | String | * | * |  | Бизнес-ID кампании (макс. 50) |
+| name | String | * |  |  | Наименование (макс. 200) |
+| description | String |  |  |  | Описание (макс. 2000) |
+| status | String | * |  |  | Статус (enum: "draft", "published", "paused", "archived") |
+| tags | [String] |  |  |  | Теги (каждый до 50) |
+| channelScope | [String] | * |  |  | Каналы (enum: "cashier", "kiosk", "online", "fuel") |
+| storeScopeIds | [ObjectId] |  |  | `sys-ref:Organization` | Организации, в которых действует кампания (поле для отображения: name) |
+| validity | Object | * |  |  | Период действия (структура `pos:promoCampaign.validity`) |
+| budgets | Object |  |  |  | Лимиты (структура `pos:promoCampaign.budgets`) |
+| currentVersionId | ObjectId |  |  | `pos:promoCampaignVersion` | Текущая версия (поле для отображения: version); у кампании в статусе `draft` может временно отсутствовать |
+| schemaVersion | Number | * |  |  | Версия схемы |
+
+У опубликованной кампании `currentVersionId` ссылается на версию с тем же `campaignId`. У черновика ссылка может отсутствовать.
+
+### Структура вложенного объекта `pos:promoCampaign.validity`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| fromDate | Date | * |  |  | Дата начала действия кампании |
+| toDate | Date | * |  |  | Дата окончания (>= fromDate) |
+| schedule | Object |  |  |  | Расписание внутри периода |
+
+
+### Структура вложенного объекта `pos:promoCampaign.validity.schedule`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| daysOfWeek | [Number] |  |  |  | Дни недели (enum: 1, 2, 3, 4, 5, 6, 7), пусто = все дни |
+| timeWindows | [Object] |  |  |  | Временные окна в течение дня |
+| timezone | String |  |  |  | Часовой пояс IANA (например, `Europe/Moscow`) |
+
+
+### Структура вложенного объекта `pos:promoCampaign.validity.schedule.timeWindows[]`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| from | String | * |  |  | Время начала окна `HH:mm` |
+| to | String | * |  |  | Время окончания окна `HH:mm` (> from) |
+
+
+### Структура вложенного объекта `pos:promoCampaign.budgets`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| maxTotalDiscount | Number |  |  |  | Максимальная общая сумма скидок по кампании |
+| maxUsageCount | Number |  |  |  | Максимум срабатываний кампании |
+| maxUsagePerCustomer | Number |  |  |  | Максимум срабатываний на одного клиента |
+| usedCount | Number |  |  |  | Текущий счетчик срабатываний |
+| usedTotalDiscount | Number |  |  |  | Текущая суммарная предоставленная скидка |
+
+**Индексы:**
+
+- `{ campaignId: 1 }` (unique)
+- `{ status: 1 }`
+- `{ tags: 1 }`
+- `{ "validity.fromDate": 1, "validity.toDate": 1 }`
+
+## pos:promoCampaignVersion
+
+Версионированный снимок конфигурации кампании для публикации, отката и воспроизводимого расчета скидок.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| campaignId | String | * |  |  | Бизнес-ID кампании; значение должно соответствовать уникальному полю `campaignId` сущности `pos:promoCampaign` |
+| version | Number | * |  |  | Номер версии (1,2,3...) |
+| publishedAt | Date |  |  |  | Дата публикации |
+| status | String | * |  |  | Статус (enum: "draft", "published", "rolled_back") |
+| ruleSetIds | [ObjectId] | * |  | `pos:promoRuleSet` | Наборы правил (поле для отображения: name) |
+| stackingPolicy | Object | * |  |  | Политика стэкинга (структура `pos:promoCampaignVersion.stackingPolicy`) |
+| compatibilityMatrix | [Object] |  |  |  | Совместимость классов скидок (структура `pos:promoCampaignVersion.compatibilityMatrix[]`) |
+| mutualExclusionGroups | [Object] |  |  |  | Группы взаимоисключения (структура `pos:promoCampaignVersion.mutualExclusionGroups[]`) |
+| schemaVersion | Number | * |  |  | Версия схемы |
+
+
+### Структура вложенного объекта `pos:promoCampaignVersion.stackingPolicy`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| itemLevel | String | * |  |  | Стэкинг на уровне позиции (enum: "all", "max", "priority", "none") |
+| orderLevel | String | * |  |  | Стэкинг на уровне чека (enum: "all", "max", "priority", "none") |
+| tieBreak | String | * |  |  | Разрешение равных скидок (enum: "bestForCustomer", "bestForMargin", "firstMatch") |
+| alwaysApply | Boolean | * |  |  | Признак принудительного применения |
+
+
+### Структура вложенного объекта `pos:promoCampaignVersion.compatibilityMatrix[]`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| classA | String | * |  |  | Класс скидки A |
+| classB | String | * |  |  | Класс скидки B |
+| mode | String | * |  |  | Режим совместимости (enum: "compatible", "exclusive", "mutualExclusionGroup") |
+
+
+### Структура вложенного объекта `pos:promoCampaignVersion.mutualExclusionGroups[]`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| groupName | String | * |  |  | Имя группы взаимоисключения |
+| ruleSetIds | [ObjectId] | * |  | `pos:promoRuleSet` | Наборы правил в группе (поле для отображения: name) |
+| selectionStrategy | String | * |  |  | Стратегия выбора (enum: "bestForCustomer", "highestPriority") |
+
+
+**Индексы:**
+
+- `{ campaignId: 1, version: -1 }` (unique)
+- `{ publishedAt: -1 }`
+
+## pos:promoRuleSet
+
+Атомарный набор правил промо-движка (условия и эффекты), из которых собираются версии кампаний.
+
+```structured-spec
+{
+  "comparisonScope": "full_schema",
+  "invariants": [
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "conditions[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "orderTotalRange",
+      "requiredOneOf": ["minAmount", "maxAmount"],
+      "optionalFields": ["minAmount", "maxAmount"],
+      "forbidUnlistedFields": true,
+      "note": "At least one order total bound is required."
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "conditions[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "goodGroup",
+      "requiredFields": ["goodGroupIds"],
+      "forbidUnlistedFields": true
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "conditions[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "good",
+      "requiredFields": ["goodIds"],
+      "forbidUnlistedFields": true
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "conditions[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "timeWindow",
+      "requiredOneOf": ["daysOfWeek", "timeFrom", "timeTo"],
+      "optionalFields": ["daysOfWeek", "timeFrom", "timeTo"],
+      "forbidUnlistedFields": true
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "conditions[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "quantity",
+      "requiredOneOf": ["minQty", "maxQty", "nthItem"],
+      "optionalFields": ["minQty", "maxQty", "nthItem"],
+      "forbidUnlistedFields": true
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "conditions[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "customerTier",
+      "requiredFields": ["tier"],
+      "forbidUnlistedFields": true
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "conditions[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "couponRequired",
+      "optionalFields": ["couponBatchId"],
+      "forbidUnlistedFields": true,
+      "note": "Without couponBatchId, any valid coupon satisfies the condition."
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "conditions[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "manualApproval",
+      "optionalFields": ["requiredActionCode"],
+      "forbidUnlistedFields": true,
+      "note": "Without requiredActionCode, any general manual approval is sufficient."
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "conditions[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "campaignTriggered",
+      "requiredFields": ["triggeredByCampaignId"],
+      "forbidUnlistedFields": true
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "conditions[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "customerAttribute",
+      "requiredFields": ["attribute", "operator", "value"],
+      "forbidUnlistedFields": true
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "conditions[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "channel",
+      "requiredFields": ["value"],
+      "optionalFields": ["operator"],
+      "forbidUnlistedFields": true,
+      "note": "If operator is omitted, equality is implied."
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "conditions[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "balanceThreshold",
+      "requiredFields": ["operator", "value"],
+      "forbidUnlistedFields": true
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "effects[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "percentDiscount",
+      "requiredFields": ["percent"],
+      "forbidUnlistedFields": true
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "effects[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "fixedDiscount",
+      "requiredFields": ["amount"],
+      "forbidUnlistedFields": true
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "effects[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "specialPrice",
+      "requiredFields": ["specialPrice"],
+      "forbidUnlistedFields": true
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "effects[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "percentSurcharge",
+      "requiredFields": ["percent"],
+      "forbidUnlistedFields": true
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "effects[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "fixedSurcharge",
+      "requiredFields": ["amount"],
+      "forbidUnlistedFields": true
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "effects[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "freeItem",
+      "requiredFields": ["giftGoodId"],
+      "optionalFields": ["giftQuantity"],
+      "forbidUnlistedFields": true,
+      "note": "If giftQuantity is omitted, one item is granted."
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "effects[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "buyXgetY",
+      "requiredFields": ["giftGoodId", "giftQuantity"],
+      "forbidUnlistedFields": true
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "effects[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "bonusAccrual",
+      "requiredFields": ["points"],
+      "forbidUnlistedFields": true
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "effects[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "bonusDebit",
+      "requiredOneOf": ["points", "maxPoints"],
+      "optionalFields": ["points", "maxPoints"],
+      "forbidUnlistedFields": true
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "effects[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "issueCoupon",
+      "requiredFields": ["couponBatchId"],
+      "forbidUnlistedFields": true
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "effects[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "showNotification",
+      "requiredFields": ["message"],
+      "forbidUnlistedFields": true
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "effects[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "cashierHint",
+      "requiredFields": ["hintText"],
+      "forbidUnlistedFields": true
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "effects[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "printInstruction",
+      "requiredFields": ["printTemplate"],
+      "forbidUnlistedFields": true
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "effects[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "rejectSale",
+      "requiredFields": ["reason"],
+      "forbidUnlistedFields": true
+    },
+    {
+      "kind": "conditionalFieldUsage",
+      "path": "effects[]",
+      "discriminatorField": "type",
+      "discriminatorValue": "ageVerification",
+      "forbidUnlistedFields": true
+    }
+  ]
+}
+```
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| ruleSetId | String | * | * |  | Бизнес-ID правила |
+| name | String | * |  |  | Наименование правила |
+| scope | String | * |  |  | Область применения (enum: "item", "order") |
+| priority | Number | * |  |  | Приоритет (>= 0, целое) |
+| mutualExclusionGroup | String |  |  |  | Группа взаимоисключения |
+| conditions | [Object] | * |  |  | Условия `WHEN` (структура `pos:promoRuleSet.conditions[]`) |
+| effects | [Object] | * |  |  | Эффекты `THEN` (структура `pos:promoRuleSet.effects[]`) |
+| guardrails | Object |  |  |  | Ограничители (структура `pos:promoRuleSet.guardrails`) |
+| schemaVersion | Number | * |  |  | Версия схемы |
+
+
+### Структура вложенного объекта `pos:promoRuleSet.conditions[]`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| type | String | * |  |  | Тип условия (`orderTotalRange`, `goodGroup`, `good`, `timeWindow`, `quantity`, `customerTier`, `couponRequired`, `manualApproval`, `campaignTriggered`, `customerAttribute`, `channel`, `balanceThreshold`) |
+| minAmount | Number |  |  |  | Минимальная сумма чека |
+| maxAmount | Number |  |  |  | Максимальная сумма чека |
+| goodGroupIds | [ObjectId] |  |  | `sys-ref:GoodGroup` | Ограничение по группам товаров (поле для отображения: name) |
+| goodIds | [ObjectId] |  |  | `sys-ref:Good` | Ограничение по товарам (поле для отображения: name) |
+| daysOfWeek | [Number] |  |  |  | Дни недели для `timeWindow` (enum: 1, 2, 3, 4, 5, 6, 7) |
+| timeFrom | String |  |  |  | Начало окна `HH:mm` |
+| timeTo | String |  |  |  | Конец окна `HH:mm` |
+| minQty | Number |  |  |  | Минимальное количество |
+| maxQty | Number |  |  |  | Максимальное количество |
+| nthItem | Number |  |  |  | Каждая N-я единица |
+| tier | String |  |  |  | Требуемый уровень лояльности |
+| couponBatchId | ObjectId |  |  | `pos:couponBatch` | Требуемая серия купонов (поле для отображения: name) |
+| requiredActionCode | String |  |  |  | Код ручного подтверждения |
+| triggeredByCampaignId | String |  |  |  | Бизнес-ID кампании-триггера; значение должно соответствовать уникальному полю `campaignId` сущности `pos:promoCampaign` |
+| attribute | String |  |  |  | Атрибут клиента для сравнения |
+| operator | String |  |  |  | Оператор сравнения |
+| value | Mixed |  |  |  | Значение сравнения |
+
+Если для выбранного `type` поле не указано как обязательное или допустимое в таблице ниже,
+оно не используется и не должно заполняться.
+
+#### Использование полей в `pos:promoRuleSet.conditions[]` по `type`
+
+| `type` | Обязательные поля | Допустимые необязательные поля | Семантика |
+|--------|-------------------|--------------------------------|-----------|
+| `orderTotalRange` | хотя бы одно из `minAmount`, `maxAmount` | второе из пары `minAmount`/`maxAmount` | Ограничение по сумме чека |
+| `goodGroup` | `goodGroupIds` |  | Проверка наличия товаров из указанных групп |
+| `good` | `goodIds` |  | Проверка наличия указанных товаров |
+| `timeWindow` | хотя бы одно из `daysOfWeek`, `timeFrom`, `timeTo` | оставшиеся поля из набора `daysOfWeek`, `timeFrom`, `timeTo` | Ограничение по дню недели и/или временному окну |
+| `quantity` | хотя бы одно из `minQty`, `maxQty`, `nthItem` | оставшиеся поля из набора `minQty`, `maxQty`, `nthItem` | Ограничение по количеству или каждой N-й единице |
+| `customerTier` | `tier` |  | Проверка уровня лояльности |
+| `couponRequired` |  | `couponBatchId` | Если `couponBatchId` не задан, подходит любой валидный купон |
+| `manualApproval` |  | `requiredActionCode` | Если `requiredActionCode` не задан, требуется общее ручное подтверждение |
+| `campaignTriggered` | `triggeredByCampaignId` |  | Срабатывание только после указанной кампании |
+| `customerAttribute` | `attribute`, `operator`, `value` |  | Сравнение произвольного атрибута клиента |
+| `channel` | `value` | `operator` | Проверка канала; при отсутствии `operator` используется сравнение на равенство |
+| `balanceThreshold` | `operator`, `value` |  | Сравнение текущего баланса или бонусов с порогом |
+
+
+### Структура вложенного объекта `pos:promoRuleSet.effects[]`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| type | String | * |  |  | Тип эффекта (`percentDiscount`, `fixedDiscount`, `specialPrice`, `percentSurcharge`, `fixedSurcharge`, `freeItem`, `buyXgetY`, `bonusAccrual`, `bonusDebit`, `issueCoupon`, `showNotification`, `cashierHint`, `printInstruction`, `rejectSale`, `ageVerification`) |
+| percent | Number |  |  |  | Процент скидки/наценки |
+| amount | Number |  |  |  | Фиксированная сумма скидки/наценки |
+| specialPrice | Number |  |  |  | Специальная цена |
+| giftGoodId | ObjectId |  |  | `sys-ref:Good` | Подарочный товар (поле для отображения: name) |
+| giftQuantity | Number |  |  |  | Количество подарка |
+| points | Number |  |  |  | Количество начисляемых баллов |
+| maxPoints | Number |  |  |  | Максимум списываемых баллов |
+| couponBatchId | ObjectId |  |  | `pos:couponBatch` | Серия выдаваемого купона (поле для отображения: name) |
+| message | String |  |  |  | Текст уведомления |
+| hintText | String |  |  |  | Подсказка кассиру |
+| printTemplate | String |  |  |  | Шаблон печати |
+| reason | String |  |  |  | Причина запрета продажи |
+
+Если для выбранного `type` поле не указано как обязательное или допустимое в таблице ниже,
+оно не используется и не должно заполняться.
+
+#### Использование полей в `pos:promoRuleSet.effects[]` по `type`
+
+| `type` | Обязательные поля | Допустимые необязательные поля | Семантика |
+|--------|-------------------|--------------------------------|-----------|
+| `percentDiscount` | `percent` |  | Процентная скидка |
+| `fixedDiscount` | `amount` |  | Фиксированная скидка |
+| `specialPrice` | `specialPrice` |  | Установка специальной цены |
+| `percentSurcharge` | `percent` |  | Процентная наценка |
+| `fixedSurcharge` | `amount` |  | Фиксированная наценка |
+| `freeItem` | `giftGoodId` | `giftQuantity` | Если `giftQuantity` не задано, выдается 1 единица товара |
+| `buyXgetY` | `giftGoodId`, `giftQuantity` |  | Параметр `X` задается условиями, эффект описывает выдачу `Y` |
+| `bonusAccrual` | `points` |  | Начисление баллов |
+| `bonusDebit` | хотя бы одно из `points`, `maxPoints` | второе из пары `points`/`maxPoints` | Списание или ограничение списания баллов |
+| `issueCoupon` | `couponBatchId` |  | Выпуск купона из указанной серии |
+| `showNotification` | `message` |  | Сообщение покупателю |
+| `cashierHint` | `hintText` |  | Подсказка кассиру |
+| `printInstruction` | `printTemplate` |  | Данные для печати |
+| `rejectSale` | `reason` |  | Причина запрета продажи |
+| `ageVerification` |  |  | Требование проверки возраста без дополнительных параметров |
+
+
+### Структура вложенного объекта `pos:promoRuleSet.guardrails`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| minPrice | Number |  |  |  | Минимальная цена после скидки |
+| maxDiscountPercent | Number |  |  |  | Максимальный процент скидки |
+| maxDiscountAmount | Number |  |  |  | Максимальная сумма скидки |
+| excludeGoodIds | [ObjectId] |  |  | `sys-ref:Good` | Исключенные товары (поле для отображения: name) |
+| excludeGoodGroupIds | [ObjectId] |  |  | `sys-ref:GoodGroup` | Исключенные группы (поле для отображения: name) |
+| roundingMode | String |  |  |  | Уровень округления (enum: "line", "receipt", "payment") |
+| roundingPrecision | Number |  |  |  | Точность округления (0..4) |
+
+**Индексы:**
+
+- `{ ruleSetId: 1 }` (unique)
+- `{ scope: 1, priority: -1 }`
+
+## pos:promoSimulation
+
+Результат тестового прогона промо-правил на корзине без влияния на боевые данные (append-only).
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| simulationId | String | * | * |  | ID симуляции |
+| campaignId | String |  |  |  | Бизнес-ID кампании; значение должно соответствовать уникальному полю `campaignId` сущности `pos:promoCampaign` |
+| versionId | ObjectId |  |  | `pos:promoCampaignVersion` | Тестируемая версия (поле для отображения: version) |
+| inputBasket | Object | * |  |  | Вход (структура `pos:promoSimulation.inputBasket`) |
+| resolvedEffects | [Mixed] |  |  |  | Примененные эффекты в нормализованном виде; элемент соответствует одному вычисленному результату `pos:promoRuleSet.effects[]`, структура зависит от типа эффекта и намеренно не фиксирована |
+| rejectedRules | [Object] |  |  |  | Отклоненные правила (структура `pos:promoSimulation.rejectedRules[]`) |
+| conflicts | [String] |  |  |  | Конфликты |
+| explainTrace | [String] |  |  |  | Лог оценки |
+| totals | Object | * |  |  | Итоговые суммы (структура `pos:promoSimulation.totals`) |
+| createdAt | Date | * |  |  | Время создания записи |
+
+
+### Структура вложенного объекта `pos:promoSimulation.inputBasket`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| lines | [Object] | * |  |  | Тестовые позиции корзины |
+| customerId | ObjectId |  |  | `pos:customer` | Тестовый клиент (поле для отображения: name) |
+| channel | String | * |  |  | Канал (enum: "cashier", "kiosk") |
+| couponCodes | [String] |  |  |  | Тестовые купоны |
+
+
+### Структура вложенного объекта `pos:promoSimulation.inputBasket.lines[]`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| goodId | ObjectId | * |  | `sys-ref:Good` | Товар (поле для отображения: name) |
+| quantity | Number | * |  |  | Количество |
+| price | Number | * |  |  | Цена |
+
+
+### Структура вложенного объекта `pos:promoSimulation.rejectedRules[]`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| ruleSetId | ObjectId | * |  | `pos:promoRuleSet` | Отклоненное правило (поле для отображения: name) |
+| reason | String | * |  |  | Причина отклонения |
+
+
+### Структура вложенного объекта `pos:promoSimulation.totals`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| sumWithoutDiscount | Number | * |  |  | Сумма без скидки |
+| sumDiscount | Number | * |  |  | Сумма скидки |
+| sumWithDiscount | Number | * |  |  | Сумма после скидки |
+
+
+**Индексы:**
+
+- `{ simulationId: 1 }` (unique)
+- `{ campaignId: 1, createdAt: -1 }`
+
+## pos:couponBatch
+
+Серия генерации купонов с общими параметрами срока действия и политики использования.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| batchId | String | * | * |  | ID серии |
+| campaignId | String |  |  |  | Бизнес-ID привязанной кампании; значение должно соответствовать уникальному полю `campaignId` сущности `pos:promoCampaign` |
+| name | String | * |  |  | Наименование |
+| prefix | String |  |  |  | Префикс |
+| format | String | * |  |  | Формат: `alphanumeric8/numeric6/custom` |
+| totalCount | Number |  |  |  | План кол-ва |
+| generatedCount | Number | * |  |  | Сгенерировано |
+| validFrom | Date | * |  |  | Начало действия |
+| validTo | Date | * |  |  | Конец действия |
+| usagePolicy | Object | * |  |  | Политика использования (структура `pos:couponBatch.usagePolicy`) |
+
+
+### Структура вложенного объекта `pos:couponBatch.usagePolicy`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| isReusable | Boolean | * |  |  | Многоразовый купон |
+| maxUsesPerCoupon | Number |  |  |  | Максимум применений одного купона |
+| maxUsesPerOrder | Number |  |  |  | Максимум купонов в одном чеке |
+| maxUsesPerCustomer | Number |  |  |  | Максимум применений на клиента |
+| requiresCustomerBinding | Boolean | * |  |  | Требуется привязка к клиенту |
+
+**Индексы:**
+
+- `{ batchId: 1 }` (unique)
+- `{ campaignId: 1 }`
+
+## pos:coupon
+
+Экземпляр купона с кодом, статусом, ограничениями применения и фактическим счетчиком использований.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| code | String | * | * |  | Код купона |
+| codeNormalized | String | * | * |  | Нормализованный код |
+| batchId | String |  |  |  | ID серии; значение должно соответствовать уникальному полю `batchId` сущности `pos:couponBatch` |
+| name | String | * |  |  | Описание |
+| status | String | * |  |  | Статус (enum: "active", "used", "expired", "revoked") |
+| discountType | String | * |  |  | Тип скидки (enum: "percent", "fixed", "freeItem", "bonusAccrual") |
+| discountValue | Number | * |  |  | Значение скидки (>= 0; для `%` 0..100) |
+| minPurchaseSum | Number |  |  |  | Мин. сумма чека (>= 0) |
+| maxUsageCount | Number |  |  |  | Лимит применений (>= 1) |
+| usedCount | Number | * |  |  | Счетчик применений (>= 0) |
+| goodGroupId | ObjectId |  |  | `sys-ref:GoodGroup` | Ограничение по группе (поле для отображения: name) |
+| goodId | ObjectId |  |  | `sys-ref:Good` | Ограничение по товару (поле для отображения: name) |
+| customerId | ObjectId |  |  | `pos:customer` | Персональный купон (поле для отображения: name) |
+| validFrom | Date | * |  |  | Начало действия |
+| validTo | Date | * |  |  | Конец действия (>= validFrom) |
+| requiresCashierIntervention | Boolean |  |  |  | Требует подтверждение кассира |
+| disabled | Boolean |  |  |  | Деактивация |
+
+
+**Индексы:**
+
+- `{ code: 1 }` (unique)
+- `{ codeNormalized: 1 }` (unique)
+- `{ status: 1, validTo: 1 }`
+- `{ batchId: 1 }`
+- `{ customerId: 1 }` (sparse)
+
+## pos:couponRedemption
+
+Неретушируемый журнал попыток и результатов погашения купонов в чеках (append-only).
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| redemptionId | String | * | * |  | ID погашения |
+| code | String | * |  |  | Код купона; значение должно соответствовать уникальному полю `code` сущности `pos:coupon` |
+| receiptId | ObjectId | * |  | `pos:receipt` | Чек (поле для отображения: number) |
+| terminalId | ObjectId | * |  | `pos:terminal` | Терминал (поле для отображения: name) |
+| userId | ObjectId | * |  | `sys:User` | Кассир (поле для отображения: name) |
+| customerId | ObjectId |  |  | `pos:customer` | Клиент (поле для отображения: name) |
+| approvedById | ObjectId |  |  | `sys:User` | Кто подтвердил (поле для отображения: name) |
+| approvedAmount | Number |  |  |  | Подтвержденная сумма |
+| discountApplied | Number | * |  |  | Фактическая скидка (>= 0) |
+| result | String | * |  |  | Результат (enum: "applied", "rejected", "partial") |
+| rejectionReason | String |  |  |  | Причина отклонения |
+| createdAt | Date | * |  |  | Время создания записи |
+
+
+**Индексы:**
+
+- `{ redemptionId: 1 }` (unique)
+- `{ code: 1, createdAt: -1 }`
+- `{ receiptId: 1 }`
+
+## pos:giftCardProduct
+
+Шаблон продукта подарочной карты/сертификата: номиналы, сроки продажи/погашения и товарные ограничения.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| productId | String | * | * |  | ID типа карты |
+| kind | String | * |  |  | Тип (enum: "certificate", "gift_card") |
+| name | String | * |  |  | Наименование |
+| nominalRules | Object | * |  |  | Номиналы (структура `pos:giftCardProduct.nominalRules`) |
+| salePeriod | Object | * |  |  | Период продажи (структура `pos:giftCardProduct.salePeriod`) |
+| redeemPeriod | Object | * |  |  | Период погашения (структура `pos:giftCardProduct.redeemPeriod`) |
+| allowedGoodGroupIds | [ObjectId] |  |  | `sys-ref:GoodGroup` | Разрешенные группы (поле для отображения: name) |
+| excludedGoodGroupIds | [ObjectId] |  |  | `sys-ref:GoodGroup` | Исключенные группы (поле для отображения: name) |
+| allowedGoodIds | [ObjectId] |  |  | `sys-ref:Good` | Разрешенные товары (поле для отображения: name) |
+| channelRules | [String] |  |  |  | Каналы |
+| usageMode | String | * |  |  | Режим использования (enum: "single", "multiple") |
+| disabled | Boolean |  |  |  | Деактивация |
+| schemaVersion | Number | * |  |  | Версия схемы |
+
+
+### Структура вложенного объекта `pos:giftCardProduct.nominalRules`
+
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| fixedAmounts | [Number] |  |  |  | Фиксированные номиналы |
+| minAmount | Number |  |  |  | Минимальный номинал |
+| maxAmount | Number |  |  |  | Максимальный номинал |
+| allowReload | Boolean |  |  |  | Разрешено пополнение |
+
+
+### Структура вложенного объекта `pos:giftCardProduct.salePeriod`
+
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| fromDate | Date | * |  |  | Начало продажи |
+| toDate | Date | * |  |  | Окончание продажи |
+
+
+### Структура вложенного объекта `pos:giftCardProduct.redeemPeriod`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| daysFromActivation | Number |  |  |  | Срок действия в днях от активации |
+| fixedExpiryDate | Date |  |  |  | Фиксированная дата истечения |
+
+**Индексы:**
+
+- `{ productId: 1 }` (unique)
+
+## pos:giftCard
+
+Экземпляр подарочной карты с жизненным циклом, балансом, сроком действия и владельцем.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| cardNumber | String | * | * |  | Номер карты |
+| cardNumberNormalized | String | * | * |  | Нормализованный номер |
+| productId | String | * |  |  | ID типа карты; значение должно соответствовать уникальному полю `productId` сущности `pos:giftCardProduct` |
+| status | String | * |  |  | Статус (enum: "inactive", "active", "redeemed", "expired", "blocked") |
+| initialAmount | Number | * |  |  | Номинал (> 0) |
+| balance | Number | * |  |  | Баланс (>= 0) |
+| currencyId | ObjectId | * |  | `sys-ref:Currency` | Валюта ISO 4217 (поле для отображения: alphabeticCode) |
+| activatedAt | Date |  |  |  | Дата активации |
+| expiresAt | Date |  |  |  | Дата истечения |
+| ownerCustomerId | ObjectId |  |  | `pos:customer` | Владелец (поле для отображения: name) |
+| purchaseReceiptId | ObjectId |  |  | `pos:receipt` | Чек покупки (поле для отображения: number) |
+
+Системные поля `createdBy`, `createdAt`, `updatedBy`, `updatedAt` добавляются по правилу 5.
+
+**Индексы:**
+
+- `{ cardNumber: 1 }` (unique)
+- `{ cardNumberNormalized: 1 }` (unique)
+- `{ status: 1, expiresAt: 1 }`
+- `{ ownerCustomerId: 1 }` (sparse)
+
+## pos:giftCardLedger
+
+Неретушируемый финансовый журнал операций по подарочной карте с пересчетом остатка (append-only).
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| entryId | String | * | * |  | ID записи |
+| cardNumber | String | * |  |  | Номер карты; значение должно соответствовать уникальному полю `cardNumber` сущности `pos:giftCard` |
+| entryType | String | * |  |  | Тип операции (enum: "issue", "activate", "reload", "redeem", "refund", "expire", "block", "replacement") |
+| amount | Number | * |  |  | Сумма операции |
+| balanceAfter | Number | * |  |  | Баланс после операции (>= 0) |
+| receiptId | ObjectId |  |  | `pos:receipt` | Чек (поле для отображения: number) |
+| terminalId | ObjectId | * |  | `pos:terminal` | Терминал (поле для отображения: name) |
+| userId | ObjectId |  |  | `sys:User` | Оператор (поле для отображения: name) |
+| metadata | Object |  |  |  | Метаданные (структура `pos:giftCardLedger.metadata`) |
+| createdAt | Date | * |  |  | Время создания записи |
+
+
+### Структура вложенного объекта `pos:giftCardLedger.metadata`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| reason | String |  |  |  | Причина операции (например, `refund`, `block`) |
+| replacementCardNumber | String |  |  |  | Номер карты-замены |
+
+**Индексы:**
+
+- `{ entryId: 1 }` (unique)
+- `{ cardNumber: 1, createdAt: -1 }`
+- `{ receiptId: 1 }`
+
+## pos:loyaltyProgram
+
+Конфигурация программы лояльности: тип программы, правила начисления/списания и тировая логика.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| programId | String | * | * |  | Бизнес-ID программы |
+| name | String | * |  |  | Наименование |
+| programType | String | * |  |  | Тип программы (enum: "discount", "accumulative", "monthly", "bonus") |
+| isActive | Boolean | * |  |  | Активность |
+| tierConfig | Object | * |  |  | Конфигурация тиров (структура `pos:loyaltyProgram.tierConfig`) |
+| accrualConfig | Object |  |  |  | Правила начисления (структура `pos:loyaltyProgram.accrualConfig`) |
+| redeemConfig | Object |  |  |  | Правила списания (структура `pos:loyaltyProgram.redeemConfig`) |
+| channelScope | [String] |  |  |  | Ограничения по каналам |
+| schemaVersion | Number | * |  |  | Версия схемы |
+
+
+### Структура вложенного объекта `pos:loyaltyProgram.tierConfig`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| tiers | [Object] | * |  |  | Уровни программы |
+| recalcPeriod | String | * |  |  | Период пересчета (enum: "lifetime", "month", "quarter", "year", "rolling30d") |
+| noDowngradePolicy | Boolean |  |  |  | Глобальный запрет понижения уровня; при `true` флаги `tiers[].canDowngrade` игнорируются |
+
+
+### Структура вложенного объекта `pos:loyaltyProgram.tierConfig.tiers[]`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| name | String | * |  |  | Наименование уровня |
+| thresholdAmount | Number | * |  |  | Порог оборота/визитов |
+| discountPercent | Number | * |  |  | Скидка уровня (0..100) |
+| bonusMultiplier | Number |  |  |  | Множитель начисления бонусов |
+| canDowngrade | Boolean |  |  |  | Разрешено понижение для данного уровня; учитывается только когда `noDowngradePolicy` не включен |
+
+### Структура вложенного объекта `pos:loyaltyProgram.accrualConfig`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| accrualType | String |  |  |  | Тип начисления (enum: "spend", "visit", "item", "category") |
+| pointsPerUnit | Number |  |  |  | Баллов за единицу |
+| unit | Number |  |  |  | Единица расчета |
+| includedGoodGroupIds | [ObjectId] |  |  | `sys-ref:GoodGroup` | Включенные группы (поле для отображения: name) |
+| excludedGoodGroupIds | [ObjectId] |  |  | `sys-ref:GoodGroup` | Исключенные группы (поле для отображения: name) |
+| includedGoodIds | [ObjectId] |  |  | `sys-ref:Good` | Включенные товары (поле для отображения: name) |
+| excludedGoodIds | [ObjectId] |  |  | `sys-ref:Good` | Исключенные товары (поле для отображения: name) |
+
+### Структура вложенного объекта `pos:loyaltyProgram.redeemConfig`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| pointValue | Number |  |  |  | Стоимость 1 балла |
+| minBalance | Number |  |  |  | Минимальный баланс для списания |
+| maxRedeemPercent | Number |  |  |  | Максимальный процент чека к оплате баллами |
+| maxRedeemAmount | Number |  |  |  | Максимальная сумма списания |
+| redeemScope | String |  |  |  | Область списания (enum: "order", "item") |
+| allowOnKiosk | Boolean |  |  |  | Разрешено списание на SCO |
+| offlinePolicy | String |  |  |  | Политика офлайн (enum: "deny", "earnOnly", "limitedRedeem") |
+
+**Индексы:**
+
+- `{ programId: 1 }` (unique)
+- `{ programType: 1, isActive: 1 }`
+
+## pos:loyaltyAccount
+
+Персональный счет клиента в программе лояльности с текущим статусом, тиром и накопленными метриками.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| accountId | String | * | * |  | ID аккаунта |
+| customerId | ObjectId | * |  | `pos:customer` | Клиент (поле для отображения: name) |
+| programId | String | * |  |  | ID программы; значение должно соответствовать уникальному полю `programId` сущности `pos:loyaltyProgram` |
+| cardToken | String |  |  |  | Токен/номер карты |
+| phone | String |  |  |  | Телефон |
+| status | String | * |  |  | `active \| frozen \| closed` |
+| currentTier | String |  |  |  | Текущий тир |
+| currentBalance | Number |  |  |  | Баланс баллов |
+| lifetimeTurnover | Number |  |  |  | Оборот за все время |
+| periodTurnover | Number |  |  |  | Оборот периода |
+| periodStart | Date |  |  |  | Начало периода |
+| visitCount | Number |  |  |  | Число визитов |
+| lastVisitAt | Date |  |  |  | Дата последнего визита |
+| personalDiscountOverride | Number |  |  |  | Персональный override (%) |
+
+**Индексы:**
+
+- `{ accountId: 1 }` (unique)
+- `{ customerId: 1, programId: 1 }` (unique)
+- `{ cardToken: 1 }` (unique, sparse)
+- `{ phone: 1 }` (sparse)
+
+## pos:loyaltyLedger
+
+Неретушируемый журнал движений баллов/сумм по счету лояльности, включая офлайн-операции (append-only).
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| entryId | String | * | * |  | ID записи |
+| accountId | String | * |  |  | ID аккаунта; значение должно соответствовать уникальному полю `accountId` сущности `pos:loyaltyAccount` |
+| entryType | String | * |  |  | `accrual \| redeem \| reversal \| adjustment \| tierChange \| expiration` |
+| amount | Number |  |  |  | Денежная сумма (>= 0) |
+| points | Number |  |  |  | Баллы (+/-) |
+| balanceAfter | Number | * |  |  | Баланс после операции (>= 0) |
+| receiptId | ObjectId |  |  | `pos:receipt` | Чек (поле для отображения: number) |
+| campaignId | String |  |  |  | Бизнес-ID кампании-источника; значение должно соответствовать уникальному полю `campaignId` сущности `pos:promoCampaign` |
+| terminalId | ObjectId | * |  | `pos:terminal` | Терминал (поле для отображения: name) |
+| reasonCode | String |  |  |  | Код причины; значение должно соответствовать уникальному полю `code` сущности `pos:reasonCode` |
+| offlineMode | Boolean |  |  |  | Выполнено офлайн |
+| metadata | Object |  |  |  | Метаданные (структура `pos:loyaltyLedger.metadata`) |
+| createdAt | Date | * |  |  | Время создания записи |
+
+
+### Структура вложенного объекта `pos:loyaltyLedger.metadata`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| previousTier | String |  |  |  | Предыдущий уровень (для `tierChange`) |
+| newTier | String |  |  |  | Новый уровень (для `tierChange`) |
+| reversedEntryId | String |  |  |  | Идентификатор реверсируемой записи |
+
+**Индексы:**
+
+- `{ entryId: 1 }` (unique)
+- `{ accountId: 1, createdAt: -1 }`
+- `{ receiptId: 1 }`
+- `{ terminalId: 1, createdAt: 1 }`
+
+## pos:loyaltyPeriodSnapshot
+
+Периодический снимок оборотов и расчетного тира для пересчета условий программы лояльности (append-only).
+
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| snapshotId | String | * | * |  | ID снимка |
+| accountId | String | * |  |  | ID аккаунта; значение должно соответствовать уникальному полю `accountId` сущности `pos:loyaltyAccount` |
+| period | String | * |  |  | Период (`YYYY-MM`, `YYYY-QN`) |
+| turnover | Number | * |  |  | Оборот периода |
+| visitCount | Number |  |  |  | Визиты |
+| calculatedTier | String | * |  |  | Расчетный тир |
+| previousTier | String |  |  |  | Предыдущий тир |
+| processedAt | Date | * |  |  | Дата обработки |
+
+**Индексы:**
+
+- `{ accountId: 1, period: 1 }` (unique)
+- `{ period: 1 }`
+
+## pos:employeeCreditAccount
+
+Кредитный счет сотрудника с лимитом и доступным остатком для покупок в POS.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| accountId | String | * | * |  | ID кредитного счета |
+| employeeId | ObjectId | * |  | `sys:User` | Сотрудник (поле для отображения: name) |
+| limitAmount | Number | * |  |  | Лимит (> 0) |
+| availableAmount | Number | * |  |  | Доступно (>= 0) |
+| currencyId | ObjectId | * |  | `sys-ref:Currency` | Валюта (поле для отображения: alphabeticCode) |
+| status | String | * |  |  | `active \| frozen \| closed` |
+| syncState | String |  |  |  | `synced \| pending \| failed` |
+
+**Индексы:**
+
+- `{ accountId: 1 }` (unique)
+- `{ employeeId: 1 }` (unique)
+
+## pos:employeeCreditLedger
+
+Неретушируемый журнал операций по кредитному счету сотрудника (начисления, списания, корректировки) (append-only).
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| entryId | String | * | * |  | ID записи |
+| accountId | String | * |  |  | ID кредитного счета; значение должно соответствовать уникальному полю `accountId` сущности `pos:employeeCreditAccount` |
+| entryType | String | * |  |  | `charge \| replenish \| adjustment \| reversal` |
+| amount | Number | * |  |  | Сумма (+/-) |
+| balanceAfter | Number | * |  |  | Баланс после операции |
+| receiptId | ObjectId |  |  | `pos:receipt` | Связанный чек (поле для отображения: number) |
+| terminalId | ObjectId | * |  | `pos:terminal` | Терминал (поле для отображения: name) |
+| userId | ObjectId |  |  | `sys:User` | Оператор (поле для отображения: name) |
+| reasonCode | String |  |  |  | Код причины; значение должно соответствовать уникальному полю `code` сущности `pos:reasonCode` |
+| createdAt | Date | * |  |  | Время создания записи |
+
+**Индексы:**
+
+- `{ entryId: 1 }` (unique)
+- `{ accountId: 1, createdAt: -1 }`
+
+## pos:promotionEvaluation
+
+Неретушируемый трассировочный результат расчета промо-правил по конкретному чеку (append-only).
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| evaluationId | String | * | * |  | ID оценки |
+| receiptId | ObjectId | * |  | `pos:receipt` | Чек (поле для отображения: number) |
+| terminalId | ObjectId | * |  | `pos:terminal` | Терминал (поле для отображения: name) |
+| channel | String | * |  |  | `cashier \| kiosk \| online` |
+| inputContext | Object | * |  |  | Входные данные оценки (структура `pos:promotionEvaluation.inputContext`) |
+| appliedRules | [Object] |  |  |  | Примененные правила (структура `pos:promotionEvaluation.appliedRules[]`) |
+| rejectedRules | [Object] |  |  |  | Отклоненные правила (структура `pos:promotionEvaluation.rejectedRules[]`) |
+| explain | [String] |  |  |  | Explain-трейс |
+| guardrailsApplied | [Object] |  |  |  | Сработавшие ограничители (структура `pos:promotionEvaluation.guardrailsApplied[]`) |
+| totals | Object | * |  |  | Итоговые суммы и бонусы (структура `pos:promotionEvaluation.totals`) |
+| createdAt | Date | * |  |  | Время создания записи |
+
+
+### Структура вложенного объекта `pos:promotionEvaluation.inputContext`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| lineCount | Number | * |  |  | Количество позиций |
+| totalAmount | Number | * |  |  | Сумма до скидок |
+| customerId | ObjectId |  |  | `pos:customer` | Клиент (поле для отображения: name) |
+| customerTier | String |  |  |  | Уровень лояльности |
+| couponCodes | [String] |  |  |  | Введенные купоны |
+| paymentTypes | [String] |  |  |  | Выбранные типы оплаты |
+| evaluatedAt | Date | * |  |  | Время оценки |
+
+
+### Структура вложенного объекта `pos:promotionEvaluation.appliedRules[]`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| ruleSetId | ObjectId | * |  | `pos:promoRuleSet` | Примененное правило (поле для отображения: name) |
+| campaignId | String | * |  |  | Бизнес-ID кампании-источника; значение должно соответствовать уникальному полю `campaignId` сущности `pos:promoCampaign` |
+| effects | [Mixed] |  |  |  | Примененные эффекты правила; структура элемента зависит от типа эффекта и намеренно не фиксирована |
+| discountAmount | Number | * |  |  | Сумма скидки от правила |
+
+
+### Структура вложенного объекта `pos:promotionEvaluation.rejectedRules[]`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| ruleSetId | ObjectId | * |  | `pos:promoRuleSet` | Отклоненное правило (поле для отображения: name) |
+| campaignId | String | * |  |  | Бизнес-ID кампании-источника; значение должно соответствовать уникальному полю `campaignId` сущности `pos:promoCampaign` |
+| reason | String | * |  |  | Причина отклонения |
+| failedCondition | String |  |  |  | Условие, которое не прошло |
+
+
+### Структура вложенного объекта `pos:promotionEvaluation.guardrailsApplied[]`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| ruleSetId | ObjectId | * |  | `pos:promoRuleSet` | Правило, где сработал ограничитель (поле для отображения: name) |
+| guardrailType | String | * |  |  | Тип ограничителя (`minPrice`, `maxDiscountPercent`, `maxDiscountAmount`) |
+| originalValue | Number | * |  |  | Исходное значение скидки |
+| adjustedValue | Number | * |  |  | Значение после корректировки |
+
+
+### Структура вложенного объекта `pos:promotionEvaluation.totals`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| sumWithoutDiscount | Number | * |  |  | Сумма без скидки |
+| sumDiscount | Number | * |  |  | Сумма скидки |
+| sumWithDiscount | Number | * |  |  | Сумма после скидки |
+| bonusAccrued | Number |  |  |  | Начисленные баллы |
+| bonusRedeemed | Number |  |  |  | Списанные баллы |
+
+**Индексы:**
+
+- `{ evaluationId: 1 }` (unique)
+- `{ receiptId: 1 }`
+- `{ terminalId: 1, createdAt: -1 }`
+- `{ createdAt: -1 }`
+
+## pos:kioskPolicy
+
+Политика поведения киоска самообслуживания: разрешенные действия, запреты и сценарии supervisor override.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| policyId | String | * | * |  | ID политики |
+| name | String | * |  |  | Наименование |
+| allowedActions | [String] | * |  |  | Разрешенные действия |
+| forbiddenActions | [String] |  |  |  | Запрещенные действия |
+| requireSupervisorFor | [String] |  |  |  | Требуется supervisor override |
+| rewardFlowConfig | Object |  |  |  | Настройки лояльности на киоске (структура `pos:kioskPolicy.rewardFlowConfig`) |
+| scoRuntimeConfig | Object |  |  |  | Типизированные длительности и правила исполнения SCO (структура `pos:kioskPolicy.scoRuntimeConfig`) |
+| schemaVersion | Number | * |  |  | Версия схемы |
+
+### Структура вложенного объекта `pos:kioskPolicy.rewardFlowConfig`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| allowSignup | Boolean |  |  |  | Разрешена регистрация нового клиента на киоске |
+| allowRedemption | Boolean |  |  |  | Разрешено списание баллов |
+| maxRedeemOnKiosk | Number |  |  |  | Максимальная сумма списания на киоске |
+| showRewardsAt | String |  |  |  | Когда показывать награды: `beforeCheckout \| afterScan \| atPayment` |
+| maxRewardsPerTransaction | Number |  |  |  | Максимум наград за транзакцию |
+
+### Структура вложенного объекта `pos:kioskPolicy.scoRuntimeConfig`
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| idleWarningSeconds | Number |  |  |  | Секунд без подтверждённой активности до предупреждения (> 0, целое) |
+| idleCountdownSeconds | Number |  |  |  | Длительность обратного отсчёта после предупреждения (> 0, целое) |
+| takeGoodsTimeoutSeconds | Number |  |  |  | Сколько ждать освобождения контрольной платформы после завершения (> 0, целое) |
+| deviceResponseTimeoutSeconds | Number |  |  |  | Предельное ожидание одного ответа устройства до перехода к ошибке/сверке (> 0, целое) |
+| paymentRecoveryPollSeconds | Number |  |  |  | Интервал безопасной повторной сверки неясной оплаты (> 0, целое) |
+| stableWeightMilliseconds | Number |  |  |  | Минимальное время устойчивого показания весов (> 0, целое) |
+| emptyWeightThresholdGrams | Number |  |  |  | Максимальный вес, считающийся устойчивым нулём (>= 0, целое) |
+| baggingScaleUnavailableAction | String |  |  |  | Поведение при недоступных контрольных весах (enum: "block", "requireStaff"); безопасное значение — `block` |
+| occupiedBaggingTimeoutAction | String |  |  |  | Поведение при длительно занятой платформе (enum: "keepBlocked", "requireStaff") |
+| mergeIdenticalPieceLines | Boolean |  |  |  | Признак объединения обычных штучных позиций одного товара с одинаковыми ценовыми условиями. Относится к позициям без маркировки и без связи с упаковкой |
+| allowMixedPayment | Boolean |  |  |  | Разрешить несколько способов оплаты одного чека |
+| allowAgeOverride | Boolean |  |  |  | Разрешить сотруднику принять решение по возрасту |
+| allowWeightOverride | Boolean |  |  |  | Разрешить сотруднику принять расхождение контрольного веса |
+| requireStaffForAgeVerification | Boolean |  |  |  | Возрастное ограничение всегда требует серверно авторизованного сотрудника |
+| requireStaffForWeightOverride | Boolean |  |  |  | Принятие расхождения веса требует серверно авторизованного сотрудника |
+| requireStaffForLineRemoval | Boolean |  |  |  | Удаление строки требует серверно авторизованного сотрудника |
+| requireStaffForPurchaseCancellation | Boolean |  |  |  | Отмена покупки требует серверно авторизованного сотрудника |
+| allowedPowerActions | [String] |  |  |  | Разрешённые служебные действия; каждый элемент enum: "restart", "shutdown" |
+| allowedReportActions | [String] |  |  |  | Разрешённые отчёты; каждый элемент enum: "xReport", "zReport" |
+
+**Индексы:**
+
+- `{ policyId: 1 }` (unique)
+
+## pos:reasonCode
+
+Справочник нормализованных причин для скидок, отмен, возвратов, корректировок и override-операций.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| code | String | * | * |  | Код причины (макс. 50) |
+| label | String | * |  |  | Наименование (макс. 200) |
+| category | String | * |  |  | `discount/void/return/adjustment/override` |
+| requiresComment | Boolean |  |  |  | Обязательный комментарий |
+| disabled | Boolean |  |  |  | Деактивация |
+
+**Индексы:**
+
+- `{ code: 1 }` (unique)
+- `{ category: 1 }`
+
+## pos:auditEvent
+
+Неретушируемый журнал аудита критичных действий с контекстом до/после и подтверждением полномочий (append-only).
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| eventId | String | * | * |  | ID события |
+| actorId | ObjectId | * |  | `sys:User` | Кто выполнил (поле для отображения: name) |
+| actorRole | String | * |  |  | Роль (`cashier/supervisor/admin/system`) |
+| terminalId | ObjectId | * |  | `pos:terminal` | Терминал (поле для отображения: name) |
+| eventType | String | * |  |  | Тип аудита |
+| entityType | String | * |  |  | Тип сущности |
+| entityId | String | * |  |  | Идентификатор сущности |
+| receiptId | ObjectId |  |  | `pos:receipt` | Чек (поле для отображения: number) |
+| reasonCode | String |  |  |  | Код причины; значение должно соответствовать уникальному полю `code` сущности `pos:reasonCode` |
+| comment | String |  |  |  | Комментарий (макс. 2000) |
+| before | Mixed |  |  |  | Состояние сущности до изменения; структура зависит от `entityType` и намеренно не фиксирована |
+| after | Mixed |  |  |  | Состояние сущности после изменения; структура зависит от `entityType` и намеренно не фиксирована |
+| approvedById | ObjectId |  |  | `sys:User` | Подтверждающий (поле для отображения: name) |
+| passcodeUsed | Boolean |  |  |  | Использован passcode |
+| createdAt | Date | * |  |  | Время создания записи |
+
+**Индексы:**
+
+- `{ eventId: 1 }` (unique)
+- `{ entityType: 1, entityId: 1, createdAt: -1 }`
+- `{ actorId: 1, createdAt: -1 }`
+- `{ terminalId: 1, createdAt: 1 }`
+- `{ eventType: 1, createdAt: -1 }`
+
+## pos:fraudLock
+
+Запись временной антифрод-блокировки по ключу сущности (клиент/купон/карта/счет) с TTL и контролем снятия.
+
+| Поле | Тип | Req | Uq | FK | Описание |
+|------|-----|-----|----|----|----------|
+| _id | ObjectId | * | * |  | Идентификатор |
+| lockId | String | * |  |  | ID блокировки |
+| lockType | String | * |  |  | `customer/loyaltyAccount/coupon/giftCard` |
+| lockKey | String | * |  |  | Ключ блокировки |
+| receiptId | ObjectId | * |  | `pos:receipt` | Чек-инициатор (поле для отображения: number) |
+| terminalId | ObjectId | * |  | `pos:terminal` | Терминал (поле для отображения: name) |
+| reason | String |  |  |  | Причина |
+| lockedAt | Date | * |  |  | Время блокировки |
+| expiresAt | Date | * |  |  | TTL-время |
+| releasedAt | Date |  |  |  | Время снятия |
+
+**Индексы:**
+
+- `{ lockType: 1, lockKey: 1 }` (unique partial: `{ releasedAt: null }`)
+- `{ expiresAt: 1 }` (TTL)
+- `{ receiptId: 1 }`
+
+## Диаграмма связей сущностей скидок/лояльности
+
+```mermaid
+flowchart LR
+  pc["pos:promoCampaign"] --> pcv["pos:promoCampaignVersion"]
+  pcv --> prs["pos:promoRuleSet"]
+  ps["pos:promoSimulation"] --> pcv
+
+  cb["pos:couponBatch"] --> pc
+  cpn["pos:coupon"] --> cb & cust["pos:customer"] & g["sys-ref:Good"] & gg["sys-ref:GoodGroup"]
+  cr["pos:couponRedemption"] --> cpn & rcpt["pos:receipt"] & u["sys:User"]
+
+  gc["pos:giftCard"] --> gcp["pos:giftCardProduct"] & cust
+  gcl["pos:giftCardLedger"] --> gc & rcpt
+
+  la["pos:loyaltyAccount"] --> lp["pos:loyaltyProgram"] & cust
+  ll["pos:loyaltyLedger"] --> la & pc & rcpt
+  lps["pos:loyaltyPeriodSnapshot"] --> la
+
+  eca["pos:employeeCreditAccount"] --> u
+  ecl["pos:employeeCreditLedger"] --> eca & rcpt
+
+  pe["pos:promotionEvaluation"] --> rcpt
+  kp["pos:kioskPolicy"] --> sk["pos:scoKiosk"]
+
+  ae["pos:auditEvent"] --> u & rsn["pos:reasonCode"] & rcpt
+  fl["pos:fraudLock"] --> rcpt
+```
