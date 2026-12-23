@@ -5,7 +5,7 @@ import { readBody } from '@/server/http';
 import { parseInput } from '@/server/validation';
 import { editOrder, id, pointSettings } from '@/waiter/contracts';
 import { discountInput, discountPrograms, editPoint, pointView, register, saveDiscount, saveStaff, staff, staffInput } from '@/server/waiter/admin';
-import { deleteDraft, orderView, saveOrder, visibleOrder } from '@/server/waiter/orders';
+import { deleteDraft, openTableOrders, orderView, saveOrder, visibleOrder } from '@/server/waiter/orders';
 import { clearFirst, openOrder, refreshPoint, sendOrder, workspace } from '@/server/waiter/sync';
 import { actorFor, calendarDay, ensureEmployee, oid, pointById, requireAdmin, store, WaiterError } from '@/server/waiter/store';
 
@@ -41,8 +41,9 @@ export async function GET(request: Request) {
       const table = parseInput(id, query.get('table'));
       const surface = await s.tables.findById(table).lean();
       if (!surface || !await s.halls.exists({ _id: surface.restaurantHallId, servicePointId: point._id })) throw new WaiterError('Стол не найден.', 404);
+      const settings = await s.connections.findOne({ pointId: point._id }).select('logicDate').lean();
       const rows = await s.orders.find({ servicePointId: point._id, 'waiterContext.tableId': surface._id,
-        orderStatus: { $in: ['draft', 'active'] }, paymentStatus: { $ne: 'paid' }, fulfillmentStatus: { $ne: 'done' },
+        ...openTableOrders(settings?.logicDate ?? calendarDay()),
         $or: [{ orderMode: 'waiter', employeeId: actor.id }, { orderMode: 'cashier' }],
       }).select('_id').lean();
       const lines = await s.lines.find({ orderId: { $in: rows.map(({ _id }) => _id) }, status: { $ne: 'cancelled' } }).select('orderId goodName quantity').sort({ number: 1 }).lean();

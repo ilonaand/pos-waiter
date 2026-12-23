@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { signOut } from 'next-auth/react';
 import { signOutOnCurrentHost } from '@gdmn/user-profile';
 import { useUserProfile, userProfileAdapter } from '../_components/UserProfileProvider';
-import type { EditOrder, Order, Point, Status, Summary, Table, Workspace } from '@/waiter/contracts';
+import { isOpenOnMap, shiftBusinessDay, type EditOrder, type Order, type Point, type Status, type Summary, type Table, type Workspace } from '@/waiter/contracts';
 import { Administration } from './administration';
 import { command, query } from './client';
 import { fromOrder, OrderEditor, type Draft } from './editor';
@@ -14,7 +14,7 @@ import { Empty, Icon, Modal, shortDate } from './ui';
 type Page = 'map' | 'list';
 type Feedback = { text: string; error?: boolean };
 type Confirm = { title: string; message?: string; action: string; danger?: boolean; run: () => void };
-const blank: Workspace = { day: '', halls: [], tables: [], busy: [], menus: [], groups: [], cards: [], orders: [], openOrderCounts: {} };
+const blank: Workspace = { day: '', halls: [], tables: [], busy: [], menus: [], groups: [], cards: [], orders: [], openOrderCounts: {}, tableOrderTimes: {} };
 export function Waiter({ points: initialPoints, user }: { points: Point[]; user: { name: string; isAdmin: boolean } }) {
   const { snapshot, setSnapshot } = useUserProfile();
   const [theme, setTheme] = useState<'light' | 'dark'>('dark');
@@ -99,9 +99,13 @@ export function Waiter({ points: initialPoints, user }: { points: Point[]; user:
       if (result.message) setFeedback({ text: result.message, error: true });
     });
   }
+  function hasOwnOrderAtSelectedTable() {
+    const yesterday = shiftBusinessDay(data.day, -1);
+    return data.orders.some((order) => order.table === table && order.source === 'mine' && isOpenOnMap(order, data.day, yesterday));
+  }
   function closeOrder(next = page) {
     const close = () => {
-      if (!data.orders.some((order) => order.table === table && order.source === 'mine' && !['done','cancelled'].includes(order.status))) setTable(undefined);
+      if (!hasOwnOrderAtSelectedTable()) setTable(undefined);
       setDraft(undefined); setDirty(false); setPage(next);
     };
     if (dirty) setConfirm({ title: 'Отменить несохранённые правки?', action: 'Отменить правки', danger: true, run: close }); else close();
@@ -157,7 +161,7 @@ export function Waiter({ points: initialPoints, user }: { points: Point[]; user:
   function selectHall(id: string) {
     if (!pointId) return;
     setHall(id);
-    if (!data.orders.some((order) => order.table === table && order.source === 'mine')) setTable(undefined);
+    if (!hasOwnOrderAtSelectedTable()) setTable(undefined);
     void command('hall', { point: pointId, hall: id }).catch(() => setFeedback({ text: 'Не удалось запомнить выбранный зал.', error: true }));
   }
   function switchTheme() {

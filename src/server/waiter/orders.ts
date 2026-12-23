@@ -1,13 +1,16 @@
 import 'server-only';
 import { randomUUID } from 'node:crypto';
 import type { ClientSession } from 'mongoose';
-import { roundMoney, type EditOrder, type Line, type Order, type Summary } from '@/waiter/contracts';
+import { roundMoney, shiftBusinessDay, type EditOrder, type Line, type Order, type Summary } from '@/waiter/contracts';
 import { discountCards } from './admin';
 import { activeMenu, audit, created, dateField, dayOf, equals, oid, transaction, WaiterError, type Row, type Store, type Actor } from './store';
 
 export const closed = (row: Row) => ['closed','cancelled'].includes(row.orderStatus) || row.paymentStatus === 'paid' || row.fulfillmentStatus === 'done';
 const mine = (row: Row, actor: Actor) => row.orderMode === 'waiter' && equals(row.employeeId, actor.id);
 const open = { orderStatus: { $in: ['draft','active'] }, paymentStatus: { $ne: 'paid' }, fulfillmentStatus: { $ne: 'done' } };
+export function openTableOrders(day: string) {
+  return { ...open, logicDate: { $gte: dateField(shiftBusinessDay(day, -1)), $lt: dateField(shiftBusinessDay(day, 1)) } };
+}
 const editableError = () => new WaiterError('Этот заказ доступен только для просмотра.', 403);
 const inFlight = (exchange?: Row | null) => exchange?.inFlightUntil && exchange.inFlightUntil > new Date();
 export function summary(row: Row, hasAddition: boolean): Summary {
@@ -21,13 +24,18 @@ export async function listOrders(s: Store, actor: Actor, point: Row, day: string
   const tableScope = { servicePointId: point._id, 'waiterContext.tableId': { $in: tables.map(oid) } };
   const [orderRows, counts] = await Promise.all([
     s.orders.find({ ...tableScope, $or: [
-      { logicDate: dateField(day), orderMode: { $in: ['waiter','cashier'] } }, { ...open, orderMode: 'waiter', $or: [{ orderStatus: 'draft' }, { employeeId: actor.id }] },
+      { logicDate: dateField(day), orderMode: { $in: ['waiter','cashier'] } },
+      { ...open, orderMode: 'waiter', employeeId: actor.id },
+      { ...open, orderMode: 'cashier', logicDate: { $lt: dateField(shiftBusinessDay(day, 1)) } },
     ] }).sort({ openedAt: -1, createdAt: -1 }).lean(),
-    s.orders.aggregate<{ _id: Row['_id']; count: number; hasForeignWaiterOrder: number }>([
-      { $match: { ...tableScope, ...open } },
+    s.orders.aggregate<{ _id: Row['_id']; count: number; hasForeignWaiterOrder: number; logicDate: Date; openedAt?: Date }>([
+      { $match: { ...tableScope, ...openTableOrders(day) } },
+      { $sort: { openedAt: -1, createdAt: -1, _id: -1 } },
       { $group: {
         _id: '$waiterContext.tableId',
         count: { $sum: 1 },
+        logicDate: { $first: '$logicDate' },
+        openedAt: { $first: { $ifNull: ['$openedAt', '$createdAt'] } },
         hasForeignWaiterOrder: { $max: { $cond: [
           { $and: [{ $eq: ['$orderMode', 'waiter'] }, { $ne: [{ $ifNull: ['$employeeId', null] }, actor.id] }] },
           1,
@@ -45,7 +53,8 @@ export async function listOrders(s: Store, actor: Actor, point: Row, day: string
   const additions = new Set([...unsentLines, ...confirmedAdditions].map(({ orderId }) => String(orderId)));
   const busy = counts.filter(({ hasForeignWaiterOrder }) => hasForeignWaiterOrder === 1).map(({ _id }) => String(_id));
   const openOrderCounts = Object.fromEntries(counts.map(({ _id, count }) => [String(_id), count]));
-  return { orders: visible.map((row) => summary(row, additions.has(String(row._id)))), busy, openOrderCounts };
+  const tableOrderTimes = Object.fromEntries(counts.map(({ _id, logicDate, openedAt }) => [String(_id), { day: dayOf(logicDate), openedAt: openedAt?.toISOString() ?? '' }]));
+  return { orders: visible.map((row) => summary(row, additions.has(String(row._id)))), busy, openOrderCounts, tableOrderTimes };
 }
 export async function visibleOrder(s: Store, actor: Actor, point: Row, orderId: string) {
   const row = await s.orders.findOne({ _id: orderId, servicePointId: point._id }).lean();
@@ -161,8 +170,10 @@ export async function saveOrder(s: Store, actor: Actor, point: Row, day: string,
     }
     let number = existing?.number;
     if (!existing) {
-      const orders = await s.orders.find({ ...open, servicePointId: point._id, 'waiterContext.tableId': table._id }).session(session).select('number employeeId orderMode').lean();
-      if (orders.some((row) => row.orderMode === 'waiter' && !mine(row, actor))) throw new WaiterError('На столе появился заказ другого официанта.', 409);
+      const scope = { servicePointId: point._id, 'waiterContext.tableId': table._id };
+      const foreignOrder = await s.orders.exists({ ...scope, ...openTableOrders(day), orderMode: 'waiter', employeeId: { $ne: actor.id } }).session(session);
+      if (foreignOrder) throw new WaiterError('На столе появился заказ другого официанта.', 409);
+      const orders = await s.orders.find({ ...scope, ...open }).session(session).select('number').lean();
       const numbers = new Set(orders.map((row) => row.number));
       let suffix = 1;
       while (numbers.has(`${table.number || '0'}.${suffix}`)) suffix++;

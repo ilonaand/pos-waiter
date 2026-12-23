@@ -1,0 +1,110 @@
+automatic: build
+workingTarget: doc/spec/specification.md
+linkedWorkingPaths: []
+baseline: 98ef50764ae47076b31efc1ffa7ae303176a77aa
+firstRelease: false
+branch: refs/heads/master
+tip: 98ef50764ae47076b31efc1ffa7ae303176a77aa
+workingTree: e3180231e0f66a5ccb3b7c6124002670e3d86cac
+sourceTree: e3180231e0f66a5ccb3b7c6124002670e3d86cac
+proposedTree: e3180231e0f66a5ccb3b7c6124002670e3d86cac
+comparison: e30ede8abb6e0ce8bc04d3831788ce20f71cb004183af0e426bda07e84c987e0
+eligibleChanges: 0
+codeInputs: {}
+codePaths: []
+currentVersion: 1.0.4
+versionSources:
+  packageVersion: 1.0.4
+  deliveredVersion: 1.0.4
+  previousRelease: 1.0.4
+bump: patch
+version: 1.0.5
+language: ru
+reason: Сборка
+summary: Сборка
+changelog: Сборка
+files: []
+attachments:
+  - path: doc/spec/0044.pos-system-max-db.md
+    revision: acea523d94f39103fa3202c506403c0778d427ab23323ad0600d06d4649908a1
+    sourceId: dc6e5dad-be1d-4a46-9589-a01ccc893b93
+    snapshotId: 81af4d95-8f62-4ff2-874a-4e520bbb5d58
+  - path: doc/spec/pos-waiter-spec.md
+    revision: 74be79d1d5269ebca584b855ef82202e47f2de12ca428c169496548dab7a9e6f
+    sourceId: 2a431073-b6c3-4446-8680-cbb49ca230b5
+    snapshotId: 81af4d95-8f62-4ff2-874a-4e520bbb5d58
+  - path: doc/spec/rest-api-spec.md
+    revision: bfd952512c31f1faca830848ce798a40f284e2241e0585f2e14d9cf6cfbf1674
+    sourceId: 826cb705-5a5c-47da-b7b8-407a8d466ff1
+    snapshotId: 81af4d95-8f62-4ff2-874a-4e520bbb5d58
+decisions:
+  - text: >-
+      Доделка карты зала, две вещи. Общий смысл: стол считается занятым, только
+      пока заказ актуален.
+
+
+      Даты на карточках. Сейчас на занятом столе видно только время формирования
+      (чч:мм), и официант не понимает, что заказ висит с прошлых дней. Если
+      отображаемый на карточке заказ не из текущей смены — вместо времени
+      показывай дату формирования с пометкой «Прошлая смена · дата» (как уже
+      сделано для черновиков). Это для всех занятых статусов: «Передан»,
+      «Дозаказ», «Занят», чужие заказы.
+
+      Древние заказы не блокируют столы. Стол держат занятым только открытые
+      заказы с бизнес-датой сегодняшней или вчерашней: сегодняшние показывают
+      время (чч:мм), вчерашние — «Прошлая смена · дата». Открытые заказы старше
+      вчерашнего дня стол не занимают вовсе — такой стол считается «Свободен»,
+      на нём можно создавать новый заказ, а старые заказы остаются только в
+      списке «Все заказы» за свои даты.
+
+      Ничего кроме этого не меняй. Покажи результат и собери.
+    input:
+      kind: message
+      conversationId: 1b0a2094-dc97-4133-8993-21c39cef42b4
+      messageId: 8e0d712a-8675-4dc8-861f-2af07325fedd
+      contentDigest: c52140e9ed3663bd09cde412e4b7eb0fa20dd3cc93afd14f4f920ab24dfd7e50
+      range: &a1
+        start: 0
+        end: 930
+      reference:
+        snapshotId: 81af4d95-8f62-4ff2-874a-4e520bbb5d58
+        sourceId: ab69fbe3-a244-42fa-bf8b-594a12e65ac6
+        range: *a1
+    disposition: included
+messages:
+  - path: conversation/1b0a2094-dc97-4133-8993-21c39cef42b4/c0bffccb-c068-4145-ad14-430d629719cc
+    sourceId: 14fbd808-04e0-4de3-9438-03346a004da9
+    revision: daa5973521907fcd8de27de605c2d44f8baac35ccfedfdd3ea93af0e74c130e1
+    snapshotId: 81af4d95-8f62-4ff2-874a-4e520bbb5d58
+  - path: conversation/1b0a2094-dc97-4133-8993-21c39cef42b4/27f6ad69-db68-47f7-ac9e-9e63f87d7093
+    sourceId: d0c0b292-4de2-4b18-bc4f-09f10fdfa0c1
+    revision: 2b4dd5cafd36b8ac0379203afb3107b53f5f8e15f52e56b9acc6cefbc40941b5
+    snapshotId: 81af4d95-8f62-4ff2-874a-4e520bbb5d58
+  - path: conversation/1b0a2094-dc97-4133-8993-21c39cef42b4/27498cfa-e1a6-4c28-8f58-a335dc25b556
+    sourceId: 8e485f0f-3cfc-410d-91e7-e1bd70018ecb
+    revision: 3b3616d9a3f598e4b2c86215e261de6d0e7ac2ae4af9242b766220549245a35d
+    snapshotId: 81af4d95-8f62-4ff2-874a-4e520bbb5d58
+  - path: conversation/1b0a2094-dc97-4133-8993-21c39cef42b4/ccc9fc39-ee58-4a20-8449-7570393a8d7c
+    sourceId: 609a8228-844d-42cd-bfba-6efe0bce0b85
+    revision: 1877333df42f697834b4966d4538585b02b5589595b68ae54ede54ccee35c4e7
+    snapshotId: 81af4d95-8f62-4ff2-874a-4e520bbb5d58
+  - path: conversation/1b0a2094-dc97-4133-8993-21c39cef42b4/8e0d712a-8675-4dc8-861f-2af07325fedd
+    sourceId: ab69fbe3-a244-42fa-bf8b-594a12e65ac6
+    revision: c52140e9ed3663bd09cde412e4b7eb0fa20dd3cc93afd14f4f920ab24dfd7e50
+    snapshotId: 81af4d95-8f62-4ff2-874a-4e520bbb5d58
+inputs:
+  doc/diagrams/manifest.json: a3aa3f04032074b60acb334045994ddfb320fe370bca5c5a824916480bac7712
+  doc/diagrams/waiter-order.mmd: 50172e5465ede4517a086e102f3b729ee1ea737f72c9a555f19312a784e2241f
+  doc/diagrams/waiter-sync.mmd: 1f8c328e60cad4f2dbe1355db409393fd112c8fb117f9ed663202ba0bb2dea94
+  doc/spec/0044.pos-system-max-db.md: acea523d94f39103fa3202c506403c0778d427ab23323ad0600d06d4649908a1
+  doc/spec/pos-waiter-spec.md: 74be79d1d5269ebca584b855ef82202e47f2de12ca428c169496548dab7a9e6f
+  doc/spec/rest-api-spec.md: bfd952512c31f1faca830848ce798a40f284e2241e0585f2e14d9cf6cfbf1674
+  doc/spec/specification.md: ac22258f2ba4db3b1b064a5a70e88330134eb7b823801276bf324dce1c0615e3
+  package.json: bee93dc5d1ef363340650918170b4226f49842c914cca47c8b99d606d6395ade
+  CHANGELOG.md: e2f2658ac295adb60c20635edd179404e34252a273fa3ce1adbdad24b2a3b3dd
+  app.manifest.yaml: 6d94040a1e01c0679117b83ab1ba0747e23cd880c26e1c66c4fedb2ad502f1fe
+state: approved
+applied: []
+reference:
+  id: f489205e-037f-47b7-870e-42e9c2ba3e17
+  revision: 233650fb52825abbf6e36a80c52f94e8dbdff330de9b15bb6d577463d16e5c7a

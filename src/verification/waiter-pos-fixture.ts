@@ -81,6 +81,6 @@ export async function posFixture() {
   const server = createServer((request, response) => { void handle(request, response).catch(() => { response.writeHead(500); response.end(); }); });
   await new Promise<void>((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
   return { token, requests, address: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
-    advanceShift() { shiftDay = '2026-12-18'; }, partial(price: number) { blockList = true; menuTotal = price; }, loseAddition() { loseAddition = true; },
+    advanceShift(nextDay = '2026-12-18') { shiftDay = nextDay; }, partial(price: number) { blockList = true; menuTotal = price; }, loseAddition() { loseAddition = true; },
     async close() { server.closeAllConnections(); await new Promise<void>((resolve) => server.close(() => resolve())); } };
 }

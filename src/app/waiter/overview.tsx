@@ -1,13 +1,21 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { money, statuses, type Status, type Summary, type Table, type Workspace } from '@/waiter/contracts';
+import { isOpenOnMap, money, shiftBusinessDay, statuses, type OrderTime, type Status, type Summary, type Table, type Workspace } from '@/waiter/contracts';
 import { clock, Empty, Icon, shortDate, StatusTag } from './ui';
 import { query } from './client';
 
 type TableLine = { order: string; name: string; quantity: number };
 
-const active = (order: Summary) => !['done','cancelled'].includes(order.status);
+function TableOrderTime({ order, day }: { order: OrderTime; day: string }) {
+  if (order.day === day) {
+    return <time className="w-muted w-table-time" dateTime={order.openedAt || undefined}>{clock(order.openedAt)}</time>;
+  }
+  const date = order.openedAt
+    ? new Date(order.openedAt).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })
+    : shortDate(order.day);
+  return <time className="w-old" dateTime={order.openedAt || order.day}>Прошлая смена · {date}</time>;
+}
 export function HallMap({ data, point, hall, table, selectHall, selectTable, create, showOrder }: {
   data: Workspace; point: string; hall?: string; table?: string; selectHall: (id: string) => void; selectTable: (id?: string) => void;
   create: (table: Table) => void; showOrder: (order: Summary) => void;
@@ -23,20 +31,23 @@ export function HallMap({ data, point, hall, table, selectHall, selectTable, cre
   }, [point, table, data.orders]);
   const tables = data.tables.filter((item) => item.hall === hall);
   const selected = tables.find((item) => item.id === table);
-  const tableOrders = selected ? data.orders.filter((row) => row.table === selected.id && active(row)) : [];
+  const yesterday = shiftBusinessDay(data.day, -1);
+  const activeOrders = data.orders.filter((row) => isOpenOnMap(row, data.day, yesterday));
+  const tableOrders = selected ? activeOrders.filter((row) => row.table === selected.id) : [];
   return <section className="w-main-grid w-map-grid" aria-label="Карта залов">
     <div className="w-scroll w-map" onClick={(event) => {
       if ((event.target === event.currentTarget || (event.target as HTMLElement).classList.contains('w-tables')) && selected && !tableOrders.some((row) => row.source === 'mine')) selectTable(undefined);
     }}>
       <div className="w-section-title"><p className="w-eyebrow">РАБОЧАЯ ЗОНА</p><h1>Карта залов</h1><p className="w-muted">Выберите стол, чтобы принять заказ или посмотреть, что уже в работе.</p></div>
       <div className="w-halls" aria-label="Залы">
-        {data.halls.map((room) => <button key={room.id} aria-pressed={hall === room.id} onClick={() => selectHall(room.id)}>{room.name}<span>{data.orders.filter((row) => row.source === 'mine' && row.hall === room.id && active(row)).length}</span></button>)}
+        {data.halls.map((room) => <button key={room.id} aria-pressed={hall === room.id} onClick={() => selectHall(room.id)}>{room.name}<span>{activeOrders.filter((row) => row.source === 'mine' && row.hall === room.id).length}</span></button>)}
       </div>
       {tables.length ? <div className="w-tables">
         {tables.map((item) => {
-          const orders = data.orders.filter((row) => row.table === item.id && active(row));
+          const orders = activeOrders.filter((row) => row.table === item.id);
           const own = orders.find((row) => row.source === 'mine');
           const first = own ?? orders[0];
+          const orderTime = first ?? data.tableOrderTimes[item.id];
           const busy = data.busy.includes(item.id) && !own && !orders.length;
           const count = data.openOrderCounts[item.id] ?? 0;
           const free = !first && !busy && count === 0;
@@ -44,7 +55,7 @@ export function HallMap({ data, point, hall, table, selectHall, selectTable, cre
             <span className="w-row w-between"><strong>Стол {item.number || '0'}</strong><span className="w-muted w-row w-table-count" title={`Открытых заказов: ${count}`}><Icon name="guests" size={15} />{count > 0 ? count : null}</span></span>
             <span className="w-table-info">{first ? <StatusTag order={first} showIndicator={false} /> : <span className="w-status w-free">{free ? 'Свободен' : 'Занят'}</span>}
             {first && <span className="w-table-total">{money(orders.reduce((sum, row) => sum + row.total, 0))}</span>}</span>
-            {first?.status === 'draft' ? <span className={first.day !== data.day ? 'w-old' : 'w-muted'}>{first.day !== data.day ? 'Прошлая смена · ' : ''}{shortDate(first.day)}</span> : first ? <time className="w-muted w-table-time" dateTime={first.openedAt || undefined}>{clock(first.openedAt)}</time> : null}
+            {orderTime && <TableOrderTime order={orderTime} day={data.day} />}
           </button>;
         })}
       </div> : <Empty title={data.halls.length ? 'В этом зале пока нет столов' : 'Залы ещё не загружены'}>Карта заполняется из внешней системы при обновлении данных.</Empty>}

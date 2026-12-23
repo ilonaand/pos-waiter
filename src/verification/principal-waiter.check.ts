@@ -118,9 +118,9 @@ export async function verify({ page, context, origin, evidenceDirectory }: { pag
     await see(text('СТОЛ 12 · 2 ГОСТ.'));
     await click(button('Назад к списку'));
     pass();
-    stage = 'Число рядом с иконкой меняется с 1 на 2 и обратно; черновик показывает дату';
+    stage = 'Число рядом с иконкой меняется с 1 на 2 и обратно; черновик текущей смены показывает время';
     await checkCount(tableCard('12'), 1);
-    await see(tableCard('12').getByText('17 декабря', { exact: true }));
+    await see(tableCard('12').getByText(/^\d{2}:\d{2}$/));
     await click(button('Новый заказ', false));
     await click(button('Создать заказ'));
     await click(button('Черновик'));
@@ -285,7 +285,7 @@ export async function verify({ page, context, origin, evidenceDirectory }: { pag
     fixture.advanceShift();
     await click(button('Обновить данные'));
     await see(text('Заказы смены обновлены.', false));
-    await see(tableCard('16').getByText('Прошлая смена · 17 декабря', { exact: true }));
+    await see(tableCard('16').getByText(/^Прошлая смена · \d{1,2} \S+$/));
     await checkCount(tableCard('16'), 1);
     await see(tableCard('15').getByText('Занят', { exact: true }));
     await checkCount(tableCard('15'), 1);
