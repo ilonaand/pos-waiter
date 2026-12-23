@@ -70,10 +70,14 @@ export async function verify({ page, context, origin, evidenceDirectory }: { pag
     await see(text('Повторных строк пропущено: 1.', false));
     await see(tableCard('12'));
     pass();
-    stage = 'Счётчик и время читаются на карте; свободный стол показывает иконку без числа';
+    stage = 'На карте видны иконка, открытые заказы и время; закрытые заказы не считаются';
     await see(tableCard('12').getByText('Свободен', { exact: true }));
     await checkCount(tableCard('12'), 0);
     await checkCount(tableCard('13'), 1);
+    await see(tableCard('14').getByText('Свободен', { exact: true }));
+    await checkCount(tableCard('14'), 0);
+    await see(tableCard('15').getByText('Занят', { exact: true }));
+    await checkCount(tableCard('15'), 1);
     const orderTime = tableCard('13').locator('time');
     await see(orderTime);
     const countColor = await tableCard('13').locator('.w-table-count').evaluate((element) => getComputedStyle(element).color);
@@ -163,13 +167,30 @@ export async function verify({ page, context, origin, evidenceDirectory }: { pag
     if (await page.getByLabel('Количество: Суп').count()) throw new Error('Переданную строку можно редактировать.');
     await screenshot('zakaz-peredan.png');
     pass();
+    stage = 'Смена скидочной карты без новых блюд оставляет статус «Передан»';
+    await click(button('Снять скидочную карту'));
+    await see(text('Скидочная карта в заказе обновлена.'));
+    await click(button('В работу'));
+    await see(text('Заказ передан в работу.'));
+    await see(tableCard('12').getByText('Передан', { exact: true }));
+    const cardOnlyUpdates = fixture.requests.filter(({ path }) => path.endsWith('/orders/update'));
+    if (cardOnlyUpdates.length !== 1 || cardOnlyUpdates[0].items !== 0 || cardOnlyUpdates[0].card !== '') {
+      throw new Error('В POS не передано снятие карты без строк.');
+    }
+    await click(button('Заказ № 42', false));
+    await click(button('Добавить скидочную карту'));
+    await click(button('7829100456 · Постоянный гость · 5%'));
+    await see(text('Скидочная карта в заказе обновлена.'));
+    pass();
     stage = 'Черновик с новым блюдом переводит переданный заказ в «Дозаказ» без отправки в POS';
     await click(button('Напитки', false));
     await click(button('Чай 40,00'));
     await click(button('Черновик'));
     await see(text('Изменения заказа сохранены.'));
     await see(tableCard('12').getByText('Дозаказ', { exact: true }));
-    if (fixture.requests.some(({ path }) => path.endsWith('/orders/update'))) throw new Error('Черновик отправил новые блюда в POS.');
+    if (fixture.requests.filter(({ path }) => path.endsWith('/orders/update')).length !== cardOnlyUpdates.length) {
+      throw new Error('Черновик вызвал отправку в POS.');
+    }
     await click(button('Заказ № 42', false));
     await click(button('Удалить: Чай'));
     await click(button('Черновик'));
@@ -188,7 +209,7 @@ export async function verify({ page, context, origin, evidenceDirectory }: { pag
     await see(tableCard('13').getByText('Передан', { exact: true }));
     await click(button('Заказ № 42', false));
     await see(page.locator('.w-due').getByText('133,00', { exact: true }));
-    const sent = fixture.requests.filter(({ path }) => /orders\/(create|update)$/.test(path));
+    const sent = fixture.requests.filter(({ path, items }) => /orders\/(create|update)$/.test(path) && items !== 0);
     if (sent.length !== 2 || sent.some(({ items, card }) => items !== 1 || card !== '7829100456')) throw new Error('Внешняя система получила неожиданный набор новых строк или неверную карту.');
     pass();
     stage = 'Пять статусов на карте: текст в цветах легенды, сплошные рамки и точки только в легенде';
@@ -259,6 +280,16 @@ export async function verify({ page, context, origin, evidenceDirectory }: { pag
     await click(button('Удалить спорную позицию'));
     await click(button('Черновик'));
     await see(text('Изменения заказа сохранены.'));
+    pass();
+    stage = 'После смены даты черновик помечен прошлой сменой, открытый чужой заказ по-прежнему занимает стол';
+    fixture.advanceShift();
+    await click(button('Обновить данные'));
+    await see(text('Заказы смены обновлены.', false));
+    await see(tableCard('16').getByText('Прошлая смена · 17 декабря', { exact: true }));
+    await checkCount(tableCard('16'), 1);
+    await see(tableCard('15').getByText('Занят', { exact: true }));
+    await checkCount(tableCard('15'), 1);
+    if (await tableCard('15').isEnabled()) throw new Error('Карта позволяет открыть создание заказа на столе с чужим открытым заказом прошлой смены.');
     pass();
     stage = 'При частичном обновлении видно новое меню и отдельную ошибку списка заказов';
     fixture.partial(120);

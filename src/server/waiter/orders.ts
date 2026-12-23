@@ -23,9 +23,17 @@ export async function listOrders(s: Store, actor: Actor, point: Row, day: string
     s.orders.find({ ...tableScope, $or: [
       { logicDate: dateField(day), orderMode: { $in: ['waiter','cashier'] } }, { ...open, orderMode: 'waiter', $or: [{ orderStatus: 'draft' }, { employeeId: actor.id }] },
     ] }).sort({ openedAt: -1, createdAt: -1 }).lean(),
-    s.orders.aggregate<{ _id: Row['_id']; count: number }>([
+    s.orders.aggregate<{ _id: Row['_id']; count: number; hasForeignWaiterOrder: number }>([
       { $match: { ...tableScope, ...open } },
-      { $group: { _id: '$waiterContext.tableId', count: { $sum: 1 } } },
+      { $group: {
+        _id: '$waiterContext.tableId',
+        count: { $sum: 1 },
+        hasForeignWaiterOrder: { $max: { $cond: [
+          { $and: [{ $eq: ['$orderMode', 'waiter'] }, { $ne: [{ $ifNull: ['$employeeId', null] }, actor.id] }] },
+          1,
+          0,
+        ] } },
+      } },
     ]),
   ]);
   const visible = orderRows.filter((row) => mine(row, actor) || row.orderMode === 'cashier');
@@ -35,7 +43,7 @@ export async function listOrders(s: Store, actor: Actor, point: Row, day: string
     s.exchange.find({ orderId: { $in: sentIds }, hasConfirmedAddition: true }).select('orderId').lean(),
   ]);
   const additions = new Set([...unsentLines, ...confirmedAdditions].map(({ orderId }) => String(orderId)));
-  const busy = [...new Set(orderRows.filter((row) => !closed(row) && row.orderMode === 'waiter' && !mine(row, actor)).map((row) => String(row.waiterContext.tableId)))];
+  const busy = counts.filter(({ hasForeignWaiterOrder }) => hasForeignWaiterOrder === 1).map(({ _id }) => String(_id));
   const openOrderCounts = Object.fromEntries(counts.map(({ _id, count }) => [String(_id), count]));
   return { orders: visible.map((row) => summary(row, additions.has(String(row._id)))), busy, openOrderCounts };
 }
