@@ -14,7 +14,7 @@ export type Menu = { id: Id; name: string; flat: boolean; dishes: Dish[] };
 export type Card = { id: Id; token: string; name: string; percent: number };
 export type Summary = {
   id: Id; number: string; table: Id; hall: Id; guests: number; openedAt: string; day: string;
-  total: number; status: Status; source: 'mine' | 'cash'; ready: boolean; sent: boolean; removable: boolean;
+  total: number; status: Status; source: 'mine' | 'cash' | 'other'; ready: boolean; sent: boolean; removable: boolean;
 };
 export type Line = {
   id?: Id; item?: Id; goodId: Id; name: string; price: number; quantity: number; comment: string;
@@ -28,7 +28,8 @@ export type Order = Summary & {
 export type OrderTime = Pick<Summary, 'day' | 'openedAt'>;
 export type Workspace = {
   day: string; halls: Hall[]; tables: Table[]; busy: Id[]; menus: Menu[]; groups: Group[]; cards: Card[];
-  orders: Summary[]; openOrderCounts: Record<Id, number>; tableOrderTimes: Record<Id, OrderTime>; lastHall?: Id;
+  orders: Summary[]; shiftOrders: Summary[];
+  openOrderCounts: Record<Id, number>; tableOrderTimes: Record<Id, OrderTime>; lastHall?: Id;
 };
 
 export function shiftBusinessDay(day: string, offset: number) {

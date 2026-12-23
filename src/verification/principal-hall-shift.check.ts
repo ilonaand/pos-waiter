@@ -5,7 +5,7 @@ import { posFixture } from './waiter-pos-fixture';
 type Assertion = { title: string; status: 'passed' | 'failed'; category: 'application' | 'driver'; path: string; detail?: string };
 
 export async function verify({ page, origin, evidenceDirectory }: { page: Page; origin: string; evidenceDirectory: string }) {
-  const pos = await posFixture();
+  const pos = await posFixture({ secondHall: true });
   const visitedPaths = ['/waiter/sign-in'];
   const assertions: Assertion[] = [];
   const artifacts: string[] = [];
@@ -17,6 +17,17 @@ export async function verify({ page, origin, evidenceDirectory }: { page: Page; 
   const see = (target: Locator) => target.waitFor({ state: 'visible' });
   const click = async (target: Locator) => { await target.scrollIntoViewIfNeeded(); await target.click(); };
   const pass = () => assertions.push({ title: stage, status: 'passed', category: 'application', path: '/waiter' });
+  const list = page.getByRole('region', { name: 'Все заказы' });
+  const allOrders = ['42', '15.1', 'К-41', '14.1', '14.2', '14.3', '14.4', 'К-18'];
+  async function expectOrders(...numbers: string[]) {
+    if (numbers.length) await see(list.getByText(`№ ${numbers[0]}`, { exact: true }));
+    else await see(list.getByText('Заказов пока нет', { exact: true }));
+    const actual = await list.locator('.w-order-number strong').allTextContents();
+    const expected = numbers.map((number) => `№ ${number}`);
+    if (actual.sort().join('|') !== expected.sort().join('|')) {
+      throw new Error(`В списке: ${actual.join(', ') || 'пусто'}. Ожидалось: ${expected.join(', ') || 'пусто'}.`);
+    }
+  }
   async function screenshot(name: string) {
     await page.screenshot({ path: join(evidenceDirectory, name), timeout: 5000 });
     artifacts.push(name);
@@ -80,8 +91,46 @@ export async function verify({ page, origin, evidenceDirectory }: { page: Page; 
     await expectCard('15', 'Занят', 'time');
     pass();
 
-    stage = 'Вчерашняя бизнес-дата: столы остаются заняты, дата видна у «Передан», «Дозаказ» и «Занят»';
+    stage = 'Без фильтров видны свои, чужие и кассовые заказы текущей бизнес-даты';
+    await click(button('Все заказы'));
+    await expectOrders(...allOrders);
+    const foreign = list.locator('.w-order-grid-row').filter({ has: page.getByText('№ 15.1', { exact: true }) });
+    await see(foreign);
+    if (await foreign.getByRole('button').count()) throw new Error('У чужого заказа видны действия.');
+    pass();
+    await screenshot('vse-zakazy-tekuschey-smeny.png');
+
+    stage = 'Фильтры источника, зала и статусов сужают список текущей смены; сброс возвращает все заказы';
+    await click(button('Мои заказы'));
+    await expectOrders('42');
+    await click(button('С кассы'));
+    await expectOrders('К-41', '14.1', '14.2', '14.3', '14.4', 'К-18');
+    await list.getByRole('combobox', { name: 'Фильтр по залу' }).selectOption({ label: 'Терраса' });
+    await expectOrders('К-18');
+    await click(list.getByText('Все статусы', { exact: true }));
+    const sent = list.getByRole('checkbox', { name: 'Передан', exact: true });
+    const done = list.getByRole('checkbox', { name: 'Выдан', exact: true });
+    await sent.check();
+    await expectOrders();
+    await done.check();
+    await expectOrders('К-18');
+    await click(list.getByText('Статусы: 2', { exact: true }));
+    await click(button('Сбросить'));
+    await expectOrders(...allOrders);
+    pass();
+
+    stage = 'После смены бизнес-даты вчерашние заказы исчезают из списка, в том числе под фильтрами источника';
     await advanceShift();
+    await expectOrders();
+    for (const filter of ['Мои заказы', 'С кассы']) {
+      await click(button(filter));
+      await expectOrders();
+    }
+    await click(button('Сбросить'));
+    pass();
+
+    stage = 'Вчерашняя бизнес-дата: столы остаются заняты, дата видна у «Передан», «Дозаказ» и «Занят»';
+    await click(button('Карта залов'));
     await expectCard('12', 'Передан', 'previous');
     await expectCard('13', 'Передан', 'previous');
     await expectCard('15', 'Занят', 'previous');
@@ -95,18 +144,16 @@ export async function verify({ page, origin, evidenceDirectory }: { page: Page; 
     pass();
     await screenshot('karta-proshlaya-smena.png');
 
-    stage = 'Заказы двухдневной давности убраны с карты; свой и кассовый по-прежнему видны во «Всех заказах»';
+    stage = 'Заказы двухдневной давности убраны с карты и из списка';
     await advanceShift('2026-12-19');
     for (const number of ['12', '13', '15']) await expectCard(number, 'Свободен', 'free');
     await see(page.getByRole('complementary', { name: 'Заказы выбранного стола' }).getByText('Открытых заказов за столом нет.'));
     await screenshot('karta-stoly-svobodny.png');
     await click(button('Все заказы'));
-    await see(button('№ 42', false));
-    await click(button('С кассы'));
-    await see(button('№ К-41', false));
+    await expectOrders();
     pass();
 
-    stage = 'Стол со старым чужим заказом принимает новый черновик и показывает только его';
+    stage = 'Новый черновик виден на карте и в списке; старый чужой заказ на том же столе скрыт';
     await click(button('Карта залов'));
     await click(table('15'));
     await page.getByLabel('Количество гостей', { exact: true }).fill('2');
@@ -115,8 +162,12 @@ export async function verify({ page, origin, evidenceDirectory }: { page: Page; 
     await see(page.getByText('Черновик сохранён.', { exact: true }));
     await expectCard('15', 'Черновик', 'time');
     const draft = page.getByRole('complementary', { name: 'Заказы выбранного стола' }).getByRole('button', { name: /Заказ № 15\./ });
+    const number = (await draft.locator('strong').first().textContent())?.replace('Заказ № ', '');
+    if (!number) throw new Error('Не удалось прочитать номер нового черновика.');
     await click(draft);
     await see(page.getByText('СТОЛ 15 · 2 ГОСТ.'));
+    await click(button('Все заказы'));
+    await expectOrders(number);
     pass();
   } catch (error) {
     const alert = await page.getByRole('alert').first().textContent({ timeout: 700 }).catch(() => null);

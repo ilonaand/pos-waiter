@@ -70,12 +70,16 @@ export function HallMap({ data, point, hall, table, selectHall, selectTable, cre
   </section>;
 }
 
+export type OrderSourceFilter = 'all' | 'mine' | 'cash';
+
 export function OrdersList({ data, showOrder, deleteOrder, source, setSource, hall, setHall, filter, setFilter }: {
-  data: Workspace; showOrder: (order: Summary) => void; deleteOrder: (order: Summary) => void; source: Summary['source']; setSource: (value: Summary['source']) => void;
+  data: Workspace; showOrder: (order: Summary) => void; deleteOrder: (order: Summary) => void; source: OrderSourceFilter; setSource: (value: OrderSourceFilter) => void;
   hall: string; setHall: (value: string) => void; filter: Status[]; setFilter: (value: Status[]) => void;
 }) {
   const [menu, setMenu] = useState<string>();
-  const orders = data.orders.filter((row) => row.source === source && (!hall || row.hall === hall) && (!filter.length || filter.includes(row.status)));
+  const orders = data.shiftOrders.filter((row) =>
+    (source === 'all' || row.source === source) && (!hall || row.hall === hall) && (!filter.length || filter.includes(row.status)),
+  );
   const hallNames = new Map(data.halls.map((item) => [item.id, item.name]));
   const tableNumbers = new Map(data.tables.map((item) => [item.id, item.number]));
   return <section className="w-scroll w-list" aria-label="Все заказы">
@@ -83,15 +87,18 @@ export function OrdersList({ data, showOrder, deleteOrder, source, setSource, ha
     <div className="w-filters"><div className="w-switch"><button aria-pressed={source === 'mine'} onClick={() => setSource('mine')}>Мои заказы</button><button aria-pressed={source === 'cash'} onClick={() => setSource('cash')}>С кассы</button></div>
       <select aria-label="Фильтр по залу" value={hall} onChange={(event) => setHall(event.target.value)}><option value="">Все залы</option>{data.halls.map((room) => <option key={room.id} value={room.id}>{room.name}</option>)}</select>
       <details className="w-filter-status"><summary>{filter.length ? `Статусы: ${filter.length}` : 'Все статусы'}</summary><div className="w-popup">{(Object.keys(statuses) as Status[]).map((status) => <label key={status}><input type="checkbox" checked={filter.includes(status)} onChange={() => setFilter(filter.includes(status) ? filter.filter((value) => value !== status) : [...filter, status])} />{statuses[status]}</label>)}</div></details>
-      <button className="w-link" onClick={() => { setSource('mine'); setHall(''); setFilter([]); }}>Сбросить</button></div>
+      <button className="w-link" onClick={() => { setSource('all'); setHall(''); setFilter([]); }}>Сбросить</button></div>
     {orders.length ? <div className="w-order-grid"><div className="w-order-grid-header"><span>Номер и время</span><span>Зал / стол</span><span>Гости</span><span>Статус</span><span>Сумма</span><span>Действия</span></div>
       {orders.map((order) => <div className="w-order-grid-row" key={order.id}>
-        <button className="w-link w-order-number" onClick={() => showOrder(order)}><strong>№ {order.number}</strong><span className="w-muted">{clock(order.openedAt)}</span></button>
+        {order.source === 'other'
+          ? <span className="w-row w-order-number"><strong>№ {order.number}</strong><span className="w-muted">{clock(order.openedAt)}</span></span>
+          : <button className="w-link w-order-number" onClick={() => showOrder(order)}><strong>№ {order.number}</strong><span className="w-muted">{clock(order.openedAt)}</span></button>}
         <span>{hallNames.get(order.hall)} · Стол {tableNumbers.get(order.table) || '0'}</span><span className="w-row"><Icon name="guests" size={15} />{order.guests}</span>
         <StatusTag order={order} /><strong>{money(order.total)}</strong>
-        <div className="w-relative w-row">{order.removable ? <button onClick={() => setMenu(menu === order.id ? undefined : order.id)} aria-expanded={menu === order.id}>Ещё</button> : <button className="w-icon" aria-label={`Открыть заказ ${order.number}`} onClick={() => showOrder(order)}><Icon name="right" /></button>}
+        <div className="w-relative w-row">{order.source !== 'other' && <>
+          {order.removable ? <button onClick={() => setMenu(menu === order.id ? undefined : order.id)} aria-expanded={menu === order.id}>Ещё</button> : <button className="w-icon" aria-label={`Открыть заказ ${order.number}`} onClick={() => showOrder(order)}><Icon name="right" /></button>}
           {menu === order.id && <div className="w-popup w-right"><button className="w-danger" onClick={() => { setMenu(undefined); deleteOrder(order); }}>Удалить черновик</button></div>}
-        </div>
+        </>}</div>
       </div>)}
     </div> : <Empty title="Заказов пока нет">{filter.length || hall ? 'Измените фильтры, чтобы увидеть другие заказы.' : 'Заказы появятся здесь, когда будут сохранены или получены с кассы.'}</Empty>}
   </section>;

@@ -57,6 +57,7 @@ export async function verify({ page, origin, evidenceDirectory }: { page: Page; 
     if (await button('Администрирование').count()) throw new Error('Официанту видна кнопка администратора.');
     if (!(await occupied.isDisabled()) || !((await occupied.innerText()).includes('Занят'))) throw new Error('Чужой стол не показан занятым.');
     await button('Все заказы').click();
+    await button('Мои заказы').click();
     await see(text('Заказов пока нет'));
     const refusal = await page.request.get(`${origin}/api/waiter?point=${id}&view=settings`, { headers: { 'x-naytron-verification-request': 'waiter-staff-settings' }, timeout: 5000 });
     if (refusal.status() !== 403) {

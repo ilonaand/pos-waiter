@@ -1,3 +1,15 @@
+## 1.0.6
+
+Сборка · файлы приложения и проекта: 7 · спецификации и диаграммы: 1
+doc/spec/specification.md
+src/app/waiter/overview.tsx
+src/app/waiter/workspace.tsx
+src/server/waiter/orders.ts
+src/verification/principal-access.check.ts
+src/verification/principal-hall-shift.check.ts
+src/verification/waiter-pos-fixture.ts
+src/waiter/contracts.ts
+
 ## 1.0.5
 
 Сборка · файлы приложения и проекта: 8 · спецификации и диаграммы: 1

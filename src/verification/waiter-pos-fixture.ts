@@ -3,7 +3,7 @@ import type { AddressInfo } from 'node:net';
 
 type IncomingLine = { mongoLineId: string; goodId: string; goodName: string; priceListLineId: string; price: number; quantity: number };
 const day = '2026-12-17';
-export async function posFixture() {
+export async function posFixture({ secondHall = false } = {}) {
   const requests: { path: string; items?: number; quantities?: number[]; card?: string }[] = [];
   const token = 'fixture-token-1729';
   const code = 'fixture-restaurant-41';
@@ -26,6 +26,12 @@ export async function posFixture() {
   }
   const cash = { order: head('cash-41', 'К-41', 'cashier', '13', 40, 0, 1), lines: [line({ mongoLineId: '', goodId: '20', priceListLineId: '502', goodName: 'Чай', price: 40, quantity: 1 }, 99, false)] };
   const foreignOrder = { ...head('foreign-15', '15.1', 'waiter', '15', 40, 0, 3), employeeId: 'other-waiter' };
+  const terraceNumber = '18';
+  const terraceCash = {
+    ...head('cash-terrace', 'К-18', 'cashier', terraceNumber, 40, 0, 1),
+    orderStatus: 'closed',
+    waiterContext: { restaurantHallId: '18', tableId: terraceNumber, guestsCount: 1 },
+  };
   const inactiveOrders = [
     { ...head('paid-14', '14.1', 'cashier', '14', 40, 0, 1), paymentStatus: 'paid' },
     { ...head('closed-14', '14.2', 'cashier', '14', 40, 0, 1), orderStatus: 'closed' },
@@ -47,12 +53,20 @@ export async function posFixture() {
         goodGroupMemberships: [{ goodInternalCode: '10', groupInternalCode: 'g1', isPrimary: true }, { goodInternalCode: '20', groupInternalCode: 'g2', isPrimary: true }],
         priceLists: [{ internalCode: '5', name: 'Меню 5', priceListTypeName: 'menu', fromDate: shiftDay, toDate: shiftDay }],
         priceListLines: [{ internalCode: '501', priceListInternalCode: '5', goodInternalCode: '10', price: menuTotal, quantity: 0 }, { internalCode: 'duplicate', priceListInternalCode: '5', goodInternalCode: '10', price: 999, quantity: 30 }, { internalCode: '502', priceListInternalCode: '5', goodInternalCode: '20', price: 40 }],
-        restaurantHalls: [{ internalCode: '17', name: 'Основной зал', canvasWidth: 800, canvasHeight: 600 }],
-        restaurantTables: ['12','13','14','15','16','17'].map((number, index) => ({ internalCode: number, hallInternalCode: '17', number, shapeCode: 'rect', top: 0, left: index * 120, width: 110, height: 100, maxPersonCount: 4 })),
+        restaurantHalls: [
+          { internalCode: '17', name: 'Основной зал', canvasWidth: 800, canvasHeight: 600 },
+          ...(secondHall ? [{ internalCode: '18', name: 'Терраса', canvasWidth: 800, canvasHeight: 600 }] : []),
+        ],
+        restaurantTables: [
+          ...['12','13','14','15','16','17'].map((number, index) => ({ internalCode: number, hallInternalCode: '17', number, shapeCode: 'rect', top: 0, left: index * 120, width: 110, height: 100, maxPersonCount: 4 })),
+          ...(secondHall ? [{ internalCode: terraceNumber, hallInternalCode: '18', number: terraceNumber, shapeCode: 'rect', top: 0, left: 0, width: 110, height: 100, maxPersonCount: 4 }] : []),
+        ],
       });
       if (path.endsWith('/orders/list')) {
         if (blockList) return failure('SYNC_FAILED', 'Список временно недоступен');
-        const orders = shiftDay === day ? [cash.order, foreignOrder, ...inactiveOrders, ...(current ? [current.order] : [])] : [];
+        const orders = shiftDay === day
+          ? [cash.order, foreignOrder, ...inactiveOrders, ...(secondHall ? [terraceCash] : []), ...(current ? [current.order] : [])]
+          : [];
         return ok({ meta: { logicDate: shiftDay }, orders });
       }
       if (path.endsWith('/orders/get')) {

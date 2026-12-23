@@ -8,13 +8,13 @@ import { isOpenOnMap, shiftBusinessDay, type EditOrder, type Order, type Point, 
 import { Administration } from './administration';
 import { command, query } from './client';
 import { fromOrder, OrderEditor, type Draft } from './editor';
-import { HallMap, OrdersList } from './overview';
+import { HallMap, OrdersList, type OrderSourceFilter } from './overview';
 import { Empty, Icon, Modal, shortDate } from './ui';
 
 type Page = 'map' | 'list';
 type Feedback = { text: string; error?: boolean };
 type Confirm = { title: string; message?: string; action: string; danger?: boolean; run: () => void };
-const blank: Workspace = { day: '', halls: [], tables: [], busy: [], menus: [], groups: [], cards: [], orders: [], openOrderCounts: {}, tableOrderTimes: {} };
+const blank: Workspace = { day: '', halls: [], tables: [], busy: [], menus: [], groups: [], cards: [], orders: [], shiftOrders: [], openOrderCounts: {}, tableOrderTimes: {} };
 export function Waiter({ points: initialPoints, user }: { points: Point[]; user: { name: string; isAdmin: boolean } }) {
   const { snapshot, setSnapshot } = useUserProfile();
   const [theme, setTheme] = useState<'light' | 'dark'>('dark');
@@ -24,7 +24,7 @@ export function Waiter({ points: initialPoints, user }: { points: Point[]; user:
   const [page, setPage] = useState<Page>('map');
   const [hall, setHall] = useState<string>();
   const [table, setTable] = useState<string>();
-  const [source, setSource] = useState<Summary['source']>('mine');
+  const [source, setSource] = useState<OrderSourceFilter>('all');
   const [listHall, setListHall] = useState('');
   const [status, setStatus] = useState<Status[]>([]);
   const [draft, setDraft] = useState<Draft>();
@@ -58,7 +58,7 @@ export function Waiter({ points: initialPoints, user }: { points: Point[]; user:
     const result = await query<Workspace>({ point: id });
     setData(result);
     setHall((previous) => !reset && result.halls.some((room) => room.id === previous) ? previous : result.lastHall ?? result.halls[0]?.id);
-    if (reset) { setTable(undefined); setListHall(''); setStatus([]); setSource('mine'); }
+    if (reset) { setTable(undefined); setListHall(''); setStatus([]); setSource('all'); }
     return result;
   }
   async function refresh(id: string, reset = false) {
