@@ -1,0 +1,73 @@
+path: doc/spec/specification.md
+revision: 391efde1c1bea1b725de3d955c6fde05f371d7680e7082dfc13892e5b004227a
+synthesized: true
+inputSnapshotId: 19b94519-0969-4748-ae37-5435ebc122a8
+changeId: dadcb31b-080a-487a-8f97-eb4a65075b24
+derivedFrom:
+  - kind: message
+    conversationId: 1b0a2094-dc97-4133-8993-21c39cef42b4
+    messageId: c0bffccb-c068-4145-ad14-430d629719cc
+    contentDigest: daa5973521907fcd8de27de605c2d44f8baac35ccfedfdd3ea93af0e74c130e1
+    range: &a1
+      start: 0
+      end: 62
+    reference:
+      snapshotId: 7ae30884-0e42-4d85-a3c3-50a32a0715b8
+      sourceId: 340b1df9-6c9c-4bb3-adfd-4c315710226e
+      range: *a1
+  - kind: message
+    conversationId: 1b0a2094-dc97-4133-8993-21c39cef42b4
+    messageId: c0bffccb-c068-4145-ad14-430d629719cc
+    contentDigest: daa5973521907fcd8de27de605c2d44f8baac35ccfedfdd3ea93af0e74c130e1
+    range: &a2
+      start: 0
+      end: 62
+    reference:
+      snapshotId: 7ae30884-0e42-4d85-a3c3-50a32a0715b8
+      sourceId: 340b1df9-6c9c-4bb3-adfd-4c315710226e
+      range: *a2
+  - kind: message
+    conversationId: 1b0a2094-dc97-4133-8993-21c39cef42b4
+    messageId: 27f6ad69-db68-47f7-ac9e-9e63f87d7093
+    contentDigest: 2b4dd5cafd36b8ac0379203afb3107b53f5f8e15f52e56b9acc6cefbc40941b5
+    range: &a3
+      start: 0
+      end: 987
+    reference:
+      snapshotId: 48f1e5e9-2fe0-4e11-9aa6-f333ce2f6bf3
+      sourceId: 2e17b30e-9d0c-4d2e-9b78-5252d2a8674c
+      range: *a3
+  - kind: message
+    conversationId: 1b0a2094-dc97-4133-8993-21c39cef42b4
+    messageId: 27498cfa-e1a6-4c28-8f58-a335dc25b556
+    contentDigest: 3b3616d9a3f598e4b2c86215e261de6d0e7ac2ae4af9242b766220549245a35d
+    range: &a4
+      start: 0
+      end: 823
+    reference:
+      snapshotId: d5e01dfc-6469-4acb-9e72-6518bfc068f3
+      sourceId: cd3dd1e8-d88f-4dc3-9072-5dc9f949dbd6
+      range: *a4
+  - kind: message
+    conversationId: 1b0a2094-dc97-4133-8993-21c39cef42b4
+    messageId: ccc9fc39-ee58-4a20-8449-7570393a8d7c
+    contentDigest: 1877333df42f697834b4966d4538585b02b5589595b68ae54ede54ccee35c4e7
+    range: &a5
+      start: 0
+      end: 499
+    reference:
+      snapshotId: 8d9642a0-d2f8-4ccb-82f4-0883ba3916cd
+      sourceId: 49e05b7c-3761-4283-9d4f-cdb0e4277c36
+      range: *a5
+  - kind: message
+    conversationId: 1b0a2094-dc97-4133-8993-21c39cef42b4
+    messageId: 8e0d712a-8675-4dc8-861f-2af07325fedd
+    contentDigest: c52140e9ed3663bd09cde412e4b7eb0fa20dd3cc93afd14f4f920ab24dfd7e50
+    range: &a6
+      start: 0
+      end: 930
+    reference:
+      snapshotId: 81af4d95-8f62-4ff2-874a-4e520bbb5d58
+      sourceId: ab69fbe3-a244-42fa-bf8b-594a12e65ac6
+      range: *a6
+sectionOrigins: []

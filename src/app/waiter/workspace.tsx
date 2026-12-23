@@ -4,17 +4,17 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { signOut } from 'next-auth/react';
 import { signOutOnCurrentHost } from '@gdmn/user-profile';
 import { useUserProfile, userProfileAdapter } from '../_components/UserProfileProvider';
-import type { EditOrder, Order, Point, Status, Summary, Table, Workspace } from '@/waiter/contracts';
+import { isOpenOnMap, shiftBusinessDay, type EditOrder, type Order, type Point, type Status, type Summary, type Table, type Workspace } from '@/waiter/contracts';
 import { Administration } from './administration';
 import { command, query } from './client';
 import { fromOrder, OrderEditor, type Draft } from './editor';
-import { HallMap, OrdersList } from './overview';
+import { HallMap, OrdersList, type OrderSourceFilter } from './overview';
 import { Empty, Icon, Modal, shortDate } from './ui';
 
 type Page = 'map' | 'list';
 type Feedback = { text: string; error?: boolean };
 type Confirm = { title: string; message?: string; action: string; danger?: boolean; run: () => void };
-const blank: Workspace = { day: '', halls: [], tables: [], busy: [], menus: [], groups: [], cards: [], orders: [], openOrderCounts: {} };
+const blank: Workspace = { day: '', halls: [], tables: [], busy: [], menus: [], groups: [], cards: [], orders: [], shiftOrders: [], openOrderCounts: {}, tableOrderTimes: {} };
 export function Waiter({ points: initialPoints, user }: { points: Point[]; user: { name: string; isAdmin: boolean } }) {
   const { snapshot, setSnapshot } = useUserProfile();
   const [theme, setTheme] = useState<'light' | 'dark'>('dark');
@@ -24,7 +24,7 @@ export function Waiter({ points: initialPoints, user }: { points: Point[]; user:
   const [page, setPage] = useState<Page>('map');
   const [hall, setHall] = useState<string>();
   const [table, setTable] = useState<string>();
-  const [source, setSource] = useState<Summary['source']>('mine');
+  const [source, setSource] = useState<OrderSourceFilter>('all');
   const [listHall, setListHall] = useState('');
   const [status, setStatus] = useState<Status[]>([]);
   const [draft, setDraft] = useState<Draft>();
@@ -58,7 +58,7 @@ export function Waiter({ points: initialPoints, user }: { points: Point[]; user:
     const result = await query<Workspace>({ point: id });
     setData(result);
     setHall((previous) => !reset && result.halls.some((room) => room.id === previous) ? previous : result.lastHall ?? result.halls[0]?.id);
-    if (reset) { setTable(undefined); setListHall(''); setStatus([]); setSource('mine'); }
+    if (reset) { setTable(undefined); setListHall(''); setStatus([]); setSource('all'); }
     return result;
   }
   async function refresh(id: string, reset = false) {
@@ -99,9 +99,13 @@ export function Waiter({ points: initialPoints, user }: { points: Point[]; user:
       if (result.message) setFeedback({ text: result.message, error: true });
     });
   }
+  function hasOwnOrderAtSelectedTable() {
+    const yesterday = shiftBusinessDay(data.day, -1);
+    return data.orders.some((order) => order.table === table && order.source === 'mine' && isOpenOnMap(order, data.day, yesterday));
+  }
   function closeOrder(next = page) {
     const close = () => {
-      if (!data.orders.some((order) => order.table === table && order.source === 'mine' && !['done','cancelled'].includes(order.status))) setTable(undefined);
+      if (!hasOwnOrderAtSelectedTable()) setTable(undefined);
       setDraft(undefined); setDirty(false); setPage(next);
     };
     if (dirty) setConfirm({ title: 'Отменить несохранённые правки?', action: 'Отменить правки', danger: true, run: close }); else close();
@@ -157,7 +161,7 @@ export function Waiter({ points: initialPoints, user }: { points: Point[]; user:
   function selectHall(id: string) {
     if (!pointId) return;
     setHall(id);
-    if (!data.orders.some((order) => order.table === table && order.source === 'mine')) setTable(undefined);
+    if (!hasOwnOrderAtSelectedTable()) setTable(undefined);
     void command('hall', { point: pointId, hall: id }).catch(() => setFeedback({ text: 'Не удалось запомнить выбранный зал.', error: true }));
   }
   function switchTheme() {
